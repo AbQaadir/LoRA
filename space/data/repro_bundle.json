@@ -1,0 +1,2478 @@
+{
+  "schema_version": "1.0.0",
+  "paper": {
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "authors": "Edward Hu et al. (2021)",
+    "arxiv_id": "2106.09685v2"
+  },
+  "hardware": {
+    "chip": "Apple M5 Pro",
+    "os_version": "macOS-27.2.1-arm64-arm-64bit",
+    "python_version": "3.12.13",
+    "torch_version": "2.15.0",
+    "unified_memory_gb": 24.0,
+    "device": "mps",
+    "dtype_name": "bfloat16",
+    "mps_available": true,
+    "bf16_verified": true
+  },
+  "inspect": {
+    "parameter_audit": {
+      "total_params": 1236666368,
+      "trainable_params": 851968,
+      "frozen_params": 1235814400,
+      "trainable_pct": 0.0689,
+      "analytical_lora_params": 851968,
+      "analytical_matches_actual": true,
+      "num_adapted_linear_layers": 32,
+      "estimated_base_size_mb": 2357.13,
+      "estimated_adapter_size_mb": 3.25,
+      "per_target_breakdown": {
+        "q_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 2048,
+          "params_per_layer": 32768,
+          "total_params": 524288
+        },
+        "v_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 512,
+          "params_per_layer": 20480,
+          "total_params": 327680
+        }
+      }
+    },
+    "zero_init_check": {
+      "max_logit_abs_diff": 0.0,
+      "max_lora_B_abs": 0.0,
+      "min_lora_A_frobenius_norm": 1.6221,
+      "zero_init_verified": true
+    }
+  },
+  "train_r8": {
+    "rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "train_samples": 1000,
+    "epochs": 2,
+    "effective_batch_size": 16,
+    "global_steps": 126,
+    "initial_loss": 0.2708,
+    "final_loss": 0.0616,
+    "train_loss_avg": 0.1126,
+    "elapsed_seconds": 236.48,
+    "samples_per_second": 8.46,
+    "memory_mb": {
+      "allocated_mb": 2369.9,
+      "driver_mb": 7235.3
+    },
+    "parameter_audit": {
+      "total_params": 1236666368,
+      "trainable_params": 851968,
+      "frozen_params": 1235814400,
+      "trainable_pct": 0.0689,
+      "analytical_lora_params": 851968,
+      "analytical_matches_actual": true,
+      "num_adapted_linear_layers": 32,
+      "estimated_base_size_mb": 2357.13,
+      "estimated_adapter_size_mb": 3.25,
+      "per_target_breakdown": {
+        "q_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 2048,
+          "params_per_layer": 32768,
+          "total_params": 524288
+        },
+        "v_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 512,
+          "params_per_layer": 20480,
+          "total_params": 327680
+        }
+      }
+    },
+    "adapter_dir": "outputs/adapters/r8",
+    "plot_path": "outputs/plots/training_loss.png",
+    "loss_curve": [
+      {
+        "step": 5,
+        "loss": 0.2708
+      },
+      {
+        "step": 10,
+        "loss": 0.1738
+      },
+      {
+        "step": 15,
+        "loss": 0.1906
+      },
+      {
+        "step": 20,
+        "loss": 0.1621
+      },
+      {
+        "step": 25,
+        "loss": 0.1106
+      },
+      {
+        "step": 30,
+        "loss": 0.1265
+      },
+      {
+        "step": 35,
+        "loss": 0.1623
+      },
+      {
+        "step": 40,
+        "loss": 0.1175
+      },
+      {
+        "step": 45,
+        "loss": 0.1132
+      },
+      {
+        "step": 50,
+        "loss": 0.0732
+      },
+      {
+        "step": 55,
+        "loss": 0.1098
+      },
+      {
+        "step": 60,
+        "loss": 0.1048
+      },
+      {
+        "step": 65,
+        "loss": 0.0901
+      },
+      {
+        "step": 70,
+        "loss": 0.0638
+      },
+      {
+        "step": 75,
+        "loss": 0.0642
+      },
+      {
+        "step": 80,
+        "loss": 0.0965
+      },
+      {
+        "step": 85,
+        "loss": 0.1334
+      },
+      {
+        "step": 90,
+        "loss": 0.0765
+      },
+      {
+        "step": 95,
+        "loss": 0.0827
+      },
+      {
+        "step": 100,
+        "loss": 0.0879
+      },
+      {
+        "step": 105,
+        "loss": 0.1085
+      },
+      {
+        "step": 110,
+        "loss": 0.1096
+      },
+      {
+        "step": 115,
+        "loss": 0.0674
+      },
+      {
+        "step": 120,
+        "loss": 0.067
+      },
+      {
+        "step": 125,
+        "loss": 0.0616
+      }
+    ]
+  },
+  "train_r32": {
+    "rank": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "train_samples": 1000,
+    "epochs": 2,
+    "effective_batch_size": 16,
+    "global_steps": 126,
+    "initial_loss": 0.2715,
+    "final_loss": 0.0614,
+    "train_loss_avg": 0.1127,
+    "elapsed_seconds": 236.88,
+    "samples_per_second": 8.44,
+    "memory_mb": {
+      "allocated_mb": 2399.1,
+      "driver_mb": 6259.3
+    },
+    "parameter_audit": {
+      "total_params": 1239222272,
+      "trainable_params": 3407872,
+      "frozen_params": 1235814400,
+      "trainable_pct": 0.275,
+      "analytical_lora_params": 3407872,
+      "analytical_matches_actual": true,
+      "num_adapted_linear_layers": 32,
+      "estimated_base_size_mb": 2357.13,
+      "estimated_adapter_size_mb": 13.0,
+      "per_target_breakdown": {
+        "q_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 2048,
+          "params_per_layer": 131072,
+          "total_params": 2097152
+        },
+        "v_proj": {
+          "layers": 16,
+          "d_in": 2048,
+          "d_out": 512,
+          "params_per_layer": 81920,
+          "total_params": 1310720
+        }
+      }
+    },
+    "adapter_dir": "outputs/adapters/r32",
+    "plot_path": null
+  },
+  "verify": {
+    "quality_comparison": {
+      "baseline_summary": {
+        "count": 50,
+        "raw_format_pct": 72.0,
+        "sqlite_valid_pct": 72.0,
+        "exact_match_pct": 14.0,
+        "extracted_sqlite_valid_pct": 96.0,
+        "extracted_exact_match_pct": 14.0,
+        "mean_latency_ms": 281.0,
+        "mean_tokens_per_sec": 89.9
+      },
+      "lora_summary": {
+        "count": 50,
+        "raw_format_pct": 100.0,
+        "sqlite_valid_pct": 98.0,
+        "exact_match_pct": 64.0,
+        "extracted_sqlite_valid_pct": 98.0,
+        "extracted_exact_match_pct": 64.0,
+        "mean_latency_ms": 262.55,
+        "mean_tokens_per_sec": 85.6
+      },
+      "fixed_before_after": [
+        {
+          "id": "eval_3",
+          "category": "aggregation_count",
+          "question": "How many numbers were recorded on the fields goals of the Left End player?",
+          "gold_sql": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = \"Left end\"",
+          "base_prediction": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = 'Left End'",
+          "lora_prediction": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = \"Left End\"",
+          "base_exact": false,
+          "lora_exact": false,
+          "base_sqlite_valid": true,
+          "lora_sqlite_valid": true,
+          "base_latency_ms": 230.74,
+          "lora_latency_ms": 249.38
+        },
+        {
+          "id": "eval_11",
+          "category": "group_by",
+          "question": "What are the ids, names and genders of the architects who built two bridges or one mill?",
+          "gold_sql": "SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN bridge AS T2 ON T1.id = T2.architect_id GROUP BY T1.id HAVING COUNT(*) = 2 UNION SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN mill AS T2 ON T1.id = T2.architect_id GROUP BY T1.id HAVING COUNT(*) = 1",
+          "base_prediction": "```sql\nSELECT architect_id, name, gender\nFROM architect\nWHERE architect_id IN (\n  SELECT architect_id\n  FROM bridge\n  GROUP BY architect_id\n  HAVING COUNT(*) = 2\n)\nOR id IN (\n  SELECT architect_id\n  FROM mill\n  GROUP BY architect_id\n  HAVING COUNT(*) = 1\n)\n```",
+          "lora_prediction": "SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN bridge AS T2 ON T1.id = T2.architect_id",
+          "base_exact": false,
+          "lora_exact": false,
+          "base_sqlite_valid": false,
+          "lora_sqlite_valid": true,
+          "base_latency_ms": 776.03,
+          "lora_latency_ms": 371.14
+        },
+        {
+          "id": "eval_6",
+          "category": "min_max_avg",
+          "question": "Which Lost is the lowest one that has a Name of esc holzkirchen, and Played smaller than 14?",
+          "gold_sql": "SELECT MIN(lost) FROM table_name_79 WHERE name = \"esc holzkirchen\" AND played < 14",
+          "base_prediction": "```sql\nSELECT MIN(lost) \nFROM table_name_79 \nWHERE name = 'esc holzkirchen' AND played < 14;\n```",
+          "lora_prediction": "SELECT MIN(lost) FROM table_name_79 WHERE name = \"esc holzkirchen\" AND played < 14",
+          "base_exact": false,
+          "lora_exact": true,
+          "base_sqlite_valid": false,
+          "lora_sqlite_valid": true,
+          "base_latency_ms": 364.14,
+          "lora_latency_ms": 297.87
+        },
+        {
+          "id": "eval_15",
+          "category": "multi_condition",
+          "question": "What is the lowest number of dances with a less than 2 place and an average smaller than 27.5?",
+          "gold_sql": "SELECT MIN(number_of_dances) FROM table_name_83 WHERE place < 2 AND average < 27.5",
+          "base_prediction": "```sql\nSELECT MIN(number_of_dances) \nFROM table_name_83 \nWHERE place < '2' AND average < '27.5';\n```",
+          "lora_prediction": "SELECT MIN(number_of_dances) FROM table_name_83 WHERE place < 2 AND average < 27.5",
+          "base_exact": false,
+          "lora_exact": true,
+          "base_sqlite_valid": false,
+          "lora_sqlite_valid": true,
+          "base_latency_ms": 336.47,
+          "lora_latency_ms": 288.42
+        },
+        {
+          "id": "eval_0",
+          "category": "general_select",
+          "question": "Name the dominant religion for \u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b",
+          "gold_sql": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0421\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+          "base_prediction": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+          "lora_prediction": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+          "base_exact": false,
+          "lora_exact": false,
+          "base_sqlite_valid": true,
+          "lora_sqlite_valid": true,
+          "base_latency_ms": 445.96,
+          "lora_latency_ms": 359.9
+        }
+      ],
+      "plot_path": "outputs/plots/before_after_metrics.png"
+    },
+    "checkpoint_size": {
+      "adapter_weights_file": "outputs/adapters/r8/adapter_model.safetensors",
+      "adapter_weights_mb": 3.258,
+      "adapter_folder_total_mb": 19.686,
+      "base_model_params": 1235814400,
+      "base_model_size_mb": 2357.13,
+      "base_model_size_gb": 2.302,
+      "compression_ratio_x": 723.5,
+      "storage_100_tasks_full_ft_gb": 230.19,
+      "storage_100_tasks_lora_gb": 2.62
+    },
+    "latency_and_merge": {
+      "seq_len": 128,
+      "trials": 50,
+      "base": {
+        "mean_ms": 20.088,
+        "median_ms": 19.852,
+        "std_ms": 0.558,
+        "p95_ms": 21.252,
+        "trials": 50
+      },
+      "unmerged_lora": {
+        "mean_ms": 22.433,
+        "median_ms": 22.241,
+        "std_ms": 0.857,
+        "p95_ms": 23.215,
+        "trials": 50
+      },
+      "merged_lora": {
+        "mean_ms": 20.587,
+        "median_ms": 20.321,
+        "std_ms": 1.028,
+        "p95_ms": 22.609,
+        "trials": 50
+      },
+      "unmerged_overhead_pct": 11.67,
+      "merged_overhead_pct": 2.48,
+      "merge_weight_frobenius_err": 0.106702,
+      "merge_weight_relative_err": 0.00144521,
+      "merged_output_matches_unmerged": true,
+      "plot_path": "outputs/plots/latency_comparison.png"
+    },
+    "hot_swap": {
+      "prompt_id": "eval_4",
+      "context": "CREATE TABLE table_name_76 (country VARCHAR, to_par VARCHAR)",
+      "question": "What is the country for the player who had a To Par of +4?",
+      "gold_sql": "SELECT country FROM table_name_76 WHERE to_par = \"+4\"",
+      "toggle_disable_ms": 1.8339,
+      "toggle_enable_ms": 0.0001,
+      "adapter_disabled_output": "```sql\nSELECT country FROM table_name_76 WHERE to_par = '+4';\n```",
+      "adapter_enabled_output": "SELECT country FROM table_name_76 WHERE to_par = \"+4\"",
+      "base_raw_format_ok": false,
+      "base_sqlite_valid": false,
+      "base_exact_match": false,
+      "lora_raw_format_ok": true,
+      "lora_sqlite_valid": true,
+      "lora_exact_match": true,
+      "change_summary": "Base wrapped SQL in Markdown (SQLite rejected); LoRA returned clean raw SQL matching the reference.",
+      "outputs_differ": true
+    }
+  },
+  "paper_analysis": {
+    "highlight_layer": 8,
+    "num_layers": 16,
+    "table7_highlight": {
+      "q_proj": {
+        "layer": 8,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 51.1656,
+        "delta_w_frobenius": 0.3564,
+        "proj_on_delta_w": 0.2171,
+        "proj_on_w0_top_r": 15.997,
+        "proj_on_random": 0.1961,
+        "amplification_factor": 1.64,
+        "correlation_vs_random_x": 1.11,
+        "top_singular_values": [
+          0.23624,
+          0.20507,
+          0.09183,
+          0.08539,
+          0.07089,
+          0.0589,
+          0.05526,
+          0.04347
+        ],
+        "top1_energy_pct": 43.9,
+        "top2_energy_pct": 77.0
+      },
+      "v_proj": {
+        "layer": 8,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 12.932,
+        "delta_w_frobenius": 0.176,
+        "proj_on_delta_w": 0.0939,
+        "proj_on_w0_top_r": 2.7747,
+        "proj_on_random": 0.102,
+        "amplification_factor": 1.87,
+        "correlation_vs_random_x": 0.92,
+        "top_singular_values": [
+          0.14005,
+          0.06108,
+          0.05629,
+          0.0495,
+          0.02583,
+          0.0246,
+          0.02099,
+          0.01763
+        ],
+        "top1_energy_pct": 63.3,
+        "top2_energy_pct": 75.3
+      }
+    },
+    "all_layers_summary": {
+      "mean_amplification_q_proj": 1.44,
+      "mean_amplification_v_proj": 1.7,
+      "mean_corr_vs_random_q_proj": 1.15,
+      "mean_corr_vs_random_v_proj": 1.02
+    },
+    "amplification_plot_path": "outputs/plots/amplification_factor.png",
+    "layer_rows": [
+      {
+        "layer": 0,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 73.8399,
+        "delta_w_frobenius": 0.294,
+        "proj_on_delta_w": 0.402,
+        "proj_on_w0_top_r": 39.9485,
+        "proj_on_random": 0.2499,
+        "amplification_factor": 0.73,
+        "correlation_vs_random_x": 1.61,
+        "top_singular_values": [
+          0.18967,
+          0.13825,
+          0.1039,
+          0.08583,
+          0.07458,
+          0.05475,
+          0.05162,
+          0.04421
+        ],
+        "top1_energy_pct": 41.6,
+        "top2_energy_pct": 63.7
+      },
+      {
+        "layer": 0,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 9.397,
+        "delta_w_frobenius": 0.1637,
+        "proj_on_delta_w": 0.0789,
+        "proj_on_w0_top_r": 2.3828,
+        "proj_on_random": 0.0694,
+        "amplification_factor": 2.07,
+        "correlation_vs_random_x": 1.14,
+        "top_singular_values": [
+          0.12611,
+          0.06995,
+          0.05056,
+          0.03799,
+          0.0272,
+          0.02418,
+          0.02047,
+          0.01627
+        ],
+        "top1_energy_pct": 59.3,
+        "top2_energy_pct": 77.6
+      },
+      {
+        "layer": 1,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 57.0734,
+        "delta_w_frobenius": 0.2673,
+        "proj_on_delta_w": 0.2527,
+        "proj_on_w0_top_r": 17.8525,
+        "proj_on_random": 0.2466,
+        "amplification_factor": 1.06,
+        "correlation_vs_random_x": 1.02,
+        "top_singular_values": [
+          0.16027,
+          0.12949,
+          0.09815,
+          0.07948,
+          0.06775,
+          0.05822,
+          0.05163,
+          0.04928
+        ],
+        "top1_energy_pct": 35.9,
+        "top2_energy_pct": 59.4
+      },
+      {
+        "layer": 1,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 9.9628,
+        "delta_w_frobenius": 0.1436,
+        "proj_on_delta_w": 0.072,
+        "proj_on_w0_top_r": 2.1997,
+        "proj_on_random": 0.0759,
+        "amplification_factor": 1.99,
+        "correlation_vs_random_x": 0.95,
+        "top_singular_values": [
+          0.10059,
+          0.06973,
+          0.04727,
+          0.03355,
+          0.02815,
+          0.0252,
+          0.02155,
+          0.01949
+        ],
+        "top1_energy_pct": 49.1,
+        "top2_energy_pct": 72.7
+      },
+      {
+        "layer": 2,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 56.2555,
+        "delta_w_frobenius": 0.2785,
+        "proj_on_delta_w": 0.2081,
+        "proj_on_w0_top_r": 15.7498,
+        "proj_on_random": 0.2345,
+        "amplification_factor": 1.34,
+        "correlation_vs_random_x": 0.89,
+        "top_singular_values": [
+          0.16957,
+          0.11693,
+          0.09758,
+          0.08859,
+          0.07363,
+          0.07039,
+          0.06496,
+          0.05655
+        ],
+        "top1_energy_pct": 37.1,
+        "top2_energy_pct": 54.7
+      },
+      {
+        "layer": 2,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 11.7473,
+        "delta_w_frobenius": 0.1756,
+        "proj_on_delta_w": 0.1072,
+        "proj_on_w0_top_r": 2.6317,
+        "proj_on_random": 0.0926,
+        "amplification_factor": 1.64,
+        "correlation_vs_random_x": 1.16,
+        "top_singular_values": [
+          0.129,
+          0.07856,
+          0.06271,
+          0.04287,
+          0.03016,
+          0.02278,
+          0.02154,
+          0.01904
+        ],
+        "top1_energy_pct": 54.0,
+        "top2_energy_pct": 74.0
+      },
+      {
+        "layer": 3,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 55.5683,
+        "delta_w_frobenius": 0.3001,
+        "proj_on_delta_w": 0.2011,
+        "proj_on_w0_top_r": 16.9713,
+        "proj_on_random": 0.1774,
+        "amplification_factor": 1.49,
+        "correlation_vs_random_x": 1.13,
+        "top_singular_values": [
+          0.16463,
+          0.14779,
+          0.10769,
+          0.09624,
+          0.08804,
+          0.07621,
+          0.06045,
+          0.05524
+        ],
+        "top1_energy_pct": 30.1,
+        "top2_energy_pct": 54.3
+      },
+      {
+        "layer": 3,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 13.8749,
+        "delta_w_frobenius": 0.1907,
+        "proj_on_delta_w": 0.0999,
+        "proj_on_w0_top_r": 2.7662,
+        "proj_on_random": 0.1196,
+        "amplification_factor": 1.91,
+        "correlation_vs_random_x": 0.84,
+        "top_singular_values": [
+          0.16392,
+          0.06234,
+          0.04771,
+          0.0355,
+          0.02683,
+          0.02409,
+          0.02236,
+          0.01652
+        ],
+        "top1_energy_pct": 73.9,
+        "top2_energy_pct": 84.6
+      },
+      {
+        "layer": 4,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 53.8205,
+        "delta_w_frobenius": 0.3197,
+        "proj_on_delta_w": 0.2308,
+        "proj_on_w0_top_r": 16.7233,
+        "proj_on_random": 0.1971,
+        "amplification_factor": 1.39,
+        "correlation_vs_random_x": 1.17,
+        "top_singular_values": [
+          0.20605,
+          0.15457,
+          0.10455,
+          0.09835,
+          0.07463,
+          0.06913,
+          0.05404,
+          0.04513
+        ],
+        "top1_energy_pct": 41.5,
+        "top2_energy_pct": 64.9
+      },
+      {
+        "layer": 4,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 13.3481,
+        "delta_w_frobenius": 0.179,
+        "proj_on_delta_w": 0.1104,
+        "proj_on_w0_top_r": 2.7045,
+        "proj_on_random": 0.102,
+        "amplification_factor": 1.62,
+        "correlation_vs_random_x": 1.08,
+        "top_singular_values": [
+          0.12751,
+          0.10829,
+          0.0356,
+          0.03004,
+          0.02749,
+          0.02161,
+          0.01932,
+          0.0168
+        ],
+        "top1_energy_pct": 50.8,
+        "top2_energy_pct": 87.4
+      },
+      {
+        "layer": 5,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 52.3055,
+        "delta_w_frobenius": 0.3202,
+        "proj_on_delta_w": 0.2519,
+        "proj_on_w0_top_r": 16.2433,
+        "proj_on_random": 0.1999,
+        "amplification_factor": 1.27,
+        "correlation_vs_random_x": 1.26,
+        "top_singular_values": [
+          0.24571,
+          0.11652,
+          0.0929,
+          0.08453,
+          0.06597,
+          0.06264,
+          0.05158,
+          0.04331
+        ],
+        "top1_energy_pct": 58.9,
+        "top2_energy_pct": 72.1
+      },
+      {
+        "layer": 5,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 11.2549,
+        "delta_w_frobenius": 0.1572,
+        "proj_on_delta_w": 0.0848,
+        "proj_on_w0_top_r": 2.6908,
+        "proj_on_random": 0.0795,
+        "amplification_factor": 1.85,
+        "correlation_vs_random_x": 1.07,
+        "top_singular_values": [
+          0.12741,
+          0.05478,
+          0.04582,
+          0.0321,
+          0.03069,
+          0.02662,
+          0.0213,
+          0.01523
+        ],
+        "top1_energy_pct": 65.7,
+        "top2_energy_pct": 77.9
+      },
+      {
+        "layer": 6,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 49.6096,
+        "delta_w_frobenius": 0.3531,
+        "proj_on_delta_w": 0.1969,
+        "proj_on_w0_top_r": 16.3908,
+        "proj_on_random": 0.2007,
+        "amplification_factor": 1.79,
+        "correlation_vs_random_x": 0.98,
+        "top_singular_values": [
+          0.26499,
+          0.17623,
+          0.08955,
+          0.07574,
+          0.05905,
+          0.05142,
+          0.04645,
+          0.03756
+        ],
+        "top1_energy_pct": 56.3,
+        "top2_energy_pct": 81.2
+      },
+      {
+        "layer": 6,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 13.1167,
+        "delta_w_frobenius": 0.1699,
+        "proj_on_delta_w": 0.0964,
+        "proj_on_w0_top_r": 2.7859,
+        "proj_on_random": 0.0952,
+        "amplification_factor": 1.76,
+        "correlation_vs_random_x": 1.01,
+        "top_singular_values": [
+          0.12979,
+          0.07322,
+          0.05818,
+          0.03137,
+          0.03053,
+          0.02433,
+          0.02021,
+          0.01874
+        ],
+        "top1_energy_pct": 58.4,
+        "top2_energy_pct": 77.0
+      },
+      {
+        "layer": 7,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 52.9072,
+        "delta_w_frobenius": 0.3155,
+        "proj_on_delta_w": 0.2277,
+        "proj_on_w0_top_r": 16.876,
+        "proj_on_random": 0.2138,
+        "amplification_factor": 1.39,
+        "correlation_vs_random_x": 1.06,
+        "top_singular_values": [
+          0.21992,
+          0.14387,
+          0.09741,
+          0.08297,
+          0.07145,
+          0.06369,
+          0.05375,
+          0.04578
+        ],
+        "top1_energy_pct": 48.6,
+        "top2_energy_pct": 69.4
+      },
+      {
+        "layer": 7,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 13.6707,
+        "delta_w_frobenius": 0.1697,
+        "proj_on_delta_w": 0.1089,
+        "proj_on_w0_top_r": 3.2546,
+        "proj_on_random": 0.1123,
+        "amplification_factor": 1.56,
+        "correlation_vs_random_x": 0.97,
+        "top_singular_values": [
+          0.14238,
+          0.05627,
+          0.03998,
+          0.03832,
+          0.0348,
+          0.02044,
+          0.01892,
+          0.01743
+        ],
+        "top1_energy_pct": 70.4,
+        "top2_energy_pct": 81.4
+      },
+      {
+        "layer": 8,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 51.1656,
+        "delta_w_frobenius": 0.3564,
+        "proj_on_delta_w": 0.2171,
+        "proj_on_w0_top_r": 15.997,
+        "proj_on_random": 0.1961,
+        "amplification_factor": 1.64,
+        "correlation_vs_random_x": 1.11,
+        "top_singular_values": [
+          0.23624,
+          0.20507,
+          0.09183,
+          0.08539,
+          0.07089,
+          0.0589,
+          0.05526,
+          0.04347
+        ],
+        "top1_energy_pct": 43.9,
+        "top2_energy_pct": 77.0
+      },
+      {
+        "layer": 8,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 12.932,
+        "delta_w_frobenius": 0.176,
+        "proj_on_delta_w": 0.0939,
+        "proj_on_w0_top_r": 2.7747,
+        "proj_on_random": 0.102,
+        "amplification_factor": 1.87,
+        "correlation_vs_random_x": 0.92,
+        "top_singular_values": [
+          0.14005,
+          0.06108,
+          0.05629,
+          0.0495,
+          0.02583,
+          0.0246,
+          0.02099,
+          0.01763
+        ],
+        "top1_energy_pct": 63.3,
+        "top2_energy_pct": 75.3
+      },
+      {
+        "layer": 9,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 59.3851,
+        "delta_w_frobenius": 0.4226,
+        "proj_on_delta_w": 0.3063,
+        "proj_on_w0_top_r": 19.0059,
+        "proj_on_random": 0.2153,
+        "amplification_factor": 1.38,
+        "correlation_vs_random_x": 1.42,
+        "top_singular_values": [
+          0.38442,
+          0.11438,
+          0.07766,
+          0.06399,
+          0.04956,
+          0.04484,
+          0.04342,
+          0.03597
+        ],
+        "top1_energy_pct": 82.7,
+        "top2_energy_pct": 90.1
+      },
+      {
+        "layer": 9,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 14.1908,
+        "delta_w_frobenius": 0.1739,
+        "proj_on_delta_w": 0.123,
+        "proj_on_w0_top_r": 2.7157,
+        "proj_on_random": 0.1042,
+        "amplification_factor": 1.41,
+        "correlation_vs_random_x": 1.18,
+        "top_singular_values": [
+          0.13599,
+          0.07066,
+          0.04983,
+          0.04447,
+          0.03117,
+          0.02489,
+          0.0208,
+          0.01691
+        ],
+        "top1_energy_pct": 61.1,
+        "top2_energy_pct": 77.6
+      },
+      {
+        "layer": 10,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 53.7698,
+        "delta_w_frobenius": 0.4113,
+        "proj_on_delta_w": 0.2279,
+        "proj_on_w0_top_r": 16.2777,
+        "proj_on_random": 0.1888,
+        "amplification_factor": 1.81,
+        "correlation_vs_random_x": 1.21,
+        "top_singular_values": [
+          0.35889,
+          0.13309,
+          0.10229,
+          0.07433,
+          0.06029,
+          0.03568,
+          0.03251,
+          0.02739
+        ],
+        "top1_energy_pct": 76.1,
+        "top2_energy_pct": 86.6
+      },
+      {
+        "layer": 10,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 12.6477,
+        "delta_w_frobenius": 0.1981,
+        "proj_on_delta_w": 0.0926,
+        "proj_on_w0_top_r": 2.8159,
+        "proj_on_random": 0.0919,
+        "amplification_factor": 2.14,
+        "correlation_vs_random_x": 1.01,
+        "top_singular_values": [
+          0.16103,
+          0.0774,
+          0.05531,
+          0.04164,
+          0.02981,
+          0.02546,
+          0.02298,
+          0.02143
+        ],
+        "top1_energy_pct": 66.1,
+        "top2_energy_pct": 81.4
+      },
+      {
+        "layer": 11,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 54.7394,
+        "delta_w_frobenius": 0.3288,
+        "proj_on_delta_w": 0.2409,
+        "proj_on_w0_top_r": 16.4848,
+        "proj_on_random": 0.2254,
+        "amplification_factor": 1.37,
+        "correlation_vs_random_x": 1.07,
+        "top_singular_values": [
+          0.25801,
+          0.14637,
+          0.0907,
+          0.06236,
+          0.05623,
+          0.04464,
+          0.04203,
+          0.03344
+        ],
+        "top1_energy_pct": 61.6,
+        "top2_energy_pct": 81.4
+      },
+      {
+        "layer": 11,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 13.6434,
+        "delta_w_frobenius": 0.1934,
+        "proj_on_delta_w": 0.1094,
+        "proj_on_w0_top_r": 2.747,
+        "proj_on_random": 0.1087,
+        "amplification_factor": 1.77,
+        "correlation_vs_random_x": 1.01,
+        "top_singular_values": [
+          0.16231,
+          0.06516,
+          0.05864,
+          0.0343,
+          0.0293,
+          0.02532,
+          0.01965,
+          0.01732
+        ],
+        "top1_energy_pct": 70.5,
+        "top2_energy_pct": 81.8
+      },
+      {
+        "layer": 12,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 54.6499,
+        "delta_w_frobenius": 0.366,
+        "proj_on_delta_w": 0.2576,
+        "proj_on_w0_top_r": 16.3448,
+        "proj_on_random": 0.2106,
+        "amplification_factor": 1.42,
+        "correlation_vs_random_x": 1.22,
+        "top_singular_values": [
+          0.3121,
+          0.13372,
+          0.07235,
+          0.06349,
+          0.05612,
+          0.05433,
+          0.04183,
+          0.04004
+        ],
+        "top1_energy_pct": 72.7,
+        "top2_energy_pct": 86.0
+      },
+      {
+        "layer": 12,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 14.5513,
+        "delta_w_frobenius": 0.1964,
+        "proj_on_delta_w": 0.1089,
+        "proj_on_w0_top_r": 2.9418,
+        "proj_on_random": 0.1013,
+        "amplification_factor": 1.8,
+        "correlation_vs_random_x": 1.07,
+        "top_singular_values": [
+          0.16531,
+          0.07545,
+          0.04304,
+          0.03612,
+          0.02868,
+          0.02663,
+          0.0241,
+          0.0172
+        ],
+        "top1_energy_pct": 70.8,
+        "top2_energy_pct": 85.6
+      },
+      {
+        "layer": 13,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 53.0131,
+        "delta_w_frobenius": 0.3476,
+        "proj_on_delta_w": 0.211,
+        "proj_on_w0_top_r": 16.0792,
+        "proj_on_random": 0.2008,
+        "amplification_factor": 1.65,
+        "correlation_vs_random_x": 1.05,
+        "top_singular_values": [
+          0.29585,
+          0.12943,
+          0.07706,
+          0.05831,
+          0.05419,
+          0.04374,
+          0.03876,
+          0.02968
+        ],
+        "top1_energy_pct": 72.4,
+        "top2_energy_pct": 86.3
+      },
+      {
+        "layer": 13,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 17.1886,
+        "delta_w_frobenius": 0.1834,
+        "proj_on_delta_w": 0.1369,
+        "proj_on_w0_top_r": 3.389,
+        "proj_on_random": 0.1281,
+        "amplification_factor": 1.34,
+        "correlation_vs_random_x": 1.07,
+        "top_singular_values": [
+          0.14187,
+          0.08066,
+          0.05851,
+          0.03615,
+          0.02987,
+          0.02757,
+          0.01854,
+          0.01615
+        ],
+        "top1_energy_pct": 59.9,
+        "top2_energy_pct": 79.2
+      },
+      {
+        "layer": 14,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 53.8899,
+        "delta_w_frobenius": 0.3357,
+        "proj_on_delta_w": 0.2014,
+        "proj_on_w0_top_r": 19.333,
+        "proj_on_random": 0.2065,
+        "amplification_factor": 1.67,
+        "correlation_vs_random_x": 0.98,
+        "top_singular_values": [
+          0.28372,
+          0.10641,
+          0.08783,
+          0.07313,
+          0.06053,
+          0.04118,
+          0.03709,
+          0.03295
+        ],
+        "top1_energy_pct": 71.4,
+        "top2_energy_pct": 81.5
+      },
+      {
+        "layer": 14,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 22.6703,
+        "delta_w_frobenius": 0.1886,
+        "proj_on_delta_w": 0.164,
+        "proj_on_w0_top_r": 6.9738,
+        "proj_on_random": 0.1886,
+        "amplification_factor": 1.15,
+        "correlation_vs_random_x": 0.87,
+        "top_singular_values": [
+          0.16534,
+          0.06893,
+          0.03134,
+          0.02825,
+          0.02439,
+          0.02185,
+          0.01987,
+          0.01591
+        ],
+        "top1_energy_pct": 76.8,
+        "top2_energy_pct": 90.2
+      },
+      {
+        "layer": 15,
+        "proj": "q_proj",
+        "rank": 8,
+        "w0_frobenius": 50.0934,
+        "delta_w_frobenius": 0.3696,
+        "proj_on_delta_w": 0.2212,
+        "proj_on_w0_top_r": 18.5812,
+        "proj_on_random": 0.1791,
+        "amplification_factor": 1.67,
+        "correlation_vs_random_x": 1.23,
+        "top_singular_values": [
+          0.32999,
+          0.09337,
+          0.0833,
+          0.06377,
+          0.05456,
+          0.04652,
+          0.03996,
+          0.03578
+        ],
+        "top1_energy_pct": 79.7,
+        "top2_energy_pct": 86.1
+      },
+      {
+        "layer": 15,
+        "proj": "v_proj",
+        "rank": 8,
+        "w0_frobenius": 21.715,
+        "delta_w_frobenius": 0.206,
+        "proj_on_delta_w": 0.159,
+        "proj_on_w0_top_r": 5.7153,
+        "proj_on_random": 0.1748,
+        "amplification_factor": 1.3,
+        "correlation_vs_random_x": 0.91,
+        "top_singular_values": [
+          0.17123,
+          0.09474,
+          0.04287,
+          0.02886,
+          0.02417,
+          0.02156,
+          0.01782,
+          0.00983
+        ],
+        "top1_energy_pct": 69.1,
+        "top2_energy_pct": 90.3
+      }
+    ],
+    "subspace_similarity": {
+      "skipped": false,
+      "basis": "left_singular_B (Paper Footnote 7 & Appendix G)",
+      "r_small": 8,
+      "r_large": 32,
+      "highlight_layer": 8,
+      "highlight_q_top1_phi": 0.3788,
+      "highlight_q_top1_in_all_large": 0.939,
+      "highlight_v_top1_phi": 0.9419,
+      "highlight_v_top1_in_all_large": 0.9751,
+      "random_control_top1_phi": 0.0014,
+      "random_control_top1_in_all_large": 0.0134,
+      "mean_all_layers_q_top1_phi": 0.7887,
+      "mean_all_layers_v_top1_phi": 0.9059,
+      "plot_path": "outputs/plots/subspace_similarity.png"
+    }
+  },
+  "eval_pairs": [
+    {
+      "id": "eval_0",
+      "is_fixed": true,
+      "category": "general_select",
+      "context": "CREATE TABLE table_2562572_22 (dominant_religion__2002_ VARCHAR, cyrillic_name_other_names VARCHAR)",
+      "question": "Name the dominant religion for \u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b",
+      "gold_sql": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0421\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+      "base": {
+        "prediction": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 445.96
+      },
+      "lora": {
+        "prediction": "SELECT dominant_religion__2002_ FROM table_2562572_22 WHERE cyrillic_name_other_names = \"\u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 359.9
+      }
+    },
+    {
+      "id": "eval_1",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_27734769_9 (high_rebounds VARCHAR, team VARCHAR)",
+      "question": "Who did the high rebounds for the team Minnesota?",
+      "gold_sql": "SELECT high_rebounds FROM table_27734769_9 WHERE team = \"Minnesota\"",
+      "base": {
+        "prediction": "SELECT team FROM table_27734769_9 WHERE high_rebounds = 'Minnesota'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 299.84
+      },
+      "lora": {
+        "prediction": "SELECT high_rebounds FROM table_27734769_9 WHERE team = \"Minnesota\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 222.42
+      }
+    },
+    {
+      "id": "eval_2",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_3 (year VARCHAR, nominee VARCHAR)",
+      "question": "In what year was Martin Sheen nominated?",
+      "gold_sql": "SELECT year FROM table_name_3 WHERE nominee = \"martin sheen\"",
+      "base": {
+        "prediction": "SELECT year FROM table_name_3 WHERE nominee = 'martin sheen'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 183.85
+      },
+      "lora": {
+        "prediction": "SELECT year FROM table_name_3 WHERE nominee = \"martin sheen\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 202.82
+      }
+    },
+    {
+      "id": "eval_3",
+      "is_fixed": true,
+      "category": "aggregation_count",
+      "context": "CREATE TABLE table_25711913_2 (field_goals VARCHAR, position VARCHAR)",
+      "question": "How many numbers were recorded on the fields goals of the Left End player?",
+      "gold_sql": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = \"Left end\"",
+      "base": {
+        "prediction": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = 'Left End'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 230.74
+      },
+      "lora": {
+        "prediction": "SELECT COUNT(field_goals) FROM table_25711913_2 WHERE position = \"Left End\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 249.38
+      }
+    },
+    {
+      "id": "eval_4",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_76 (country VARCHAR, to_par VARCHAR)",
+      "question": "What is the country for the player who had a To Par of +4?",
+      "gold_sql": "SELECT country FROM table_name_76 WHERE to_par = \"+4\"",
+      "base": {
+        "prediction": "```sql\nSELECT country FROM table_name_76 WHERE to_par = '+4';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 212.66
+      },
+      "lora": {
+        "prediction": "SELECT country FROM table_name_76 WHERE to_par = \"+4\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 187.31
+      }
+    },
+    {
+      "id": "eval_5",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_64 (released VARCHAR, dvd_name VARCHAR)",
+      "question": "What was escape to river cottage released?",
+      "gold_sql": "SELECT released FROM table_name_64 WHERE dvd_name = \"escape to river cottage\"",
+      "base": {
+        "prediction": "SELECT released FROM table_name_64 WHERE dvd_name = 'escape to river cottage'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 203.83
+      },
+      "lora": {
+        "prediction": "SELECT released FROM table_name_64 WHERE dvd_name = \"escape to river cottage\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 213.41
+      }
+    },
+    {
+      "id": "eval_6",
+      "is_fixed": true,
+      "category": "min_max_avg",
+      "context": "CREATE TABLE table_name_79 (lost INTEGER, name VARCHAR, played VARCHAR)",
+      "question": "Which Lost is the lowest one that has a Name of esc holzkirchen, and Played smaller than 14?",
+      "gold_sql": "SELECT MIN(lost) FROM table_name_79 WHERE name = \"esc holzkirchen\" AND played < 14",
+      "base": {
+        "prediction": "```sql\nSELECT MIN(lost) \nFROM table_name_79 \nWHERE name = 'esc holzkirchen' AND played < 14;\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 364.14
+      },
+      "lora": {
+        "prediction": "SELECT MIN(lost) FROM table_name_79 WHERE name = \"esc holzkirchen\" AND played < 14",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 297.87
+      }
+    },
+    {
+      "id": "eval_7",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_23423_2 (deaths_per_year VARCHAR, life_expectancy_females VARCHAR)",
+      "question": "How many deaths per year have 66.3 as the life expectancy females?",
+      "gold_sql": "SELECT deaths_per_year FROM table_23423_2 WHERE life_expectancy_females = \"66.3\"",
+      "base": {
+        "prediction": "SELECT COUNT(deaths_per_year) FROM table_23423_2 WHERE life_expectancy_females = '66.3'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 294.58
+      },
+      "lora": {
+        "prediction": "SELECT deaths_per_year FROM table_23423_2 WHERE life_expectancy_females = \"66.3\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 277.4
+      }
+    },
+    {
+      "id": "eval_8",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_96 (wins INTEGER, losses VARCHAR)",
+      "question": "What is the lowest amount of wins of someone who has 2 losses?",
+      "gold_sql": "SELECT MIN(wins) FROM table_name_96 WHERE losses = 2",
+      "base": {
+        "prediction": "```sql\nSELECT MIN(wins) \nFROM table_name_96 \nWHERE losses = '2';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 242.88
+      },
+      "lora": {
+        "prediction": "SELECT MIN(wins) FROM table_name_96 WHERE losses = \"2\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 202.09
+      }
+    },
+    {
+      "id": "eval_9",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_39 (nationality VARCHAR, date VARCHAR)",
+      "question": "Which Nationality has a Date of 8 may 1942?",
+      "gold_sql": "SELECT nationality FROM table_name_39 WHERE date = \"8 may 1942\"",
+      "base": {
+        "prediction": "```sql\nSELECT nationality FROM table_name_39 WHERE date = '8 may 1942';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 231.6
+      },
+      "lora": {
+        "prediction": "SELECT nationality FROM table_name_39 WHERE date = \"8 may 1942\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 212.64
+      }
+    },
+    {
+      "id": "eval_10",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_49 (country VARCHAR, player VARCHAR)",
+      "question": "What Country is Rocco Mediate from?",
+      "gold_sql": "SELECT country FROM table_name_49 WHERE player = \"rocco mediate\"",
+      "base": {
+        "prediction": "SELECT country FROM table_name_49 WHERE player = 'Rocco Mediate'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 189.4
+      },
+      "lora": {
+        "prediction": "SELECT country FROM table_name_49 WHERE player = \"Rocco Mediate\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 203.25
+      }
+    },
+    {
+      "id": "eval_11",
+      "is_fixed": true,
+      "category": "group_by",
+      "context": "CREATE TABLE mill (architect_id VARCHAR); CREATE TABLE architect (id VARCHAR, name VARCHAR, gender VARCHAR); CREATE TABLE bridge (architect_id VARCHAR)",
+      "question": "What are the ids, names and genders of the architects who built two bridges or one mill?",
+      "gold_sql": "SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN bridge AS T2 ON T1.id = T2.architect_id GROUP BY T1.id HAVING COUNT(*) = 2 UNION SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN mill AS T2 ON T1.id = T2.architect_id GROUP BY T1.id HAVING COUNT(*) = 1",
+      "base": {
+        "prediction": "```sql\nSELECT architect_id, name, gender\nFROM architect\nWHERE architect_id IN (\n  SELECT architect_id\n  FROM bridge\n  GROUP BY architect_id\n  HAVING COUNT(*) = 2\n)\nOR id IN (\n  SELECT architect_id\n  FROM mill\n  GROUP BY architect_id\n  HAVING COUNT(*) = 1\n)\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 776.03
+      },
+      "lora": {
+        "prediction": "SELECT T1.id, T1.name, T1.gender FROM architect AS T1 JOIN bridge AS T2 ON T1.id = T2.architect_id",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 371.14
+      }
+    },
+    {
+      "id": "eval_12",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_26982362_2 (title VARCHAR, original_airdate VARCHAR)",
+      "question": "What is the title of the episode whose original airdate is April 23, 2010?",
+      "gold_sql": "SELECT title FROM table_26982362_2 WHERE original_airdate = \"April 23, 2010\"",
+      "base": {
+        "prediction": "SELECT title FROM table_26982362_2 WHERE original_airdate = 'April 23, 2010'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 275.85
+      },
+      "lora": {
+        "prediction": "SELECT title FROM table_26982362_2 WHERE original_airdate = \"April 23, 2010\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 287.49
+      }
+    },
+    {
+      "id": "eval_13",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_62 (outgoing_manager VARCHAR, replaced_by VARCHAR)",
+      "question": "What is the name of the manager that was replaced by Michael Oenning?",
+      "gold_sql": "SELECT outgoing_manager FROM table_name_62 WHERE replaced_by = \"michael oenning\"",
+      "base": {
+        "prediction": "SELECT replaced_by FROM table_name_62 WHERE outgoing_manager = 'Michael Oenning'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 214.26
+      },
+      "lora": {
+        "prediction": "SELECT outgoing_manager FROM table_name_62 WHERE replaced_by = \"michael oenning\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 235.65
+      }
+    },
+    {
+      "id": "eval_14",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_11963601_11 (series VARCHAR, game VARCHAR)",
+      "question": "What was the series count at for game 5?",
+      "gold_sql": "SELECT series FROM table_11963601_11 WHERE game = 5",
+      "base": {
+        "prediction": "SELECT COUNT(series) FROM table_11963601_11 WHERE game = '5'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 202.03
+      },
+      "lora": {
+        "prediction": "SELECT COUNT(series) FROM table_11963601_11 WHERE game = 5",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 213.42
+      }
+    },
+    {
+      "id": "eval_15",
+      "is_fixed": true,
+      "category": "multi_condition",
+      "context": "CREATE TABLE table_name_83 (number_of_dances INTEGER, place VARCHAR, average VARCHAR)",
+      "question": "What is the lowest number of dances with a less than 2 place and an average smaller than 27.5?",
+      "gold_sql": "SELECT MIN(number_of_dances) FROM table_name_83 WHERE place < 2 AND average < 27.5",
+      "base": {
+        "prediction": "```sql\nSELECT MIN(number_of_dances) \nFROM table_name_83 \nWHERE place < '2' AND average < '27.5';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 336.47
+      },
+      "lora": {
+        "prediction": "SELECT MIN(number_of_dances) FROM table_name_83 WHERE place < 2 AND average < 27.5",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 288.42
+      }
+    },
+    {
+      "id": "eval_16",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_26 (year_introduced INTEGER, memory__gb_ VARCHAR)",
+      "question": "Which Year Introduced has a Memory (GB) of 0.125\u20132?",
+      "gold_sql": "SELECT MAX(year_introduced) FROM table_name_26 WHERE memory__gb_ = \"0.125\u20132\"",
+      "base": {
+        "prediction": "SELECT year_introduced FROM table_name_26 WHERE memory__gb_ = '0.125\u20132'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 251.38
+      },
+      "lora": {
+        "prediction": "SELECT SUM(year_introduced) FROM table_name_26 WHERE memory__gb_ = \"0.125\u20132\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 287.23
+      }
+    },
+    {
+      "id": "eval_17",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_6 (away_team VARCHAR, home_team VARCHAR)",
+      "question": "What is the away team score when Home team is fitzroy?",
+      "gold_sql": "SELECT away_team AS score FROM table_name_6 WHERE home_team = \"fitzroy\"",
+      "base": {
+        "prediction": "SELECT away_team FROM table_name_6 WHERE home_team = 'fitzroy'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 201.7
+      },
+      "lora": {
+        "prediction": "SELECT away_team FROM table_name_6 WHERE home_team = \"fitzroy\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 213.95
+      }
+    },
+    {
+      "id": "eval_18",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_82 (location VARCHAR, year INTEGER)",
+      "question": "What was the location for a year later than 2012?",
+      "gold_sql": "SELECT location FROM table_name_82 WHERE year > 2012",
+      "base": {
+        "prediction": "SELECT location FROM table_name_82 WHERE year > 2012",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 160.53
+      },
+      "lora": {
+        "prediction": "SELECT location FROM table_name_82 WHERE year > 2012",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 173.22
+      }
+    },
+    {
+      "id": "eval_19",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_30 (opponent VARCHAR, attendance VARCHAR)",
+      "question": "Who was the opponent in the game that had an attendance of 60,066?",
+      "gold_sql": "SELECT opponent FROM table_name_30 WHERE attendance = \"60,066\"",
+      "base": {
+        "prediction": "SELECT opponent FROM table_name_30 WHERE attendance = '60,066'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 181.12
+      },
+      "lora": {
+        "prediction": "SELECT opponent FROM table_name_30 WHERE attendance = \"60,066\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 193.13
+      }
+    },
+    {
+      "id": "eval_20",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_69 (bask VARCHAR, indoor_track VARCHAR, school VARCHAR)",
+      "question": "What is the basketball status for Valparaiso who has an indoor track status of yes?",
+      "gold_sql": "SELECT bask FROM table_name_69 WHERE indoor_track = \"yes\" AND school = \"valparaiso\"",
+      "base": {
+        "prediction": "SELECT bask FROM table_name_69 WHERE indoor_track = 'yes' AND school = 'valparaiso'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 275.18
+      },
+      "lora": {
+        "prediction": "SELECT bask FROM table_name_69 WHERE indoor_track = \"yes\" AND school = \"valparaiso\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 287.6
+      }
+    },
+    {
+      "id": "eval_21",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_62 (rank INTEGER, player VARCHAR)",
+      "question": "Which Rank has a Player of matt ruth?",
+      "gold_sql": "SELECT SUM(rank) FROM table_name_62 WHERE player = \"matt ruth\"",
+      "base": {
+        "prediction": "SELECT rank FROM table_name_62 WHERE player = 'matt ruth'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 183.25
+      },
+      "lora": {
+        "prediction": "SELECT MAX(rank) FROM table_name_62 WHERE player = \"matt ruth\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 213.88
+      }
+    },
+    {
+      "id": "eval_22",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_70 (city_location VARCHAR, pole_position VARCHAR, winning_driver VARCHAR)",
+      "question": "Where did Rick Mears win, after starting in Pole Position?",
+      "gold_sql": "SELECT city_location FROM table_name_70 WHERE pole_position = \"rick mears\" AND winning_driver = \"rick mears\"",
+      "base": {
+        "prediction": "SELECT city_location FROM table_name_70 WHERE pole_position = 'pole_position' AND winning_driver = 'rick mears'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 283.83
+      },
+      "lora": {
+        "prediction": "SELECT city_location FROM table_name_70 WHERE winning_driver = \"rick mears\" AND pole_position = \"starting\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 287.16
+      }
+    },
+    {
+      "id": "eval_23",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_72 (date VARCHAR, championship VARCHAR)",
+      "question": "What is Date, when Championship is Mackay?",
+      "gold_sql": "SELECT date FROM table_name_72 WHERE championship = \"mackay\"",
+      "base": {
+        "prediction": "SELECT date FROM table_name_72 WHERE championship = 'mackay'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 173.31
+      },
+      "lora": {
+        "prediction": "SELECT date FROM table_name_72 WHERE championship = \"mackay\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 192.48
+      }
+    },
+    {
+      "id": "eval_24",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_88 (Severe INTEGER, strongest_storm VARCHAR, tropical_lows VARCHAR)",
+      "question": "What is the least number of tropical cyclones when the strongest storm was Tiffany and less than 10 tropical lows.",
+      "gold_sql": "SELECT MIN(Severe) AS tropical_cyclones FROM table_name_88 WHERE strongest_storm = \"tiffany\" AND tropical_lows > 10",
+      "base": {
+        "prediction": "```sql\nSELECT MIN(Severe) \nFROM table_name_88 \nWHERE strongest_storm = 'Tiffany' AND tropical_lows < '10';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 477.56
+      },
+      "lora": {
+        "prediction": "SELECT MIN(Severe) FROM table_name_88 WHERE tropical_lows = \"tiffany\" AND strongest_storm < 10",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 323.71
+      }
+    },
+    {
+      "id": "eval_25",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_48 (competition VARCHAR, away_result VARCHAR, season VARCHAR)",
+      "question": "Away result of 0\u20133, and a Season of 1969-70 is what competition?",
+      "gold_sql": "SELECT competition FROM table_name_48 WHERE away_result = \"0\u20133\" AND season = \"1969-70\"",
+      "base": {
+        "prediction": "SELECT competition FROM table_name_48 WHERE away_result = \"0\u20133\" AND season = \"1969-70\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 281.9
+      },
+      "lora": {
+        "prediction": "SELECT competition FROM table_name_48 WHERE away_result = \"0\u20133\" AND season = \"1969\u201370\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 298.92
+      }
+    },
+    {
+      "id": "eval_26",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_39 (version VARCHAR, genre VARCHAR, title VARCHAR)",
+      "question": "What is Version, when Genre is \"Action\", and when Title is \"Hairball\"?",
+      "gold_sql": "SELECT version FROM table_name_39 WHERE genre = \"action\" AND title = \"hairball\"",
+      "base": {
+        "prediction": "```sql\nSELECT version \nFROM table_name_39 \nWHERE genre = 'Action' AND title = 'Hairball';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 292.13
+      },
+      "lora": {
+        "prediction": "SELECT version FROM table_name_39 WHERE genre = \"action\" AND title = \"hairball\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 246.23
+      }
+    },
+    {
+      "id": "eval_27",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_45 (season INTEGER, coach VARCHAR, actual_adjusted_record VARCHAR)",
+      "question": "What is the average Season for coach Fisher, and an actual adjusted record of 0\u201311?",
+      "gold_sql": "SELECT AVG(season) FROM table_name_45 WHERE coach = \"fisher\" AND actual_adjusted_record = \"0\u201311\"",
+      "base": {
+        "prediction": "SELECT AVG(season) FROM table_name_45 WHERE coach = 'Fisher' AND actual_adjusted_record = '0\u201311'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 315.24
+      },
+      "lora": {
+        "prediction": "SELECT AVG(season) FROM table_name_45 WHERE coach = \"fisher\" AND actual_adjusted_record = \"0\u201311\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 328.62
+      }
+    },
+    {
+      "id": "eval_28",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_13 (away_team VARCHAR, footytab_winner VARCHAR)",
+      "question": "What is the Away team when the FootyTAB winner was st. george?",
+      "gold_sql": "SELECT away_team FROM table_name_13 WHERE footytab_winner = \"st. george\"",
+      "base": {
+        "prediction": "SELECT away_team FROM table_name_13 WHERE footytab_winner = \"st. george\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 228.86
+      },
+      "lora": {
+        "prediction": "SELECT away_team FROM table_name_13 WHERE footytab_winner = \"st. george\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 246.74
+      }
+    },
+    {
+      "id": "eval_29",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_45 (pick__number VARCHAR, player VARCHAR)",
+      "question": "What is the Pick # for brent meeke?",
+      "gold_sql": "SELECT pick__number FROM table_name_45 WHERE player = \"brent meeke\"",
+      "base": {
+        "prediction": "SELECT pick__number FROM table_name_45 WHERE player = 'brent meeke'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 202.29
+      },
+      "lora": {
+        "prediction": "SELECT pick__number FROM table_name_45 WHERE player = \"brent meeke\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 224.35
+      }
+    },
+    {
+      "id": "eval_30",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_34 (result VARCHAR, city VARCHAR)",
+      "question": "What was the result of the game in halifax?",
+      "gold_sql": "SELECT result FROM table_name_34 WHERE city = \"halifax\"",
+      "base": {
+        "prediction": "SELECT result FROM table_name_34 WHERE city = 'halifax'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 163.57
+      },
+      "lora": {
+        "prediction": "SELECT result FROM table_name_34 WHERE city = \"halifax\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 182.12
+      }
+    },
+    {
+      "id": "eval_31",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_10818465_1 (ga_date VARCHAR, processor_frequency VARCHAR)",
+      "question": "What ga date do the models with 1.0, 1.2, 1.4ghz processor frequencies have?",
+      "gold_sql": "SELECT ga_date FROM table_10818465_1 WHERE processor_frequency = \"1.0, 1.2, 1.4GHz\"",
+      "base": {
+        "prediction": "SELECT ga_date FROM table_10818465_1 WHERE processor_frequency = '1.0' OR processor_frequency = '1.2' OR processor_frequency = '1.4ghz'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 432.07
+      },
+      "lora": {
+        "prediction": "SELECT ga_date FROM table_10818465_1 WHERE processor_frequency = \"1.0, 1.2, 1.4ghz\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 373.15
+      }
+    },
+    {
+      "id": "eval_32",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_61 (attendance VARCHAR, record VARCHAR)",
+      "question": "Name the attendance with record of 34-51",
+      "gold_sql": "SELECT attendance FROM table_name_61 WHERE record = \"34-51\"",
+      "base": {
+        "prediction": "SELECT attendance FROM table_name_61 WHERE record = \"34-51\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 182.97
+      },
+      "lora": {
+        "prediction": "SELECT attendance FROM table_name_61 WHERE record = \"34-51\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 192.28
+      }
+    },
+    {
+      "id": "eval_33",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_41 (result VARCHAR, attendance VARCHAR)",
+      "question": "What are the results for the game with 82,113 attending?",
+      "gold_sql": "SELECT result FROM table_name_41 WHERE attendance = \"82,113\"",
+      "base": {
+        "prediction": "SELECT result FROM table_name_41 WHERE attendance = \"82,113\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 184.6
+      },
+      "lora": {
+        "prediction": "SELECT result FROM table_name_41 WHERE attendance = \"82,113\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 192.38
+      }
+    },
+    {
+      "id": "eval_34",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_48 (played INTEGER, first_game VARCHAR, drawn VARCHAR)",
+      "question": "What is the average number of games played associated with a first game in 1997 and over 0 games drawn?",
+      "gold_sql": "SELECT AVG(played) FROM table_name_48 WHERE first_game = 1997 AND drawn > 0",
+      "base": {
+        "prediction": "```sql\nSELECT AVG(played) \nFROM table_name_48 \nWHERE first_game = '1997' AND drawn > '0';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 331.95
+      },
+      "lora": {
+        "prediction": "SELECT AVG(played) FROM table_name_48 WHERE first_game = \"1997\" AND drawn > 0",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 282.43
+      }
+    },
+    {
+      "id": "eval_35",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_64 (score VARCHAR, home VARCHAR)",
+      "question": "Home of kings had what score?",
+      "gold_sql": "SELECT score FROM table_name_64 WHERE home = \"kings\"",
+      "base": {
+        "prediction": "SELECT score FROM table_name_64 WHERE home = 'kings'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 276.26
+      },
+      "lora": {
+        "prediction": "SELECT score FROM table_name_64 WHERE home = \"kings\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 182.38
+      }
+    },
+    {
+      "id": "eval_36",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_69 (top_10 VARCHAR, starts VARCHAR, avg_finish VARCHAR)",
+      "question": "How many top 10s belong to the team with a start of 7 and an average finish less than 16.7?",
+      "gold_sql": "SELECT COUNT(top_10) FROM table_name_69 WHERE starts = 7 AND avg_finish < 16.7",
+      "base": {
+        "prediction": "```sql\nSELECT COUNT(top_10 FROM table_name_69 WHERE starts = '7' AND avg_finish < '16.7');\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 310.05
+      },
+      "lora": {
+        "prediction": "SELECT COUNT(top_10 FROM table_name_69 WHERE starts = 7 AND avg_finish < 16.7)",
+        "raw_format_ok": true,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 287.11
+      }
+    },
+    {
+      "id": "eval_37",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_81 (Id VARCHAR)",
+      "question": "What is the highest value for 1970, when the value for 1960 is less than 61.9, when the value for 1980 is less than 3.8, when the value for 1990 is 3.3, and when the value for 2000 is greater than 3.2?",
+      "gold_sql": "SELECT MAX(1970) FROM table_name_81 WHERE 1960 < 61.9 AND 1980 < 3.8 AND 1990 = 3.3 AND 2000 > 3.2",
+      "base": {
+        "prediction": "```sql\nSELECT MAX(Id) \nFROM table_name_81 \nWHERE Id IN (1970, 1980, 1990, 2000) \nAND (1960 < 61.9 OR 1980 < 3.8 OR 1990 = 3.3 OR 2000 > 3.2);\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 753.41
+      },
+      "lora": {
+        "prediction": "SELECT MAX(1970) FROM table_name_81 WHERE 1960 < 61.9 AND 1980 < 3.8 AND 1990 = 3.3 AND 2000 > 3.2",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 539.1
+      }
+    },
+    {
+      "id": "eval_38",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_11236195_2 (losingteam VARCHAR, score VARCHAR)",
+      "question": "Which losing team had a score of 24-12?",
+      "gold_sql": "SELECT losingteam FROM table_11236195_2 WHERE score = \"24-12\"",
+      "base": {
+        "prediction": "SELECT losingteam FROM table_11236195_2 WHERE score = \"24-12\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 221.96
+      },
+      "lora": {
+        "prediction": "SELECT losingteam FROM table_11236195_2 WHERE score = \"24-12\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 234.88
+      }
+    },
+    {
+      "id": "eval_39",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_95 (year INTEGER, round VARCHAR, winner VARCHAR)",
+      "question": "What year did Ivanovic win with Ivanovic greater than 4 and round of R16?",
+      "gold_sql": "SELECT SUM(year) FROM table_name_95 WHERE winner = \"ivanovic\" AND \"ivanovic\" > 4 AND round = \"r16\"",
+      "base": {
+        "prediction": "SELECT year FROM table_name_95 WHERE winner = 'ivanovic' AND round = 'r16'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 241.53
+      },
+      "lora": {
+        "prediction": "SELECT MAX(year) FROM table_name_95 WHERE winner = \"ivanovic\" AND round = \"r16\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 276.46
+      }
+    },
+    {
+      "id": "eval_40",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_2186447_1 (opponents VARCHAR, score VARCHAR)",
+      "question": "Who was playing when the score was 5\u20137, 6\u20137 (4\u20137)?",
+      "gold_sql": "SELECT opponents FROM table_2186447_1 WHERE score = \"5\u20137, 6\u20137 (4\u20137)\"",
+      "base": {
+        "prediction": "SELECT opponents FROM table_2186447_1 WHERE score = \"5\u20137, 6\u20137 (4\u20137)\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 301.47
+      },
+      "lora": {
+        "prediction": "SELECT opponents FROM table_2186447_1 WHERE score = \"5\u20137, 6\u20137 (4\u20137)\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 318.01
+      }
+    },
+    {
+      "id": "eval_41",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_42 (competition VARCHAR, date VARCHAR)",
+      "question": "Which competition was on August 11, 1996?",
+      "gold_sql": "SELECT competition FROM table_name_42 WHERE date = \"august 11, 1996\"",
+      "base": {
+        "prediction": "SELECT competition FROM table_name_42 WHERE date = 'august 11, 1996'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 228.88
+      },
+      "lora": {
+        "prediction": "SELECT competition FROM table_name_42 WHERE date = \"august 11, 1996\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 243.95
+      }
+    },
+    {
+      "id": "eval_42",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_47 (date VARCHAR, venue VARCHAR)",
+      "question": "what is the date when the venue is junction oval?",
+      "gold_sql": "SELECT date FROM table_name_47 WHERE venue = \"junction oval\"",
+      "base": {
+        "prediction": "SELECT date FROM table_name_47 WHERE venue = 'junction oval'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 169.2
+      },
+      "lora": {
+        "prediction": "SELECT date FROM table_name_47 WHERE venue = \"junction oval\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 182.01
+      }
+    },
+    {
+      "id": "eval_43",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_99 (first_elected INTEGER, district VARCHAR, committee VARCHAR)",
+      "question": "What is the Highest first elected year that has a district of 06.0 6, and a committee of economic matters?",
+      "gold_sql": "SELECT MAX(first_elected) FROM table_name_99 WHERE district = \"06.0 6\" AND committee = \"economic matters\"",
+      "base": {
+        "prediction": "SELECT MAX(first_elected) FROM table_name_99 WHERE district = '06.0 6' AND committee = 'economic matters'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 301.39
+      },
+      "lora": {
+        "prediction": "SELECT MAX(first_elected) FROM table_name_99 WHERE district = \"06.0 6\" AND committee = \"economic matters\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 329.54
+      }
+    },
+    {
+      "id": "eval_44",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_95 (general_election VARCHAR, _number_of_seats_won VARCHAR, _number_of_candidates VARCHAR)",
+      "question": "How many general elections that have won smaller than 23 with candidates larger than 108?",
+      "gold_sql": "SELECT COUNT(general_election) FROM table_name_95 WHERE _number_of_seats_won < 23 AND _number_of_candidates > 108",
+      "base": {
+        "prediction": "```sql\nSELECT COUNT(*) \nFROM table_name_95 \nWHERE _number_of_seats_won < '23' AND _number_of_candidates > '108';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 385.88
+      },
+      "lora": {
+        "prediction": "SELECT COUNT(general_election) FROM table_name_95 WHERE _number_of_seats_won < 23 AND _number_of_candidates > 108",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 361.19
+      }
+    },
+    {
+      "id": "eval_45",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_14598_5 (s_hindu VARCHAR, buddhist VARCHAR)",
+      "question": "What is the data point for s hindu where the buddhist data point is 73.0%?",
+      "gold_sql": "SELECT COUNT(s_hindu) FROM table_14598_5 WHERE buddhist = \"73.0%\"",
+      "base": {
+        "prediction": "SELECT s_hindu FROM table_14598_5 WHERE buddhist = '73.0'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 241.9
+      },
+      "lora": {
+        "prediction": "SELECT s_hindu FROM table_14598_5 WHERE buddhist = \"73.0%\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 257.41
+      }
+    },
+    {
+      "id": "eval_46",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_87 (rank INTEGER, points VARCHAR, team VARCHAR, name VARCHAR)",
+      "question": "What's the rank of Igor Rako\u010devi\u0107 of Tau Cer\u00e1mica with more than 377 points?",
+      "gold_sql": "SELECT SUM(rank) FROM table_name_87 WHERE team = \"tau cer\u00e1mica\" AND name = \"igor rako\u010devi\u0107\" AND points > 377",
+      "base": {
+        "prediction": "SELECT rank FROM table_name_87 WHERE points > '377' AND name = 'igor rakocevic'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 262.78
+      },
+      "lora": {
+        "prediction": "SELECT MAX(rank) FROM table_name_87 WHERE points > 377 AND name = \"igor rakocevi\u0107\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 286.74
+      }
+    },
+    {
+      "id": "eval_47",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_30 (week_4_sept_21 VARCHAR, week_10_nov_2 VARCHAR)",
+      "question": "What is the week 4 opponent for the year with a week 10 opponent of Michigan State (8-2)?",
+      "gold_sql": "SELECT week_4_sept_21 FROM table_name_30 WHERE week_10_nov_2 = \"michigan state (8-2)\"",
+      "base": {
+        "prediction": "```sql\nSELECT week_4_sept_21\nFROM table_name_30\nWHERE week_10_nov_2 = 'Michigan State (8-2)';\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 392.02
+      },
+      "lora": {
+        "prediction": "SELECT week_4_sept_21 FROM table_name_30 WHERE week_10_nov_2 = \"michigan state (8-2)\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 368.7
+      }
+    },
+    {
+      "id": "eval_48",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_22 (number VARCHAR, name VARCHAR)",
+      "question": "What number is Tony Dixon?",
+      "gold_sql": "SELECT number FROM table_name_22 WHERE name = \"tony dixon\"",
+      "base": {
+        "prediction": "SELECT number FROM table_name_22 WHERE name = 'Tony Dixon'",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": false,
+        "latency_ms": 167.48
+      },
+      "lora": {
+        "prediction": "SELECT number FROM table_name_22 WHERE name = \"tony dixon\"",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 200.76
+      }
+    },
+    {
+      "id": "eval_49",
+      "is_fixed": false,
+      "category": "",
+      "context": "CREATE TABLE table_name_31 (vuelta_wins VARCHAR, country VARCHAR, points VARCHAR)",
+      "question": "How many times is the country ireland and points more than 4?",
+      "gold_sql": "SELECT COUNT(vuelta_wins) FROM table_name_31 WHERE country = \"ireland\" AND points > 4",
+      "base": {
+        "prediction": "```sql\nSELECT COUNT(*) \nFROM table_name_31 \nWHERE country = 'ireland' AND points > 4;\n```",
+        "raw_format_ok": false,
+        "sqlite_valid": false,
+        "exact_match": false,
+        "latency_ms": 288.46
+      },
+      "lora": {
+        "prediction": "SELECT COUNT(vuelta_wins) FROM table_name_31 WHERE country = \"ireland\" AND points > 4",
+        "raw_format_ok": true,
+        "sqlite_valid": true,
+        "exact_match": true,
+        "latency_ms": 295.12
+      }
+    }
+  ],
+  "artifact_manifest": [
+    {
+      "path": "reports/REPLICATION_REPORT.md",
+      "size_bytes": 18768,
+      "size_human": "18.3 KB",
+      "sha256": "c04eaace51fd4df2f64b263b3fa09812b2652b5dd70dba7ecf5253080a94aca5"
+    },
+    {
+      "path": "reports/VERDICT.md",
+      "size_bytes": 4114,
+      "size_human": "4.0 KB",
+      "sha256": "220cfbf2cd1a29ef34121c29355acd90d2f193f57a9ad8f3184c0e8a16721126"
+    },
+    {
+      "path": "data/eval_samples.json",
+      "size_bytes": 15379,
+      "size_human": "15.0 KB",
+      "sha256": "495155ad70f9d3713a3ef1529457c31b03cd43003fa9599ed8ed479102d7db32"
+    },
+    {
+      "path": "data/fixed_prompts.json",
+      "size_bytes": 2150,
+      "size_human": "2.1 KB",
+      "sha256": "4aaa45b028c41a8c5f8e490583c9a3f7456748500c8ae21793cb512d546f3c19"
+    },
+    {
+      "path": "data/train_samples.json",
+      "size_bytes": 303231,
+      "size_human": "296.1 KB",
+      "sha256": "f8e41f6207d5275321ef9a08bd83f9f0707912ec3dc24ec35a8f1599549e121b"
+    },
+    {
+      "path": "metrics/baseline_eval.json",
+      "size_bytes": 56742,
+      "size_human": "55.4 KB",
+      "sha256": "e968436c9e620c8212f09117cd15fa939b9cb44bc6d350313f7b27863f832db3"
+    },
+    {
+      "path": "metrics/hardware_check.json",
+      "size_bytes": 262,
+      "size_human": "262 B",
+      "sha256": "44672f2810172c399ecf97ffc24f1772b97e22bc6b916403f6647eea35ed646d"
+    },
+    {
+      "path": "metrics/lora_eval.json",
+      "size_bytes": 53252,
+      "size_human": "52.0 KB",
+      "sha256": "0e5dc250d3af79c93cae9aeb2d8e198f9073da07e4274a546480f6408040a3ab"
+    },
+    {
+      "path": "metrics/lora_inspect.json",
+      "size_bytes": 860,
+      "size_human": "860 B",
+      "sha256": "37ec5aca703cb0dfd2e5e2c7e4de18a3fb1716235ac1fcabe9f93aba35c23166"
+    },
+    {
+      "path": "metrics/paper_analysis.json",
+      "size_bytes": 19549,
+      "size_human": "19.1 KB",
+      "sha256": "8913be5c955fc633ee96cc32ac0842749d2e2419078bacf05a0ca912fc82a9a4"
+    },
+    {
+      "path": "metrics/train_history_r32.json",
+      "size_bytes": 8802,
+      "size_human": "8.6 KB",
+      "sha256": "b94f21475f3a7a91a49c9116603f3de4b8243a98f87e92cceb568c3e30c8ba97"
+    },
+    {
+      "path": "metrics/train_history_r8.json",
+      "size_bytes": 8809,
+      "size_human": "8.6 KB",
+      "sha256": "0d8c459e8f3169c5bed46c27c2f02378928ef8abcbdcffe166f5bbbf3f5c5883"
+    },
+    {
+      "path": "metrics/verify_claims.json",
+      "size_bytes": 6928,
+      "size_human": "6.8 KB",
+      "sha256": "f34cde5327afc77d39fa485af7c766a374c894754bb98a2f280ac90fc51cfac2"
+    },
+    {
+      "path": "metrics/pytest.log",
+      "size_bytes": 1480,
+      "size_human": "1.4 KB",
+      "sha256": "73e4bed3f24376404ecfca25ef16b07073c216c50e9586c8b511992ccf44bb28"
+    },
+    {
+      "path": "figures/amplification_factor.png",
+      "size_bytes": 176570,
+      "size_human": "172.4 KB",
+      "sha256": "5fbfffa3f876c39cc954f38d95d5d5333faa02d935760f28d0fe8a62edf780dd"
+    },
+    {
+      "path": "figures/before_after_metrics.png",
+      "size_bytes": 57556,
+      "size_human": "56.2 KB",
+      "sha256": "a0bc4ea1d351c3c042a0a35a7d64396b87aebd28e50349578492461958793f39"
+    },
+    {
+      "path": "figures/latency_comparison.png",
+      "size_bytes": 53269,
+      "size_human": "52.0 KB",
+      "sha256": "17592a5c4264fe633c35e472a20d5cd48f0605a8cf51478aead1f2abe476bbed"
+    },
+    {
+      "path": "figures/subspace_similarity.png",
+      "size_bytes": 81509,
+      "size_human": "79.6 KB",
+      "sha256": "2afa2674034070b698cf08d375ada697e5aec18b595b71e296d5f592827044ba"
+    },
+    {
+      "path": "figures/training_loss.png",
+      "size_bytes": 96216,
+      "size_human": "94.0 KB",
+      "sha256": "4a0d817a972e4a735feb22a0f507634b2fd15e23fb6d5cd1054a1a82dbdad544"
+    }
+  ]
+}
