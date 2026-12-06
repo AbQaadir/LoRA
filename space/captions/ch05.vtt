@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:14.775
+Untouched baseline on 50 held-out queries: `36/50` plain SQL (`72%`), `36/50` raw SQLite compiling (`72%`), and only `7/50` normalized exact match (`14%`).
+
+2
+00:00:15.625 --> 00:00:35.650
+With LoRA enabled on the exact same 50 queries: Plain SQL `36 → 50/50` (`100%`), Raw Compiles `36 → 49/50` (`98%`), Exact Match `7 → 32/50` (`14% → 64%`, `+50 pp`, `±13 pp` 95% CI). Minnesota (`eval_1`) matches verbatim.
+
+3
+00:00:36.600 --> 00:00:58.525
+Residual miss (`eval_0`): both models produce schema-valid SQLite SQL yet preserve lowercase `"станишић"` instead of gold `"Станишић"`. Compilation checks grammar; strict matching reveals the full truth.

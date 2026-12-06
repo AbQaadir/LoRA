@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.650
+`adapter_model.safetensors` is just `3.258 MiB` — `723.5×` smaller than the `2.302 GiB` bf16 base (full folder is `19.686 MiB` only because it bundles the shared `16 MiB` tokenizer).
+
+2
+00:00:09.500 --> 00:00:26.625
+Calling `merge_and_unload()` folds `(α/r)BA` directly into `W₀`. Across 50 synchronized MPS trials (B=1, L=128): Base `20.09 ms` · Unmerged `22.43 ms (+11.7%)` · Merged `20.59 ms` with identical greedy outputs.
+
+3
+00:00:27.575 --> 00:00:45.225
+Unmerged in-memory hot-swap on `eval_4`: `disable_adapter()` (`1.83 ms`) reverts to Markdown-wrapped SQL rejected by SQLite; `enable_adapter()` (`<0.01 ms`) restores exact raw SQL instantly.

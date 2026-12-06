@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:23.275
+Paper Section 7.3 (Table 7) SVD of `ΔW` on Layer 8: top 2 singular directions hold `77.0%` (`q_proj`) and `75.3%` (`v_proj`) of update energy, amplifying dormant task features (`1.44×` q / `1.70×` v across 16 layers).
+
+2
+00:00:24.175 --> 00:00:47.550
+Paper Section 7.2 (Figure 3, Footnote 7): training a second `r=32` adapter yields Layer 8 Grassmann overlap `φ(1,32) = 0.939` (`ΔW_q`) and `0.975` (`ΔW_v`) vs `0.013` random. Different ranks converge onto the same subspace.
+
+3
+00:00:48.500 --> 00:00:58.575
+Inspect all 50 held-out SQL pairs, interactive 16-layer SVD inspector, SHA-256 artifact manifest, and 7-command local reproduction runbook in the Evidence Lab.

@@ -1,0 +1,384 @@
+meta:
+  title: "One Broken Query · LoRA Explained"
+  voice: af_heart
+  lang_code: a
+  speed: 0.88
+  sample_rate: 24000
+  bitrate: 64000
+  inter_beat_pause_s: 0.80
+
+chapters:
+  - id: ch01
+    number: 1
+    title: "The Backwards Query"
+    summary: "Open on a real held-out question where both SQL queries compile, yet Base flips the columns while LoRA nails it."
+    beats:
+      - id: ch01-b1
+        pause_s: 0.75
+        stage:
+          headline: "Which column answers the question?"
+          subline: "Two columns in the table: high_rebounds and team."
+        spoken: >
+          Ask [Llama](/ˈlɑːmə/) three point two, a one-billion-parameter model, who led Minnesota in rebounds.
+          The table has just two columns: high rebounds and team.
+        display: >
+          Ask Llama 3.2 (1B) who led Minnesota in rebounds. The table has just two columns: `high_rebounds` and `team`.
+        cues:
+          - at: "Minnesota"
+            state: "question_focus"
+          - at: "two columns"
+            state: "schema_fields"
+      - id: ch01-b2
+        pause_s: 0.85
+        pause_after_beat: true
+        stage:
+          headline: "Predict the SELECT column"
+          subline: "Pick before revealing both recorded answers."
+        spoken: >
+          Before we show what happened, take a guess. Which column should the query return?
+        display: >
+          Before we show what happened, take a guess: which column should the SQL query return?
+        cues:
+          - at: "Which column"
+            state: "prediction_prompt"
+      - id: ch01-b3
+        pause_s: 0.90
+        stage:
+          headline: "Both compile. Only one is right."
+          subline: "Base flips the columns; LoRA selects high_rebounds."
+        spoken: >
+          Both answers compile cleanly in [SQLite](/ˈsiːkwəl laɪt/) without a single error.
+          Look closer. The untouched base model flipped the columns — it returns the team, and searches for Minnesota inside rebounds.
+          Now attach a tiny patch touching less than one weight in a thousand.
+          Suddenly, the exact same model selects high rebounds and filters by team.
+        display: >
+          Both answers compile cleanly in SQLite — yet the untouched base model flips the columns, returning `team`
+          where `high_rebounds = 'Minnesota'`. Attach a tiny LoRA patch (`0.0689%` new weights), and the exact same
+          model selects `high_rebounds` where `team = "Minnesota"`.
+        cues:
+          - at: "Both answers compile"
+            state: "reveal_both"
+          - at: "flipped the columns"
+            state: "highlight_base_error"
+          - at: "selects high rebounds"
+            state: "highlight_lora_win"
+      - id: ch01-b4
+        pause_s: 0.80
+        stage:
+          headline: "0.0689% new weights fixed it."
+          subline: "851,968 trainable parameters · Apple M5 Pro."
+          metric: "0.0689%"
+        spoken: >
+          How can changing almost nothing change everything?
+          Everything you are about to see was reproduced locally on one laptop.
+        display: >
+          How can changing almost nothing (`0.0689%` of weights) change everything?
+          Every number ahead was reproduced locally on an Apple M5 Pro.
+        cues:
+          - at: "changing almost nothing"
+            state: "mystery_hook"
+
+  - id: ch02
+    number: 2
+    title: "The Scaling Wall"
+    summary: "Why retraining every weight turns multi-task specialization into a 230 GiB storage and serving wall."
+    beats:
+      - id: ch02-b1
+        pause_s: 0.80
+        stage:
+          headline: "100 full fine-tunes cost 230 GiB."
+          subline: "Every task clones the entire 2.30 GiB model."
+          metric: "230.2 GiB"
+        spoken: >
+          The obvious way to fix that mistake is to retrain the entire model.
+          For one task, fine — a two-gigabyte checkpoint sits easily on disk.
+          Now imagine a hundred specialized skills: customer support, legal search, code review, database queries.
+          Full fine-tuning clones the entire brain every single time, piling up over two hundred gigabytes of duplicate weights.
+        display: >
+          Retraining the entire model works for one task (`2.30 GiB`). At 100 specialized skills, full fine-tuning
+          clones the entire brain every time — piling up `230.2 GiB` of duplicate checkpoints.
+        cues:
+          - at: "two-gigabyte"
+            state: "single_monolith"
+          - at: "a hundred specialized"
+            state: "monolith_wall"
+      - id: ch02-b2
+        pause_s: 0.85
+        stage:
+          headline: "One frozen brain. Tiny detours."
+          subline: "100 LoRA skills fit in 2.62 GiB total."
+          metric: "2.62 GiB"
+        spoken: >
+          Serving them is even harder, and rewriting every weight risks erasing the language fluency you started with.
+          In twenty twenty-one, the [LoRA](/ˈlɔːɹə/) paper asked a sharper question: what if each new skill doesn't need a new brain, just a tiny detour beside the frozen one?
+        display: >
+          Rewriting every weight risks forgetting general skills and explodes serving memory.
+          Hu et al. (2021) asked: what if each skill lives in a tiny low-rank detour beside one frozen base (`2.62 GiB` for 100 tasks)?
+        cues:
+          - at: "tiny detour"
+            state: "lora_orbit"
+
+  - id: ch03
+    number: 3
+    title: "The Zero-Init Detour"
+    summary: "Lock W₀, attach a rank-8 A→B bottleneck with B initialized to zero, and preserve exact step-0 identity."
+    beats:
+      - id: ch03-b1
+        pause_s: 0.80
+        stage:
+          headline: "Freeze W₀. Wire a rank-8 detour."
+          subline: "A squeezes to 8 dims; B expands back out."
+        spoken: >
+          Look inside a single attention weight matrix — four million numbers already fluent in English and [SQL](/ˌɛs kjuː ˈɛl/).
+          Lock every one of them completely so gradients never touch them.
+          Beside that frozen wall, wire a slim two-step bypass: matrix A squeezes the signal down to just eight numbers, and matrix B expands it right back out.
+        display: >
+          Freeze every original weight matrix `W₀` (`2048×2048`, ~4.19M params) so gradients never touch it.
+          Wire a slim parallel bypass: `A` projects down to rank `r = 8`, and `B` projects back up.
+        cues:
+          - at: "Lock every one"
+            state: "lock_w0"
+          - at: "slim two-step bypass"
+            state: "wire_ab"
+      - id: ch03-b2
+        pause_s: 0.90
+        stage:
+          headline: "B₀ = 0 preserves step-0 identity."
+          subline: "Verified max logit difference vs. base: 0.0."
+          metric: "0.0"
+        spoken: >
+          Here is the quiet genius of the design. Matrix B starts at exact zero.
+          At step zero, the bypass adds nothing at all — the model's logits match the untouched base bit for bit.
+          You never break what already works; training only learns the correction.
+        display: >
+          Initialize `B₀ = 0` so at step 0 the detour outputs exact zero (`max |Δlogit| = 0.0` vs. untouched base).
+          You never break pre-trained fluency — training learns only the correction.
+        cues:
+          - at: "exact zero"
+            state: "zero_init_identity"
+      - id: ch03-b3
+        pause_s: 0.85
+        stage:
+          headline: "h = W₀x + (α/r)BAx"
+          subline: "851,968 trainable params (0.0689%) across 16 layers."
+          metric: "851,968"
+        spoken: >
+          Apply this rank-eight bypass to query and value projections across all sixteen layers, and less than one tenth of one percent of the network is trainable.
+          Over ninety-nine point nine percent stays completely frozen.
+        display: >
+          Across all 16 GQA layers (`q_proj`: 2048×2048, `v_proj`: 512×2048, `r=8`, `α=16`),
+          exactly `851,968` parameters are trainable (`0.0689%`) while `99.9311%` stay frozen.
+        cues:
+          - at: "less than one tenth"
+            state: "formula_and_params"
+
+  - id: ch04
+    number: 4
+    title: "Teaching Only the Answer"
+    summary: "Seal 50 held-out queries in a test vault, mask prompt tokens from loss, and converge in 126 steps."
+    beats:
+      - id: ch04-b1
+        pause_s: 0.80
+        stage:
+          headline: "1,000 to train. 50 sealed away."
+          subline: "Minnesota stays locked in the held-out vault."
+          metric: "1,000 / 50"
+        spoken: >
+          To train the detour cleanly, we take one thousand real schema-and-question pairs, and seal fifty separate questions — including Minnesota — inside a held-out vault the model never sees during training.
+        display: >
+          Using deterministic `seed=42` on `b-mc2/sql-create-context`, we train on 1,000 examples and seal 50 held-out
+          queries — including Minnesota (`eval_1`) — strictly in the evaluation vault.
+        cues:
+          - at: "one thousand"
+            state: "vault_split"
+      - id: ch04-b2
+        pause_s: 0.85
+        stage:
+          headline: "Mask prompts. Grade only SQL."
+          subline: "completion_only_loss routes gradients to the answer."
+        spoken: >
+          Then comes the detail that makes convergence click: completion-only loss.
+          We mask out every schema and question token so they produce zero gradient.
+          The adapter is graded exclusively on predicting the exact [SQL](/ˌɛs kjuː ˈɛl/) answer.
+        display: >
+          With `SFTConfig(completion_only_loss=True)`, schema and question tokens produce zero gradient —
+          every update teaches the exact SQL output contract.
+        cues:
+          - at: "completion-only loss"
+            state: "mask_ribbon"
+      - id: ch04-b3
+        pause_s: 0.90
+        stage:
+          headline: "Loss drops 0.2708 → 0.0616"
+          subline: "126 steps · 3m 56s · 2.37 GiB on M5 Pro."
+          metric: "0.0616"
+        spoken: >
+          On an Apple M5 Pro, two quick passes take under four minutes and just over two gigabytes of memory.
+          Watch the training error collapse to a quarter of where it started.
+          Still, low training loss only proves memorization is possible. To know if it truly learned, we have to open the vault.
+        display: >
+          On Apple M5 Pro (`mps`, `bfloat16`), 2 epochs (126 steps) finish in `3m 56s` (`2.37 GiB` allocated) as loss
+          falls `0.2708 → 0.0616`. Training loss alone never proves generalization — now we open the vault.
+        cues:
+          - at: "under four minutes"
+            state: "loss_curve_live"
+          - at: "open the vault"
+            state: "loss_caveat"
+
+  - id: ch05
+    number: 5
+    title: "Opening the Vault"
+    summary: "Evaluate all 50 unseen queries before and after LoRA, celebrating the jump and inspecting an honest miss."
+    beats:
+      - id: ch05-b1
+        pause_s: 0.85
+        stage:
+          headline: "Before LoRA: 7 / 50 exact match"
+          subline: "14 wrapped in Markdown · 72% raw compile."
+          metric: "14%"
+        spoken: >
+          First, run the untouched base model on all fifty unseen questions.
+          Fourteen times it wraps the query in Markdown fences or prose that breaks execution, and only seven out of fifty match the reference.
+        display: >
+          Untouched baseline on 50 held-out queries: `36/50` plain SQL (`72%`), `36/50` raw SQLite compiling (`72%`),
+          and only `7/50` normalized exact match (`14%`).
+        cues:
+          - at: "untouched base model"
+            state: "vault_base_dots"
+      - id: ch05-b2
+        pause_s: 0.95
+        stage:
+          headline: "After LoRA: 32 / 50 exact match"
+          subline: "100% plain SQL · 98% compiles · Minnesota solved."
+          metric: "64%"
+        spoken: >
+          Now switch on our tiny detour for the exact same fifty questions.
+          Every single response becomes clean [SQL](/ˌɛs kjuː ˈɛl/).
+          Forty-nine of fifty compile cleanly against the schema.
+          And exact matches leap from fourteen percent to sixty-four — our Minnesota question is now solved verbatim.
+        display: >
+          With LoRA enabled on the exact same 50 queries: Plain SQL `36 → 50/50` (`100%`), Raw Compiles `36 → 49/50`
+          (`98%`), Exact Match `7 → 32/50` (`14% → 64%`, `+50 pp`, `±13 pp` 95% CI). Minnesota (`eval_1`) matches verbatim.
+        cues:
+          - at: "switch on our tiny detour"
+            state: "vault_lora_dots"
+          - at: "Minnesota question"
+            state: "vault_minnesota"
+      - id: ch05-b3
+        pause_s: 0.85
+        stage:
+          headline: "Honest miss: compiles ≠ exact"
+          subline: "eval_0 compiles cleanly but misses Cyrillic case."
+        spoken: >
+          And to stay completely honest, look at a case that still misses.
+          Query zero asks for a Cyrillic town name.
+          Both models write valid [SQL](/ˌɛs kjuː ˈɛl/) that compiles cleanly, yet both preserve lowercase text while the reference expects a capital letter.
+          Compilation proves grammar; only strict testing reveals the whole truth.
+        display: >
+          Residual miss (`eval_0`): both models produce schema-valid SQLite SQL yet preserve lowercase `"станишић"`
+          instead of gold `"Станишић"`. Compilation checks grammar; strict matching reveals the full truth.
+        cues:
+          - at: "still misses"
+            state: "vault_honest_miss"
+
+  - id: ch06
+    number: 6
+    title: "Three Megabytes, Zero Tax"
+    summary: "Compare 3.26 MiB adapter weights, fold BA into W₀ for zero latency tax, or hot-swap on eval_4 in 1.83 ms."
+    beats:
+      - id: ch06-b1
+        pause_s: 0.85
+        stage:
+          headline: "Adapter weights: 3.258 MiB"
+          subline: "723.5× smaller than the 2.302 GiB base."
+          metric: "3.26 MiB"
+        spoken: >
+          Save the trained adapter and the weights file is barely three megabytes — more than seven hundred times smaller than the base model.
+        display: >
+          `adapter_model.safetensors` is just `3.258 MiB` — `723.5×` smaller than the `2.302 GiB` bf16 base
+          (full folder is `19.686 MiB` only because it bundles the shared `16 MiB` tokenizer).
+        cues:
+          - at: "barely three megabytes"
+            state: "size_ratio"
+      - id: ch06-b2
+        pause_s: 0.95
+        stage:
+          headline: "Fold BA into W₀. Zero latency tax."
+          subline: "Merged 20.59 ms vs Base 20.09 ms (50 trials)."
+          metric: "20.59 ms"
+        spoken: >
+          Want full production speed? Because both paths are linear, you can fold the detour straight back into the frozen weights.
+          Once merged, the extra branch disappears completely — matching base latency across fifty timed trials with identical outputs.
+        display: >
+          Calling `merge_and_unload()` folds `(α/r)BA` directly into `W₀`. Across 50 synchronized MPS trials (B=1, L=128):
+          Base `20.09 ms` · Unmerged `22.43 ms (+11.7%)` · Merged `20.59 ms` with identical greedy outputs.
+        cues:
+          - at: "fold the detour"
+            state: "merge_animation"
+      - id: ch06-b3
+        pause_s: 0.85
+        stage:
+          headline: "Or hot-swap live in 1.83 ms"
+          subline: "eval_4 flips Markdown error ↔ exact SQL."
+          metric: "1.83 ms"
+        spoken: >
+          Or keep them separate to hot-swap specialists in under two milliseconds.
+          Watch query four: switch the adapter off, and [Llama](/ˈlɑːmə/) slips back into Markdown fences that [SQLite](/ˈsiːkwəl laɪt/) rejects.
+          Switch it back on, and exact [SQL](/ˌɛs kjuː ˈɛl/) returns instantaneously.
+        display: >
+          Unmerged in-memory hot-swap on `eval_4`: `disable_adapter()` (`1.83 ms`) reverts to Markdown-wrapped SQL
+          rejected by SQLite; `enable_adapter()` (`<0.01 ms`) restores exact raw SQL instantly.
+        cues:
+          - at: "hot-swap specialists"
+            state: "hotswap_eval4"
+
+  - id: ch07
+    number: 7
+    title: "Two Hidden Directions"
+    summary: "Section 7 SVD & Grassmann proof: 77% of update energy collapses into 2 directions shared by rank-8 and rank-32."
+    beats:
+      - id: ch07-b1
+        pause_s: 0.90
+        stage:
+          headline: "77% of energy lives in 2 directions"
+          subline: "Layer 8 SVD amplifies latent SQL features (1.44× / 1.70×)."
+          metric: "77.0%"
+        spoken: >
+          One final mystery remains: why did a detour just eight numbers wide work so well?
+          Dissect the learned update with [SVD](/ˌɛs viː ˈdiː/), and a striking pattern appears.
+          Three quarters of the entire update energy collapses into just two directions — quietly amplifying subtle [SQL](/ˌɛs kjuː ˈɛl/) features that were already dormant inside the pre-trained weights.
+        display: >
+          Paper Section 7.3 (Table 7) SVD of `ΔW` on Layer 8: top 2 singular directions hold `77.0%` (`q_proj`) and
+          `75.3%` (`v_proj`) of update energy, amplifying dormant task features (`1.44×` q / `1.70×` v across 16 layers).
+        cues:
+          - at: "Three quarters"
+            state: "svd_collapse"
+      - id: ch07-b2
+        pause_s: 0.95
+        stage:
+          headline: "Rank 8 and 32 find the same pocket"
+          subline: "Layer 8 overlap: 0.939 q, 0.975 v vs 0.013 random."
+          metric: "0.975"
+        spoken: >
+          To test that even further, we trained a second adapter four times wider, at rank thirty-two, on the exact same data.
+          Measured by [Grassmann](/ˈɡræsmən/) subspace overlap, both runs independently converged onto nearly the exact same hidden directions — dramatically above random chance.
+          The skill was never a billion parameters wide.
+        display: >
+          Paper Section 7.2 (Figure 3, Footnote 7): training a second `r=32` adapter yields Layer 8 Grassmann overlap
+          `φ(1,32) = 0.939` (`ΔW_q`) and `0.975` (`ΔW_v`) vs `0.013` random. Different ranks converge onto the same subspace.
+        cues:
+          - at: "four times wider"
+            state: "grassmann_overlap"
+      - id: ch07-b3
+        pause_s: 0.80
+        stage:
+          headline: "Audit the evidence or run it yourself"
+          subline: "50 queries · 16-layer SVD · SHA-256 manifest."
+        spoken: >
+          Every raw prediction, layer-by-layer matrix proof, checksum, and command to run this on your own machine waits one click away in the Evidence Lab.
+        display: >
+          Inspect all 50 held-out SQL pairs, interactive 16-layer SVD inspector, SHA-256 artifact manifest,
+          and 7-command local reproduction runbook in the Evidence Lab.
+        cues:
+          - at: "Evidence Lab"
+            state: "final_handoff"

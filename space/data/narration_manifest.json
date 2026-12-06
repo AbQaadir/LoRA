@@ -1,0 +1,4585 @@
+{
+  "schema_version": "2.0.0",
+  "title": "One Broken Query \u00b7 LoRA Explained",
+  "voice": "af_heart",
+  "lang_code": "a",
+  "speed": 0.88,
+  "sample_rate": 24000,
+  "bitrate": 64000,
+  "total_duration_s": 370.7,
+  "chapters": [
+    {
+      "id": "ch01",
+      "number": 1,
+      "title": "The Backwards Query",
+      "summary": "Open on a real held-out question where both SQL queries compile, yet Base flips the columns while LoRA nails it.",
+      "audio": "audio/ch01.m4a",
+      "captions": "captions/ch01.vtt",
+      "duration_s": 51.75,
+      "offset_ms": 1,
+      "words": [
+        {
+          "w": "Ask",
+          "s": 0.375,
+          "e": 0.713
+        },
+        {
+          "w": "Llama",
+          "s": 0.713,
+          "e": 1.15
+        },
+        {
+          "w": "three",
+          "s": 1.15,
+          "e": 1.425
+        },
+        {
+          "w": "point",
+          "s": 1.425,
+          "e": 1.738
+        },
+        {
+          "w": "two,",
+          "s": 1.738,
+          "e": 2.362
+        },
+        {
+          "w": "a",
+          "s": 2.362,
+          "e": 2.487
+        },
+        {
+          "w": "one-billion-parameter",
+          "s": 2.487,
+          "e": 3.675
+        },
+        {
+          "w": "model,",
+          "s": 3.675,
+          "e": 4.225
+        },
+        {
+          "w": "who",
+          "s": 4.225,
+          "e": 4.375
+        },
+        {
+          "w": "led",
+          "s": 4.375,
+          "e": 4.6
+        },
+        {
+          "w": "Minnesota",
+          "s": 4.6,
+          "e": 5.175
+        },
+        {
+          "w": "in",
+          "s": 5.175,
+          "e": 5.325
+        },
+        {
+          "w": "rebounds.",
+          "s": 5.325,
+          "e": 6.612
+        },
+        {
+          "w": "The",
+          "s": 6.612,
+          "e": 6.763
+        },
+        {
+          "w": "table",
+          "s": 6.763,
+          "e": 7.175
+        },
+        {
+          "w": "has",
+          "s": 7.175,
+          "e": 7.375
+        },
+        {
+          "w": "just",
+          "s": 7.375,
+          "e": 7.612
+        },
+        {
+          "w": "two",
+          "s": 7.612,
+          "e": 7.825
+        },
+        {
+          "w": "columns:",
+          "s": 7.825,
+          "e": 8.762
+        },
+        {
+          "w": "high",
+          "s": 8.762,
+          "e": 9.075
+        },
+        {
+          "w": "rebounds",
+          "s": 9.075,
+          "e": 9.725
+        },
+        {
+          "w": "and",
+          "s": 9.725,
+          "e": 9.863
+        },
+        {
+          "w": "team.",
+          "s": 9.863,
+          "e": 10.775
+        },
+        {
+          "w": "Before",
+          "s": 11.925,
+          "e": 12.275
+        },
+        {
+          "w": "we",
+          "s": 12.275,
+          "e": 12.438
+        },
+        {
+          "w": "show",
+          "s": 12.438,
+          "e": 12.675
+        },
+        {
+          "w": "what",
+          "s": 12.675,
+          "e": 12.825
+        },
+        {
+          "w": "happened,",
+          "s": 12.825,
+          "e": 13.375
+        },
+        {
+          "w": "take",
+          "s": 13.375,
+          "e": 13.562
+        },
+        {
+          "w": "a",
+          "s": 13.562,
+          "e": 13.625
+        },
+        {
+          "w": "guess.",
+          "s": 13.625,
+          "e": 14.5
+        },
+        {
+          "w": "Which",
+          "s": 14.5,
+          "e": 14.713
+        },
+        {
+          "w": "column",
+          "s": 14.713,
+          "e": 15.15
+        },
+        {
+          "w": "should",
+          "s": 15.15,
+          "e": 15.287
+        },
+        {
+          "w": "the",
+          "s": 15.287,
+          "e": 15.375
+        },
+        {
+          "w": "query",
+          "s": 15.375,
+          "e": 15.725
+        },
+        {
+          "w": "return?",
+          "s": 15.725,
+          "e": 16.75
+        },
+        {
+          "w": "Both",
+          "s": 18.025,
+          "e": 18.3
+        },
+        {
+          "w": "answers",
+          "s": 18.3,
+          "e": 18.775
+        },
+        {
+          "w": "compile",
+          "s": 18.775,
+          "e": 19.263
+        },
+        {
+          "w": "cleanly",
+          "s": 19.263,
+          "e": 19.775
+        },
+        {
+          "w": "in",
+          "s": 19.775,
+          "e": 19.938
+        },
+        {
+          "w": "SQLite",
+          "s": 19.938,
+          "e": 20.675
+        },
+        {
+          "w": "without",
+          "s": 20.675,
+          "e": 21.0
+        },
+        {
+          "w": "a",
+          "s": 21.0,
+          "e": 21.125
+        },
+        {
+          "w": "single",
+          "s": 21.125,
+          "e": 21.55
+        },
+        {
+          "w": "error.",
+          "s": 21.55,
+          "e": 22.538
+        },
+        {
+          "w": "Look",
+          "s": 22.538,
+          "e": 22.75
+        },
+        {
+          "w": "closer.",
+          "s": 22.75,
+          "e": 23.913
+        },
+        {
+          "w": "The",
+          "s": 23.913,
+          "e": 24.088
+        },
+        {
+          "w": "untouched",
+          "s": 24.088,
+          "e": 24.738
+        },
+        {
+          "w": "base",
+          "s": 24.738,
+          "e": 25.075
+        },
+        {
+          "w": "model",
+          "s": 25.075,
+          "e": 25.475
+        },
+        {
+          "w": "flipped",
+          "s": 25.475,
+          "e": 25.763
+        },
+        {
+          "w": "the",
+          "s": 25.763,
+          "e": 25.85
+        },
+        {
+          "w": "columns\u2014",
+          "s": 25.85,
+          "e": 26.863
+        },
+        {
+          "w": "it",
+          "s": 26.863,
+          "e": 27.0
+        },
+        {
+          "w": "returns",
+          "s": 27.0,
+          "e": 27.525
+        },
+        {
+          "w": "the",
+          "s": 27.525,
+          "e": 27.638
+        },
+        {
+          "w": "team,",
+          "s": 27.638,
+          "e": 28.425
+        },
+        {
+          "w": "and",
+          "s": 28.425,
+          "e": 28.575
+        },
+        {
+          "w": "searches",
+          "s": 28.575,
+          "e": 29.075
+        },
+        {
+          "w": "for",
+          "s": 29.075,
+          "e": 29.2
+        },
+        {
+          "w": "Minnesota",
+          "s": 29.2,
+          "e": 29.888
+        },
+        {
+          "w": "inside",
+          "s": 29.888,
+          "e": 30.4
+        },
+        {
+          "w": "rebounds.",
+          "s": 30.4,
+          "e": 31.675
+        },
+        {
+          "w": "Now",
+          "s": 31.675,
+          "e": 31.925
+        },
+        {
+          "w": "attach",
+          "s": 31.925,
+          "e": 32.35
+        },
+        {
+          "w": "a",
+          "s": 32.35,
+          "e": 32.463
+        },
+        {
+          "w": "tiny",
+          "s": 32.463,
+          "e": 32.9
+        },
+        {
+          "w": "patch",
+          "s": 32.9,
+          "e": 33.312
+        },
+        {
+          "w": "touching",
+          "s": 33.312,
+          "e": 33.725
+        },
+        {
+          "w": "less",
+          "s": 33.725,
+          "e": 33.95
+        },
+        {
+          "w": "than",
+          "s": 33.95,
+          "e": 34.125
+        },
+        {
+          "w": "one",
+          "s": 34.125,
+          "e": 34.35
+        },
+        {
+          "w": "weight",
+          "s": 34.35,
+          "e": 34.625
+        },
+        {
+          "w": "in",
+          "s": 34.625,
+          "e": 34.713
+        },
+        {
+          "w": "a",
+          "s": 34.713,
+          "e": 34.8
+        },
+        {
+          "w": "thousand.",
+          "s": 34.8,
+          "e": 35.988
+        },
+        {
+          "w": "Suddenly,",
+          "s": 35.988,
+          "e": 36.825
+        },
+        {
+          "w": "the",
+          "s": 36.825,
+          "e": 36.975
+        },
+        {
+          "w": "exact",
+          "s": 36.975,
+          "e": 37.538
+        },
+        {
+          "w": "same",
+          "s": 37.538,
+          "e": 37.875
+        },
+        {
+          "w": "model",
+          "s": 37.875,
+          "e": 38.263
+        },
+        {
+          "w": "selects",
+          "s": 38.263,
+          "e": 38.75
+        },
+        {
+          "w": "high",
+          "s": 38.75,
+          "e": 39.113
+        },
+        {
+          "w": "rebounds",
+          "s": 39.113,
+          "e": 39.775
+        },
+        {
+          "w": "and",
+          "s": 39.775,
+          "e": 39.925
+        },
+        {
+          "w": "filters",
+          "s": 39.925,
+          "e": 40.425
+        },
+        {
+          "w": "by",
+          "s": 40.425,
+          "e": 40.638
+        },
+        {
+          "w": "team.",
+          "s": 40.638,
+          "e": 41.525
+        },
+        {
+          "w": "How",
+          "s": 42.85,
+          "e": 43.025
+        },
+        {
+          "w": "can",
+          "s": 43.025,
+          "e": 43.237
+        },
+        {
+          "w": "changing",
+          "s": 43.237,
+          "e": 43.762
+        },
+        {
+          "w": "almost",
+          "s": 43.762,
+          "e": 44.262
+        },
+        {
+          "w": "nothing",
+          "s": 44.262,
+          "e": 44.663
+        },
+        {
+          "w": "change",
+          "s": 44.663,
+          "e": 45.05
+        },
+        {
+          "w": "everything?",
+          "s": 45.05,
+          "e": 46.237
+        },
+        {
+          "w": "Everything",
+          "s": 46.237,
+          "e": 46.775
+        },
+        {
+          "w": "you",
+          "s": 46.775,
+          "e": 46.925
+        },
+        {
+          "w": "are",
+          "s": 46.925,
+          "e": 47.05
+        },
+        {
+          "w": "about",
+          "s": 47.05,
+          "e": 47.35
+        },
+        {
+          "w": "to",
+          "s": 47.35,
+          "e": 47.5
+        },
+        {
+          "w": "see",
+          "s": 47.5,
+          "e": 48.112
+        },
+        {
+          "w": "was",
+          "s": 48.112,
+          "e": 48.35
+        },
+        {
+          "w": "reproduced",
+          "s": 48.35,
+          "e": 49.0
+        },
+        {
+          "w": "locally",
+          "s": 49.0,
+          "e": 49.587
+        },
+        {
+          "w": "on",
+          "s": 49.587,
+          "e": 49.8
+        },
+        {
+          "w": "one",
+          "s": 49.8,
+          "e": 50.025
+        },
+        {
+          "w": "laptop.",
+          "s": 50.025,
+          "e": 51.1
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch01-b1",
+          "start_s": 0.0,
+          "end_s": 10.875,
+          "text": "Ask Llama 3.2 (1B) who led Minnesota in rebounds. The table has just two columns: `high_rebounds` and `team`.",
+          "stage": {
+            "headline": "Which column answers the question?",
+            "subline": "Two columns in the table: high_rebounds and team."
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch01-b2",
+          "start_s": 11.625,
+          "end_s": 16.85,
+          "text": "Before we show what happened, take a guess: which column should the SQL query return?",
+          "stage": {
+            "headline": "Predict the SELECT column",
+            "subline": "Pick before revealing both recorded answers."
+          },
+          "pause_after_beat": true
+        },
+        {
+          "id": "ch01-b3",
+          "start_s": 17.7,
+          "end_s": 41.625,
+          "text": "Both answers compile cleanly in SQLite \u2014 yet the untouched base model flips the columns, returning `team` where `high_rebounds = 'Minnesota'`. Attach a tiny LoRA patch (`0.0689%` new weights), and the exact same model selects `high_rebounds` where `team = \"Minnesota\"`.",
+          "stage": {
+            "headline": "Both compile. Only one is right.",
+            "subline": "Base flips the columns; LoRA selects high_rebounds."
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch01-b4",
+          "start_s": 42.525,
+          "end_s": 51.2,
+          "text": "How can changing almost nothing (`0.0689%` of weights) change everything? Every number ahead was reproduced locally on an Apple M5 Pro.",
+          "stage": {
+            "headline": "0.0689% new weights fixed it.",
+            "subline": "851,968 trainable parameters \u00b7 Apple M5 Pro.",
+            "metric": "0.0689%"
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch01-b1-c1",
+          "t": 4.6,
+          "state": "question_focus",
+          "beat_id": "ch01-b1",
+          "anchor": "Minnesota"
+        },
+        {
+          "id": "ch01-b1-c2",
+          "t": 7.612,
+          "state": "schema_fields",
+          "beat_id": "ch01-b1",
+          "anchor": "two columns"
+        },
+        {
+          "id": "ch01-b2-c1",
+          "t": 14.5,
+          "state": "prediction_prompt",
+          "beat_id": "ch01-b2",
+          "anchor": "Which column"
+        },
+        {
+          "id": "ch01-b3-c1",
+          "t": 18.025,
+          "state": "reveal_both",
+          "beat_id": "ch01-b3",
+          "anchor": "Both answers compile"
+        },
+        {
+          "id": "ch01-b3-c2",
+          "t": 25.475,
+          "state": "highlight_base_error",
+          "beat_id": "ch01-b3",
+          "anchor": "flipped the columns"
+        },
+        {
+          "id": "ch01-b3-c3",
+          "t": 38.263,
+          "state": "highlight_lora_win",
+          "beat_id": "ch01-b3",
+          "anchor": "selects high rebounds"
+        },
+        {
+          "id": "ch01-b4-c1",
+          "t": 43.237,
+          "state": "mystery_hook",
+          "beat_id": "ch01-b4",
+          "anchor": "changing almost nothing"
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "number": 2,
+      "title": "The Scaling Wall",
+      "summary": "Why retraining every weight turns multi-task specialization into a 230 GiB storage and serving wall.",
+      "audio": "audio/ch02.m4a",
+      "captions": "captions/ch02.vtt",
+      "duration_s": 45.275,
+      "offset_ms": 59,
+      "words": [
+        {
+          "w": "The",
+          "s": 0.3,
+          "e": 0.45
+        },
+        {
+          "w": "obvious",
+          "s": 0.45,
+          "e": 0.925
+        },
+        {
+          "w": "way",
+          "s": 0.925,
+          "e": 1.125
+        },
+        {
+          "w": "to",
+          "s": 1.125,
+          "e": 1.25
+        },
+        {
+          "w": "fix",
+          "s": 1.25,
+          "e": 1.5
+        },
+        {
+          "w": "that",
+          "s": 1.5,
+          "e": 1.688
+        },
+        {
+          "w": "mistake",
+          "s": 1.688,
+          "e": 2.263
+        },
+        {
+          "w": "is",
+          "s": 2.263,
+          "e": 2.425
+        },
+        {
+          "w": "to",
+          "s": 2.425,
+          "e": 2.55
+        },
+        {
+          "w": "retrain",
+          "s": 2.55,
+          "e": 3.15
+        },
+        {
+          "w": "the",
+          "s": 3.15,
+          "e": 3.3
+        },
+        {
+          "w": "entire",
+          "s": 3.3,
+          "e": 3.825
+        },
+        {
+          "w": "model.",
+          "s": 3.825,
+          "e": 4.812
+        },
+        {
+          "w": "For",
+          "s": 4.812,
+          "e": 5.0
+        },
+        {
+          "w": "one",
+          "s": 5.0,
+          "e": 5.237
+        },
+        {
+          "w": "task,",
+          "s": 5.237,
+          "e": 5.963
+        },
+        {
+          "w": "fine\u2014",
+          "s": 5.963,
+          "e": 6.675
+        },
+        {
+          "w": "a",
+          "s": 6.675,
+          "e": 6.8
+        },
+        {
+          "w": "two-gigabyte",
+          "s": 6.8,
+          "e": 7.463
+        },
+        {
+          "w": "checkpoint",
+          "s": 7.463,
+          "e": 8.05
+        },
+        {
+          "w": "sits",
+          "s": 8.05,
+          "e": 8.375
+        },
+        {
+          "w": "easily",
+          "s": 8.375,
+          "e": 8.825
+        },
+        {
+          "w": "on",
+          "s": 8.825,
+          "e": 9.025
+        },
+        {
+          "w": "disk.",
+          "s": 9.025,
+          "e": 10.15
+        },
+        {
+          "w": "Now",
+          "s": 10.15,
+          "e": 10.45
+        },
+        {
+          "w": "imagine",
+          "s": 10.45,
+          "e": 10.975
+        },
+        {
+          "w": "a",
+          "s": 10.975,
+          "e": 11.075
+        },
+        {
+          "w": "hundred",
+          "s": 11.075,
+          "e": 11.5
+        },
+        {
+          "w": "specialized",
+          "s": 11.5,
+          "e": 12.175
+        },
+        {
+          "w": "skills:",
+          "s": 12.175,
+          "e": 13.137
+        },
+        {
+          "w": "customer",
+          "s": 13.137,
+          "e": 13.65
+        },
+        {
+          "w": "support,",
+          "s": 13.65,
+          "e": 14.463
+        },
+        {
+          "w": "legal",
+          "s": 14.463,
+          "e": 14.812
+        },
+        {
+          "w": "search,",
+          "s": 14.812,
+          "e": 15.438
+        },
+        {
+          "w": "code",
+          "s": 15.438,
+          "e": 15.775
+        },
+        {
+          "w": "review,",
+          "s": 15.775,
+          "e": 16.413
+        },
+        {
+          "w": "database",
+          "s": 16.413,
+          "e": 17.0
+        },
+        {
+          "w": "queries.",
+          "s": 17.0,
+          "e": 18.125
+        },
+        {
+          "w": "Full",
+          "s": 18.125,
+          "e": 18.413
+        },
+        {
+          "w": "fine-tuning",
+          "s": 18.413,
+          "e": 19.1
+        },
+        {
+          "w": "clones",
+          "s": 19.1,
+          "e": 19.538
+        },
+        {
+          "w": "the",
+          "s": 19.538,
+          "e": 19.625
+        },
+        {
+          "w": "entire",
+          "s": 19.625,
+          "e": 20.15
+        },
+        {
+          "w": "brain",
+          "s": 20.15,
+          "e": 20.613
+        },
+        {
+          "w": "every",
+          "s": 20.613,
+          "e": 20.962
+        },
+        {
+          "w": "single",
+          "s": 20.962,
+          "e": 21.35
+        },
+        {
+          "w": "time,",
+          "s": 21.35,
+          "e": 22.137
+        },
+        {
+          "w": "piling",
+          "s": 22.137,
+          "e": 22.538
+        },
+        {
+          "w": "up",
+          "s": 22.538,
+          "e": 22.725
+        },
+        {
+          "w": "over",
+          "s": 22.725,
+          "e": 23.0
+        },
+        {
+          "w": "two",
+          "s": 23.0,
+          "e": 23.225
+        },
+        {
+          "w": "hundred",
+          "s": 23.225,
+          "e": 23.575
+        },
+        {
+          "w": "gigabytes",
+          "s": 23.575,
+          "e": 24.1
+        },
+        {
+          "w": "of",
+          "s": 24.1,
+          "e": 24.238
+        },
+        {
+          "w": "duplicate",
+          "s": 24.238,
+          "e": 24.7
+        },
+        {
+          "w": "weights.",
+          "s": 24.7,
+          "e": 25.625
+        },
+        {
+          "w": "Serving",
+          "s": 26.875,
+          "e": 27.275
+        },
+        {
+          "w": "them",
+          "s": 27.275,
+          "e": 27.55
+        },
+        {
+          "w": "is",
+          "s": 27.55,
+          "e": 27.675
+        },
+        {
+          "w": "even",
+          "s": 27.675,
+          "e": 27.988
+        },
+        {
+          "w": "harder,",
+          "s": 27.988,
+          "e": 28.838
+        },
+        {
+          "w": "and",
+          "s": 28.838,
+          "e": 28.975
+        },
+        {
+          "w": "rewriting",
+          "s": 28.975,
+          "e": 29.6
+        },
+        {
+          "w": "every",
+          "s": 29.6,
+          "e": 29.988
+        },
+        {
+          "w": "weight",
+          "s": 29.988,
+          "e": 30.3
+        },
+        {
+          "w": "risks",
+          "s": 30.3,
+          "e": 30.9
+        },
+        {
+          "w": "erasing",
+          "s": 30.9,
+          "e": 31.425
+        },
+        {
+          "w": "the",
+          "s": 31.425,
+          "e": 31.55
+        },
+        {
+          "w": "language",
+          "s": 31.55,
+          "e": 31.988
+        },
+        {
+          "w": "fluency",
+          "s": 31.988,
+          "e": 32.638
+        },
+        {
+          "w": "you",
+          "s": 32.638,
+          "e": 32.8
+        },
+        {
+          "w": "started",
+          "s": 32.8,
+          "e": 33.2
+        },
+        {
+          "w": "with.",
+          "s": 33.2,
+          "e": 34.225
+        },
+        {
+          "w": "In",
+          "s": 34.225,
+          "e": 34.375
+        },
+        {
+          "w": "twenty",
+          "s": 34.375,
+          "e": 34.7
+        },
+        {
+          "w": "twenty-one,",
+          "s": 34.7,
+          "e": 35.625
+        },
+        {
+          "w": "the",
+          "s": 35.625,
+          "e": 35.763
+        },
+        {
+          "w": "LoRA",
+          "s": 35.763,
+          "e": 36.125
+        },
+        {
+          "w": "paper",
+          "s": 36.125,
+          "e": 36.625
+        },
+        {
+          "w": "asked",
+          "s": 36.625,
+          "e": 37.05
+        },
+        {
+          "w": "a",
+          "s": 37.05,
+          "e": 37.175
+        },
+        {
+          "w": "sharper",
+          "s": 37.175,
+          "e": 37.575
+        },
+        {
+          "w": "question:",
+          "s": 37.575,
+          "e": 38.713
+        },
+        {
+          "w": "what",
+          "s": 38.713,
+          "e": 38.9
+        },
+        {
+          "w": "if",
+          "s": 38.9,
+          "e": 39.075
+        },
+        {
+          "w": "each",
+          "s": 39.075,
+          "e": 39.438
+        },
+        {
+          "w": "new",
+          "s": 39.438,
+          "e": 39.65
+        },
+        {
+          "w": "skill",
+          "s": 39.65,
+          "e": 40.125
+        },
+        {
+          "w": "doesn't",
+          "s": 40.125,
+          "e": 40.425
+        },
+        {
+          "w": "need",
+          "s": 40.425,
+          "e": 40.613
+        },
+        {
+          "w": "a",
+          "s": 40.613,
+          "e": 40.7
+        },
+        {
+          "w": "new",
+          "s": 40.7,
+          "e": 40.888
+        },
+        {
+          "w": "brain,",
+          "s": 40.888,
+          "e": 41.7
+        },
+        {
+          "w": "just",
+          "s": 41.7,
+          "e": 41.913
+        },
+        {
+          "w": "a",
+          "s": 41.913,
+          "e": 42.013
+        },
+        {
+          "w": "tiny",
+          "s": 42.013,
+          "e": 42.475
+        },
+        {
+          "w": "detour",
+          "s": 42.475,
+          "e": 42.875
+        },
+        {
+          "w": "beside",
+          "s": 42.875,
+          "e": 43.288
+        },
+        {
+          "w": "the",
+          "s": 43.288,
+          "e": 43.388
+        },
+        {
+          "w": "frozen",
+          "s": 43.388,
+          "e": 43.825
+        },
+        {
+          "w": "one?",
+          "s": 43.825,
+          "e": 44.625
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch02-b1",
+          "start_s": 0.0,
+          "end_s": 25.725,
+          "text": "Retraining the entire model works for one task (`2.30 GiB`). At 100 specialized skills, full fine-tuning clones the entire brain every time \u2014 piling up `230.2 GiB` of duplicate checkpoints.",
+          "stage": {
+            "headline": "100 full fine-tunes cost 230 GiB.",
+            "subline": "Every task clones the entire 2.30 GiB model.",
+            "metric": "230.2 GiB"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch02-b2",
+          "start_s": 26.525,
+          "end_s": 44.725,
+          "text": "Rewriting every weight risks forgetting general skills and explodes serving memory. Hu et al. (2021) asked: what if each skill lives in a tiny low-rank detour beside one frozen base (`2.62 GiB` for 100 tasks)?",
+          "stage": {
+            "headline": "One frozen brain. Tiny detours.",
+            "subline": "100 LoRA skills fit in 2.62 GiB total.",
+            "metric": "2.62 GiB"
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch02-b1-c1",
+          "t": 6.8,
+          "state": "single_monolith",
+          "beat_id": "ch02-b1",
+          "anchor": "two-gigabyte"
+        },
+        {
+          "id": "ch02-b1-c2",
+          "t": 10.975,
+          "state": "monolith_wall",
+          "beat_id": "ch02-b1",
+          "anchor": "a hundred specialized"
+        },
+        {
+          "id": "ch02-b2-c1",
+          "t": 42.013,
+          "state": "lora_orbit",
+          "beat_id": "ch02-b2",
+          "anchor": "tiny detour"
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "number": 3,
+      "title": "The Zero-Init Detour",
+      "summary": "Lock W\u2080, attach a rank-8 A\u2192B bottleneck with B initialized to zero, and preserve exact step-0 identity.",
+      "audio": "audio/ch03.m4a",
+      "captions": "captions/ch03.vtt",
+      "duration_s": 57.7,
+      "offset_ms": 11,
+      "words": [
+        {
+          "w": "Look",
+          "s": 0.35,
+          "e": 0.5
+        },
+        {
+          "w": "inside",
+          "s": 0.5,
+          "e": 1.0
+        },
+        {
+          "w": "a",
+          "s": 1.0,
+          "e": 1.137
+        },
+        {
+          "w": "single",
+          "s": 1.137,
+          "e": 1.55
+        },
+        {
+          "w": "attention",
+          "s": 1.55,
+          "e": 2.05
+        },
+        {
+          "w": "weight",
+          "s": 2.05,
+          "e": 2.275
+        },
+        {
+          "w": "matrix\u2014",
+          "s": 2.275,
+          "e": 3.3
+        },
+        {
+          "w": "four",
+          "s": 3.3,
+          "e": 3.625
+        },
+        {
+          "w": "million",
+          "s": 3.625,
+          "e": 3.975
+        },
+        {
+          "w": "numbers",
+          "s": 3.975,
+          "e": 4.438
+        },
+        {
+          "w": "already",
+          "s": 4.438,
+          "e": 4.85
+        },
+        {
+          "w": "fluent",
+          "s": 4.85,
+          "e": 5.275
+        },
+        {
+          "w": "in",
+          "s": 5.275,
+          "e": 5.425
+        },
+        {
+          "w": "English",
+          "s": 5.425,
+          "e": 6.025
+        },
+        {
+          "w": "and",
+          "s": 6.025,
+          "e": 6.162
+        },
+        {
+          "w": "SQL.",
+          "s": 6.162,
+          "e": 7.575
+        },
+        {
+          "w": "Lock",
+          "s": 7.575,
+          "e": 7.838
+        },
+        {
+          "w": "every",
+          "s": 7.838,
+          "e": 8.175
+        },
+        {
+          "w": "one",
+          "s": 8.175,
+          "e": 8.312
+        },
+        {
+          "w": "of",
+          "s": 8.312,
+          "e": 8.387
+        },
+        {
+          "w": "them",
+          "s": 8.387,
+          "e": 8.6
+        },
+        {
+          "w": "completely",
+          "s": 8.6,
+          "e": 9.25
+        },
+        {
+          "w": "so",
+          "s": 9.25,
+          "e": 9.438
+        },
+        {
+          "w": "gradients",
+          "s": 9.438,
+          "e": 10.075
+        },
+        {
+          "w": "never",
+          "s": 10.075,
+          "e": 10.4
+        },
+        {
+          "w": "touch",
+          "s": 10.4,
+          "e": 10.7
+        },
+        {
+          "w": "them.",
+          "s": 10.7,
+          "e": 11.562
+        },
+        {
+          "w": "Beside",
+          "s": 11.562,
+          "e": 12.1
+        },
+        {
+          "w": "that",
+          "s": 12.1,
+          "e": 12.35
+        },
+        {
+          "w": "frozen",
+          "s": 12.35,
+          "e": 12.8
+        },
+        {
+          "w": "wall,",
+          "s": 12.8,
+          "e": 13.562
+        },
+        {
+          "w": "wire",
+          "s": 13.562,
+          "e": 13.95
+        },
+        {
+          "w": "a",
+          "s": 13.95,
+          "e": 14.1
+        },
+        {
+          "w": "slim",
+          "s": 14.1,
+          "e": 14.613
+        },
+        {
+          "w": "two-step",
+          "s": 14.613,
+          "e": 15.1
+        },
+        {
+          "w": "bypass:",
+          "s": 15.1,
+          "e": 16.2
+        },
+        {
+          "w": "matrix",
+          "s": 16.2,
+          "e": 16.675
+        },
+        {
+          "w": "A",
+          "s": 16.675,
+          "e": 16.788
+        },
+        {
+          "w": "squeezes",
+          "s": 16.788,
+          "e": 17.375
+        },
+        {
+          "w": "the",
+          "s": 17.375,
+          "e": 17.512
+        },
+        {
+          "w": "signal",
+          "s": 17.512,
+          "e": 17.9
+        },
+        {
+          "w": "down",
+          "s": 17.9,
+          "e": 18.25
+        },
+        {
+          "w": "to",
+          "s": 18.25,
+          "e": 18.35
+        },
+        {
+          "w": "just",
+          "s": 18.35,
+          "e": 18.613
+        },
+        {
+          "w": "eight",
+          "s": 18.613,
+          "e": 18.875
+        },
+        {
+          "w": "numbers,",
+          "s": 18.875,
+          "e": 19.775
+        },
+        {
+          "w": "and",
+          "s": 19.775,
+          "e": 19.9
+        },
+        {
+          "w": "matrix",
+          "s": 19.9,
+          "e": 20.325
+        },
+        {
+          "w": "B",
+          "s": 20.325,
+          "e": 20.5
+        },
+        {
+          "w": "expands",
+          "s": 20.5,
+          "e": 21.225
+        },
+        {
+          "w": "it",
+          "s": 21.225,
+          "e": 21.325
+        },
+        {
+          "w": "right",
+          "s": 21.325,
+          "e": 21.55
+        },
+        {
+          "w": "back",
+          "s": 21.55,
+          "e": 21.825
+        },
+        {
+          "w": "out.",
+          "s": 21.825,
+          "e": 22.625
+        },
+        {
+          "w": "Here",
+          "s": 23.85,
+          "e": 24.1
+        },
+        {
+          "w": "is",
+          "s": 24.1,
+          "e": 24.25
+        },
+        {
+          "w": "the",
+          "s": 24.25,
+          "e": 24.4
+        },
+        {
+          "w": "quiet",
+          "s": 24.4,
+          "e": 24.925
+        },
+        {
+          "w": "genius",
+          "s": 24.925,
+          "e": 25.363
+        },
+        {
+          "w": "of",
+          "s": 25.363,
+          "e": 25.438
+        },
+        {
+          "w": "the",
+          "s": 25.438,
+          "e": 25.525
+        },
+        {
+          "w": "design.",
+          "s": 25.525,
+          "e": 26.575
+        },
+        {
+          "w": "Matrix",
+          "s": 26.575,
+          "e": 27.025
+        },
+        {
+          "w": "B",
+          "s": 27.025,
+          "e": 27.213
+        },
+        {
+          "w": "starts",
+          "s": 27.213,
+          "e": 27.6
+        },
+        {
+          "w": "at",
+          "s": 27.6,
+          "e": 27.7
+        },
+        {
+          "w": "exact",
+          "s": 27.7,
+          "e": 28.188
+        },
+        {
+          "w": "zero.",
+          "s": 28.188,
+          "e": 29.263
+        },
+        {
+          "w": "At",
+          "s": 29.263,
+          "e": 29.475
+        },
+        {
+          "w": "step",
+          "s": 29.475,
+          "e": 29.788
+        },
+        {
+          "w": "zero,",
+          "s": 29.788,
+          "e": 30.35
+        },
+        {
+          "w": "the",
+          "s": 30.35,
+          "e": 30.45
+        },
+        {
+          "w": "bypass",
+          "s": 30.45,
+          "e": 31.062
+        },
+        {
+          "w": "adds",
+          "s": 31.062,
+          "e": 31.388
+        },
+        {
+          "w": "nothing",
+          "s": 31.388,
+          "e": 31.75
+        },
+        {
+          "w": "at",
+          "s": 31.75,
+          "e": 31.85
+        },
+        {
+          "w": "all\u2014",
+          "s": 31.85,
+          "e": 32.55
+        },
+        {
+          "w": "the",
+          "s": 32.55,
+          "e": 32.675
+        },
+        {
+          "w": "model's",
+          "s": 32.675,
+          "e": 33.138
+        },
+        {
+          "w": "logits",
+          "s": 33.138,
+          "e": 33.6
+        },
+        {
+          "w": "match",
+          "s": 33.6,
+          "e": 33.95
+        },
+        {
+          "w": "the",
+          "s": 33.95,
+          "e": 34.138
+        },
+        {
+          "w": "untouched",
+          "s": 34.138,
+          "e": 34.812
+        },
+        {
+          "w": "base",
+          "s": 34.812,
+          "e": 35.175
+        },
+        {
+          "w": "bit",
+          "s": 35.175,
+          "e": 35.4
+        },
+        {
+          "w": "for",
+          "s": 35.4,
+          "e": 35.525
+        },
+        {
+          "w": "bit.",
+          "s": 35.525,
+          "e": 36.338
+        },
+        {
+          "w": "You",
+          "s": 36.338,
+          "e": 36.475
+        },
+        {
+          "w": "never",
+          "s": 36.475,
+          "e": 36.75
+        },
+        {
+          "w": "break",
+          "s": 36.75,
+          "e": 37.013
+        },
+        {
+          "w": "what",
+          "s": 37.013,
+          "e": 37.138
+        },
+        {
+          "w": "already",
+          "s": 37.138,
+          "e": 37.5
+        },
+        {
+          "w": "works;",
+          "s": 37.5,
+          "e": 38.238
+        },
+        {
+          "w": "training",
+          "s": 38.238,
+          "e": 38.738
+        },
+        {
+          "w": "only",
+          "s": 38.738,
+          "e": 39.113
+        },
+        {
+          "w": "learns",
+          "s": 39.113,
+          "e": 39.5
+        },
+        {
+          "w": "the",
+          "s": 39.5,
+          "e": 39.6
+        },
+        {
+          "w": "correction.",
+          "s": 39.6,
+          "e": 40.75
+        },
+        {
+          "w": "Apply",
+          "s": 42.05,
+          "e": 42.425
+        },
+        {
+          "w": "this",
+          "s": 42.425,
+          "e": 42.663
+        },
+        {
+          "w": "rank-eight",
+          "s": 42.663,
+          "e": 43.1
+        },
+        {
+          "w": "bypass",
+          "s": 43.1,
+          "e": 43.862
+        },
+        {
+          "w": "to",
+          "s": 43.862,
+          "e": 44.013
+        },
+        {
+          "w": "query",
+          "s": 44.013,
+          "e": 44.513
+        },
+        {
+          "w": "and",
+          "s": 44.513,
+          "e": 44.65
+        },
+        {
+          "w": "value",
+          "s": 44.65,
+          "e": 45.05
+        },
+        {
+          "w": "projections",
+          "s": 45.05,
+          "e": 46.125
+        },
+        {
+          "w": "across",
+          "s": 46.125,
+          "e": 46.562
+        },
+        {
+          "w": "all",
+          "s": 46.562,
+          "e": 46.875
+        },
+        {
+          "w": "sixteen",
+          "s": 46.875,
+          "e": 47.375
+        },
+        {
+          "w": "layers,",
+          "s": 47.375,
+          "e": 48.362
+        },
+        {
+          "w": "and",
+          "s": 48.362,
+          "e": 48.5
+        },
+        {
+          "w": "less",
+          "s": 48.5,
+          "e": 48.8
+        },
+        {
+          "w": "than",
+          "s": 48.8,
+          "e": 48.987
+        },
+        {
+          "w": "one",
+          "s": 48.987,
+          "e": 49.312
+        },
+        {
+          "w": "tenth",
+          "s": 49.312,
+          "e": 49.7
+        },
+        {
+          "w": "of",
+          "s": 49.7,
+          "e": 49.862
+        },
+        {
+          "w": "one",
+          "s": 49.862,
+          "e": 50.125
+        },
+        {
+          "w": "percent",
+          "s": 50.125,
+          "e": 50.538
+        },
+        {
+          "w": "of",
+          "s": 50.538,
+          "e": 50.612
+        },
+        {
+          "w": "the",
+          "s": 50.612,
+          "e": 50.7
+        },
+        {
+          "w": "network",
+          "s": 50.7,
+          "e": 51.188
+        },
+        {
+          "w": "is",
+          "s": 51.188,
+          "e": 51.362
+        },
+        {
+          "w": "trainable.",
+          "s": 51.362,
+          "e": 52.587
+        },
+        {
+          "w": "Over",
+          "s": 52.587,
+          "e": 52.938
+        },
+        {
+          "w": "ninety-nine",
+          "s": 52.938,
+          "e": 53.638
+        },
+        {
+          "w": "point",
+          "s": 53.638,
+          "e": 53.925
+        },
+        {
+          "w": "nine",
+          "s": 53.925,
+          "e": 54.275
+        },
+        {
+          "w": "percent",
+          "s": 54.275,
+          "e": 54.7
+        },
+        {
+          "w": "stays",
+          "s": 54.7,
+          "e": 55.288
+        },
+        {
+          "w": "completely",
+          "s": 55.288,
+          "e": 55.95
+        },
+        {
+          "w": "frozen.",
+          "s": 55.95,
+          "e": 57.05
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch03-b1",
+          "start_s": 0.0,
+          "end_s": 22.725,
+          "text": "Freeze every original weight matrix `W\u2080` (`2048\u00d72048`, ~4.19M params) so gradients never touch it. Wire a slim parallel bypass: `A` projects down to rank `r = 8`, and `B` projects back up.",
+          "stage": {
+            "headline": "Freeze W\u2080. Wire a rank-8 detour.",
+            "subline": "A squeezes to 8 dims; B expands back out."
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch03-b2",
+          "start_s": 23.525,
+          "end_s": 40.85,
+          "text": "Initialize `B\u2080 = 0` so at step 0 the detour outputs exact zero (`max |\u0394logit| = 0.0` vs. untouched base). You never break pre-trained fluency \u2014 training learns only the correction.",
+          "stage": {
+            "headline": "B\u2080 = 0 preserves step-0 identity.",
+            "subline": "Verified max logit difference vs. base: 0.0.",
+            "metric": "0.0"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch03-b3",
+          "start_s": 41.75,
+          "end_s": 57.15,
+          "text": "Across all 16 GQA layers (`q_proj`: 2048\u00d72048, `v_proj`: 512\u00d72048, `r=8`, `\u03b1=16`), exactly `851,968` parameters are trainable (`0.0689%`) while `99.9311%` stay frozen.",
+          "stage": {
+            "headline": "h = W\u2080x + (\u03b1/r)BAx",
+            "subline": "851,968 trainable params (0.0689%) across 16 layers.",
+            "metric": "851,968"
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch03-b1-c1",
+          "t": 7.575,
+          "state": "lock_w0",
+          "beat_id": "ch03-b1",
+          "anchor": "Lock every one"
+        },
+        {
+          "id": "ch03-b1-c2",
+          "t": 14.1,
+          "state": "wire_ab",
+          "beat_id": "ch03-b1",
+          "anchor": "slim two-step bypass"
+        },
+        {
+          "id": "ch03-b2-c1",
+          "t": 27.7,
+          "state": "zero_init_identity",
+          "beat_id": "ch03-b2",
+          "anchor": "exact zero"
+        },
+        {
+          "id": "ch03-b3-c1",
+          "t": 48.5,
+          "state": "formula_and_params",
+          "beat_id": "ch03-b3",
+          "anchor": "less than one tenth"
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "number": 4,
+      "title": "Teaching Only the Answer",
+      "summary": "Seal 50 held-out queries in a test vault, mask prompt tokens from loss, and converge in 126 steps.",
+      "audio": "audio/ch04.m4a",
+      "captions": "captions/ch04.vtt",
+      "duration_s": 52.0,
+      "offset_ms": 21,
+      "words": [
+        {
+          "w": "To",
+          "s": 0.325,
+          "e": 0.425
+        },
+        {
+          "w": "train",
+          "s": 0.425,
+          "e": 0.713
+        },
+        {
+          "w": "the",
+          "s": 0.713,
+          "e": 0.8
+        },
+        {
+          "w": "detour",
+          "s": 0.8,
+          "e": 1.2
+        },
+        {
+          "w": "cleanly,",
+          "s": 1.2,
+          "e": 2.15
+        },
+        {
+          "w": "we",
+          "s": 2.15,
+          "e": 2.3
+        },
+        {
+          "w": "take",
+          "s": 2.3,
+          "e": 2.538
+        },
+        {
+          "w": "one",
+          "s": 2.538,
+          "e": 2.837
+        },
+        {
+          "w": "thousand",
+          "s": 2.837,
+          "e": 3.362
+        },
+        {
+          "w": "real",
+          "s": 3.362,
+          "e": 3.7
+        },
+        {
+          "w": "schema-and-question",
+          "s": 3.7,
+          "e": 4.75
+        },
+        {
+          "w": "pairs,",
+          "s": 4.75,
+          "e": 5.688
+        },
+        {
+          "w": "and",
+          "s": 5.688,
+          "e": 5.838
+        },
+        {
+          "w": "seal",
+          "s": 5.838,
+          "e": 6.188
+        },
+        {
+          "w": "fifty",
+          "s": 6.188,
+          "e": 6.612
+        },
+        {
+          "w": "separate",
+          "s": 6.612,
+          "e": 6.975
+        },
+        {
+          "w": "questions\u2014",
+          "s": 6.975,
+          "e": 8.025
+        },
+        {
+          "w": "including",
+          "s": 8.025,
+          "e": 8.55
+        },
+        {
+          "w": "Minnesota\u2014",
+          "s": 8.55,
+          "e": 9.925
+        },
+        {
+          "w": "inside",
+          "s": 9.925,
+          "e": 10.5
+        },
+        {
+          "w": "a",
+          "s": 10.5,
+          "e": 10.575
+        },
+        {
+          "w": "held-out",
+          "s": 10.575,
+          "e": 11.025
+        },
+        {
+          "w": "vault",
+          "s": 11.025,
+          "e": 11.3
+        },
+        {
+          "w": "the",
+          "s": 11.3,
+          "e": 11.4
+        },
+        {
+          "w": "model",
+          "s": 11.4,
+          "e": 11.85
+        },
+        {
+          "w": "never",
+          "s": 11.85,
+          "e": 12.225
+        },
+        {
+          "w": "sees",
+          "s": 12.225,
+          "e": 12.625
+        },
+        {
+          "w": "during",
+          "s": 12.625,
+          "e": 12.9
+        },
+        {
+          "w": "training.",
+          "s": 12.9,
+          "e": 13.875
+        },
+        {
+          "w": "Then",
+          "s": 15.1,
+          "e": 15.312
+        },
+        {
+          "w": "comes",
+          "s": 15.312,
+          "e": 15.65
+        },
+        {
+          "w": "the",
+          "s": 15.65,
+          "e": 15.75
+        },
+        {
+          "w": "detail",
+          "s": 15.75,
+          "e": 16.35
+        },
+        {
+          "w": "that",
+          "s": 16.35,
+          "e": 16.5
+        },
+        {
+          "w": "makes",
+          "s": 16.5,
+          "e": 16.775
+        },
+        {
+          "w": "convergence",
+          "s": 16.775,
+          "e": 17.438
+        },
+        {
+          "w": "click:",
+          "s": 17.438,
+          "e": 18.212
+        },
+        {
+          "w": "completion-only",
+          "s": 18.212,
+          "e": 19.1
+        },
+        {
+          "w": "loss.",
+          "s": 19.1,
+          "e": 20.15
+        },
+        {
+          "w": "We",
+          "s": 20.15,
+          "e": 20.275
+        },
+        {
+          "w": "mask",
+          "s": 20.275,
+          "e": 20.625
+        },
+        {
+          "w": "out",
+          "s": 20.625,
+          "e": 20.863
+        },
+        {
+          "w": "every",
+          "s": 20.863,
+          "e": 21.238
+        },
+        {
+          "w": "schema",
+          "s": 21.238,
+          "e": 21.725
+        },
+        {
+          "w": "and",
+          "s": 21.725,
+          "e": 21.85
+        },
+        {
+          "w": "question",
+          "s": 21.85,
+          "e": 22.325
+        },
+        {
+          "w": "token",
+          "s": 22.325,
+          "e": 23.138
+        },
+        {
+          "w": "so",
+          "s": 23.138,
+          "e": 23.325
+        },
+        {
+          "w": "they",
+          "s": 23.325,
+          "e": 23.475
+        },
+        {
+          "w": "produce",
+          "s": 23.475,
+          "e": 24.038
+        },
+        {
+          "w": "zero",
+          "s": 24.038,
+          "e": 24.475
+        },
+        {
+          "w": "gradient.",
+          "s": 24.475,
+          "e": 25.613
+        },
+        {
+          "w": "The",
+          "s": 25.613,
+          "e": 25.775
+        },
+        {
+          "w": "adapter",
+          "s": 25.775,
+          "e": 26.3
+        },
+        {
+          "w": "is",
+          "s": 26.3,
+          "e": 26.462
+        },
+        {
+          "w": "graded",
+          "s": 26.462,
+          "e": 26.913
+        },
+        {
+          "w": "exclusively",
+          "s": 26.913,
+          "e": 28.013
+        },
+        {
+          "w": "on",
+          "s": 28.013,
+          "e": 28.2
+        },
+        {
+          "w": "predicting",
+          "s": 28.2,
+          "e": 28.75
+        },
+        {
+          "w": "the",
+          "s": 28.75,
+          "e": 28.9
+        },
+        {
+          "w": "exact",
+          "s": 28.9,
+          "e": 29.475
+        },
+        {
+          "w": "SQL",
+          "s": 29.475,
+          "e": 30.15
+        },
+        {
+          "w": "answer.",
+          "s": 30.15,
+          "e": 31.125
+        },
+        {
+          "w": "On",
+          "s": 32.375,
+          "e": 32.488
+        },
+        {
+          "w": "an",
+          "s": 32.488,
+          "e": 32.613
+        },
+        {
+          "w": "Apple",
+          "s": 32.613,
+          "e": 32.963
+        },
+        {
+          "w": "M5",
+          "s": 32.963,
+          "e": 33.65
+        },
+        {
+          "w": "Pro,",
+          "s": 33.65,
+          "e": 34.363
+        },
+        {
+          "w": "two",
+          "s": 34.363,
+          "e": 34.588
+        },
+        {
+          "w": "quick",
+          "s": 34.588,
+          "e": 34.863
+        },
+        {
+          "w": "passes",
+          "s": 34.863,
+          "e": 35.4
+        },
+        {
+          "w": "take",
+          "s": 35.4,
+          "e": 35.613
+        },
+        {
+          "w": "under",
+          "s": 35.613,
+          "e": 35.85
+        },
+        {
+          "w": "four",
+          "s": 35.85,
+          "e": 36.125
+        },
+        {
+          "w": "minutes",
+          "s": 36.125,
+          "e": 36.663
+        },
+        {
+          "w": "and",
+          "s": 36.663,
+          "e": 36.8
+        },
+        {
+          "w": "just",
+          "s": 36.8,
+          "e": 37.013
+        },
+        {
+          "w": "over",
+          "s": 37.013,
+          "e": 37.275
+        },
+        {
+          "w": "two",
+          "s": 37.275,
+          "e": 37.5
+        },
+        {
+          "w": "gigabytes",
+          "s": 37.5,
+          "e": 37.963
+        },
+        {
+          "w": "of",
+          "s": 37.963,
+          "e": 38.05
+        },
+        {
+          "w": "memory.",
+          "s": 38.05,
+          "e": 39.225
+        },
+        {
+          "w": "Watch",
+          "s": 39.225,
+          "e": 39.575
+        },
+        {
+          "w": "the",
+          "s": 39.575,
+          "e": 39.675
+        },
+        {
+          "w": "training",
+          "s": 39.675,
+          "e": 40.075
+        },
+        {
+          "w": "error",
+          "s": 40.075,
+          "e": 40.388
+        },
+        {
+          "w": "collapse",
+          "s": 40.388,
+          "e": 40.875
+        },
+        {
+          "w": "to",
+          "s": 40.875,
+          "e": 40.975
+        },
+        {
+          "w": "a",
+          "s": 40.975,
+          "e": 41.05
+        },
+        {
+          "w": "quarter",
+          "s": 41.05,
+          "e": 41.475
+        },
+        {
+          "w": "of",
+          "s": 41.475,
+          "e": 41.625
+        },
+        {
+          "w": "where",
+          "s": 41.625,
+          "e": 41.85
+        },
+        {
+          "w": "it",
+          "s": 41.85,
+          "e": 42.0
+        },
+        {
+          "w": "started.",
+          "s": 42.0,
+          "e": 43.113
+        },
+        {
+          "w": "Still,",
+          "s": 43.113,
+          "e": 43.95
+        },
+        {
+          "w": "low",
+          "s": 43.95,
+          "e": 44.263
+        },
+        {
+          "w": "training",
+          "s": 44.263,
+          "e": 44.675
+        },
+        {
+          "w": "loss",
+          "s": 44.675,
+          "e": 45.088
+        },
+        {
+          "w": "only",
+          "s": 45.088,
+          "e": 45.413
+        },
+        {
+          "w": "proves",
+          "s": 45.413,
+          "e": 45.8
+        },
+        {
+          "w": "memorization",
+          "s": 45.8,
+          "e": 46.6
+        },
+        {
+          "w": "is",
+          "s": 46.6,
+          "e": 46.75
+        },
+        {
+          "w": "possible.",
+          "s": 46.75,
+          "e": 47.838
+        },
+        {
+          "w": "To",
+          "s": 47.838,
+          "e": 47.975
+        },
+        {
+          "w": "know",
+          "s": 47.975,
+          "e": 48.25
+        },
+        {
+          "w": "if",
+          "s": 48.25,
+          "e": 48.375
+        },
+        {
+          "w": "it",
+          "s": 48.375,
+          "e": 48.525
+        },
+        {
+          "w": "truly",
+          "s": 48.525,
+          "e": 48.95
+        },
+        {
+          "w": "learned,",
+          "s": 48.95,
+          "e": 49.625
+        },
+        {
+          "w": "we",
+          "s": 49.625,
+          "e": 49.775
+        },
+        {
+          "w": "have",
+          "s": 49.775,
+          "e": 49.975
+        },
+        {
+          "w": "to",
+          "s": 49.975,
+          "e": 50.1
+        },
+        {
+          "w": "open",
+          "s": 50.1,
+          "e": 50.388
+        },
+        {
+          "w": "the",
+          "s": 50.388,
+          "e": 50.475
+        },
+        {
+          "w": "vault.",
+          "s": 50.475,
+          "e": 51.35
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch04-b1",
+          "start_s": 0.0,
+          "end_s": 13.975,
+          "text": "Using deterministic `seed=42` on `b-mc2/sql-create-context`, we train on 1,000 examples and seal 50 held-out queries \u2014 including Minnesota (`eval_1`) \u2014 strictly in the evaluation vault.",
+          "stage": {
+            "headline": "1,000 to train. 50 sealed away.",
+            "subline": "Minnesota stays locked in the held-out vault.",
+            "metric": "1,000 / 50"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch04-b2",
+          "start_s": 14.775,
+          "end_s": 31.225,
+          "text": "With `SFTConfig(completion_only_loss=True)`, schema and question tokens produce zero gradient \u2014 every update teaches the exact SQL output contract.",
+          "stage": {
+            "headline": "Mask prompts. Grade only SQL.",
+            "subline": "completion_only_loss routes gradients to the answer."
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch04-b3",
+          "start_s": 32.075,
+          "end_s": 51.45,
+          "text": "On Apple M5 Pro (`mps`, `bfloat16`), 2 epochs (126 steps) finish in `3m 56s` (`2.37 GiB` allocated) as loss falls `0.2708 \u2192 0.0616`. Training loss alone never proves generalization \u2014 now we open the vault.",
+          "stage": {
+            "headline": "Loss drops 0.2708 \u2192 0.0616",
+            "subline": "126 steps \u00b7 3m 56s \u00b7 2.37 GiB on M5 Pro.",
+            "metric": "0.0616"
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch04-b1-c1",
+          "t": 2.538,
+          "state": "vault_split",
+          "beat_id": "ch04-b1",
+          "anchor": "one thousand"
+        },
+        {
+          "id": "ch04-b2-c1",
+          "t": 18.212,
+          "state": "mask_ribbon",
+          "beat_id": "ch04-b2",
+          "anchor": "completion-only loss"
+        },
+        {
+          "id": "ch04-b3-c1",
+          "t": 35.613,
+          "state": "loss_curve_live",
+          "beat_id": "ch04-b3",
+          "anchor": "under four minutes"
+        },
+        {
+          "id": "ch04-b3-c2",
+          "t": 50.1,
+          "state": "loss_caveat",
+          "beat_id": "ch04-b3",
+          "anchor": "open the vault"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "number": 5,
+      "title": "Opening the Vault",
+      "summary": "Evaluate all 50 unseen queries before and after LoRA, celebrating the jump and inspecting an honest miss.",
+      "audio": "audio/ch05.m4a",
+      "captions": "captions/ch05.vtt",
+      "duration_s": 59.075,
+      "offset_ms": -4,
+      "words": [
+        {
+          "w": "First,",
+          "s": 0.35,
+          "e": 0.988
+        },
+        {
+          "w": "run",
+          "s": 0.988,
+          "e": 1.188
+        },
+        {
+          "w": "the",
+          "s": 1.188,
+          "e": 1.337
+        },
+        {
+          "w": "untouched",
+          "s": 1.337,
+          "e": 1.975
+        },
+        {
+          "w": "base",
+          "s": 1.975,
+          "e": 2.3
+        },
+        {
+          "w": "model",
+          "s": 2.3,
+          "e": 2.775
+        },
+        {
+          "w": "on",
+          "s": 2.775,
+          "e": 2.95
+        },
+        {
+          "w": "all",
+          "s": 2.95,
+          "e": 3.225
+        },
+        {
+          "w": "fifty",
+          "s": 3.225,
+          "e": 3.65
+        },
+        {
+          "w": "unseen",
+          "s": 3.65,
+          "e": 4.125
+        },
+        {
+          "w": "questions.",
+          "s": 4.125,
+          "e": 5.425
+        },
+        {
+          "w": "Fourteen",
+          "s": 5.425,
+          "e": 5.963
+        },
+        {
+          "w": "times",
+          "s": 5.963,
+          "e": 6.562
+        },
+        {
+          "w": "it",
+          "s": 6.562,
+          "e": 6.7
+        },
+        {
+          "w": "wraps",
+          "s": 6.7,
+          "e": 7.025
+        },
+        {
+          "w": "the",
+          "s": 7.025,
+          "e": 7.138
+        },
+        {
+          "w": "query",
+          "s": 7.138,
+          "e": 7.6
+        },
+        {
+          "w": "in",
+          "s": 7.6,
+          "e": 7.75
+        },
+        {
+          "w": "Markdown",
+          "s": 7.75,
+          "e": 8.25
+        },
+        {
+          "w": "fences",
+          "s": 8.25,
+          "e": 9.025
+        },
+        {
+          "w": "or",
+          "s": 9.025,
+          "e": 9.213
+        },
+        {
+          "w": "prose",
+          "s": 9.213,
+          "e": 9.825
+        },
+        {
+          "w": "that",
+          "s": 9.825,
+          "e": 10.0
+        },
+        {
+          "w": "breaks",
+          "s": 10.0,
+          "e": 10.35
+        },
+        {
+          "w": "execution,",
+          "s": 10.35,
+          "e": 11.6
+        },
+        {
+          "w": "and",
+          "s": 11.6,
+          "e": 11.713
+        },
+        {
+          "w": "only",
+          "s": 11.713,
+          "e": 12.062
+        },
+        {
+          "w": "seven",
+          "s": 12.062,
+          "e": 12.45
+        },
+        {
+          "w": "out",
+          "s": 12.45,
+          "e": 12.637
+        },
+        {
+          "w": "of",
+          "s": 12.637,
+          "e": 12.725
+        },
+        {
+          "w": "fifty",
+          "s": 12.725,
+          "e": 13.188
+        },
+        {
+          "w": "match",
+          "s": 13.188,
+          "e": 13.55
+        },
+        {
+          "w": "the",
+          "s": 13.55,
+          "e": 13.65
+        },
+        {
+          "w": "reference.",
+          "s": 13.65,
+          "e": 14.675
+        },
+        {
+          "w": "Now",
+          "s": 15.975,
+          "e": 16.225
+        },
+        {
+          "w": "switch",
+          "s": 16.225,
+          "e": 16.65
+        },
+        {
+          "w": "on",
+          "s": 16.65,
+          "e": 16.788
+        },
+        {
+          "w": "our",
+          "s": 16.788,
+          "e": 16.938
+        },
+        {
+          "w": "tiny",
+          "s": 16.938,
+          "e": 17.35
+        },
+        {
+          "w": "detour",
+          "s": 17.35,
+          "e": 17.85
+        },
+        {
+          "w": "for",
+          "s": 17.85,
+          "e": 17.962
+        },
+        {
+          "w": "the",
+          "s": 17.962,
+          "e": 18.1
+        },
+        {
+          "w": "exact",
+          "s": 18.1,
+          "e": 18.725
+        },
+        {
+          "w": "same",
+          "s": 18.725,
+          "e": 19.137
+        },
+        {
+          "w": "fifty",
+          "s": 19.137,
+          "e": 19.45
+        },
+        {
+          "w": "questions.",
+          "s": 19.45,
+          "e": 20.663
+        },
+        {
+          "w": "Every",
+          "s": 20.663,
+          "e": 21.025
+        },
+        {
+          "w": "single",
+          "s": 21.025,
+          "e": 21.425
+        },
+        {
+          "w": "response",
+          "s": 21.425,
+          "e": 22.05
+        },
+        {
+          "w": "becomes",
+          "s": 22.05,
+          "e": 22.488
+        },
+        {
+          "w": "clean",
+          "s": 22.488,
+          "e": 22.85
+        },
+        {
+          "w": "SQL.",
+          "s": 22.85,
+          "e": 24.288
+        },
+        {
+          "w": "Forty-nine",
+          "s": 24.288,
+          "e": 24.9
+        },
+        {
+          "w": "of",
+          "s": 24.9,
+          "e": 25.038
+        },
+        {
+          "w": "fifty",
+          "s": 25.038,
+          "e": 25.562
+        },
+        {
+          "w": "compile",
+          "s": 25.562,
+          "e": 26.125
+        },
+        {
+          "w": "cleanly",
+          "s": 26.125,
+          "e": 26.65
+        },
+        {
+          "w": "against",
+          "s": 26.65,
+          "e": 27.012
+        },
+        {
+          "w": "the",
+          "s": 27.012,
+          "e": 27.1
+        },
+        {
+          "w": "schema.",
+          "s": 27.1,
+          "e": 28.15
+        },
+        {
+          "w": "And",
+          "s": 28.15,
+          "e": 28.325
+        },
+        {
+          "w": "exact",
+          "s": 28.325,
+          "e": 28.863
+        },
+        {
+          "w": "matches",
+          "s": 28.863,
+          "e": 29.375
+        },
+        {
+          "w": "leap",
+          "s": 29.375,
+          "e": 29.7
+        },
+        {
+          "w": "from",
+          "s": 29.7,
+          "e": 29.925
+        },
+        {
+          "w": "fourteen",
+          "s": 29.925,
+          "e": 30.5
+        },
+        {
+          "w": "percent",
+          "s": 30.5,
+          "e": 30.9
+        },
+        {
+          "w": "to",
+          "s": 30.9,
+          "e": 31.025
+        },
+        {
+          "w": "sixty-four\u2014",
+          "s": 31.025,
+          "e": 32.2
+        },
+        {
+          "w": "our",
+          "s": 32.2,
+          "e": 32.35
+        },
+        {
+          "w": "Minnesota",
+          "s": 32.35,
+          "e": 32.875
+        },
+        {
+          "w": "question",
+          "s": 32.875,
+          "e": 33.5
+        },
+        {
+          "w": "is",
+          "s": 33.5,
+          "e": 33.675
+        },
+        {
+          "w": "now",
+          "s": 33.675,
+          "e": 34.025
+        },
+        {
+          "w": "solved",
+          "s": 34.025,
+          "e": 34.5
+        },
+        {
+          "w": "verbatim.",
+          "s": 34.5,
+          "e": 35.55
+        },
+        {
+          "w": "And",
+          "s": 36.9,
+          "e": 37.013
+        },
+        {
+          "w": "to",
+          "s": 37.013,
+          "e": 37.1
+        },
+        {
+          "w": "stay",
+          "s": 37.1,
+          "e": 37.35
+        },
+        {
+          "w": "completely",
+          "s": 37.35,
+          "e": 37.938
+        },
+        {
+          "w": "honest,",
+          "s": 37.938,
+          "e": 38.65
+        },
+        {
+          "w": "look",
+          "s": 38.65,
+          "e": 38.812
+        },
+        {
+          "w": "at",
+          "s": 38.812,
+          "e": 38.888
+        },
+        {
+          "w": "a",
+          "s": 38.888,
+          "e": 38.988
+        },
+        {
+          "w": "case",
+          "s": 38.988,
+          "e": 39.375
+        },
+        {
+          "w": "that",
+          "s": 39.375,
+          "e": 39.575
+        },
+        {
+          "w": "still",
+          "s": 39.575,
+          "e": 39.85
+        },
+        {
+          "w": "misses.",
+          "s": 39.85,
+          "e": 40.975
+        },
+        {
+          "w": "Query",
+          "s": 40.975,
+          "e": 41.388
+        },
+        {
+          "w": "zero",
+          "s": 41.388,
+          "e": 41.9
+        },
+        {
+          "w": "asks",
+          "s": 41.9,
+          "e": 42.35
+        },
+        {
+          "w": "for",
+          "s": 42.35,
+          "e": 42.475
+        },
+        {
+          "w": "a",
+          "s": 42.475,
+          "e": 42.587
+        },
+        {
+          "w": "Cyrillic",
+          "s": 42.587,
+          "e": 43.025
+        },
+        {
+          "w": "town",
+          "s": 43.025,
+          "e": 43.35
+        },
+        {
+          "w": "name.",
+          "s": 43.35,
+          "e": 44.25
+        },
+        {
+          "w": "Both",
+          "s": 44.25,
+          "e": 44.575
+        },
+        {
+          "w": "models",
+          "s": 44.575,
+          "e": 44.975
+        },
+        {
+          "w": "write",
+          "s": 44.975,
+          "e": 45.263
+        },
+        {
+          "w": "valid",
+          "s": 45.263,
+          "e": 45.663
+        },
+        {
+          "w": "SQL",
+          "s": 45.663,
+          "e": 46.375
+        },
+        {
+          "w": "that",
+          "s": 46.375,
+          "e": 46.525
+        },
+        {
+          "w": "compiles",
+          "s": 46.525,
+          "e": 47.075
+        },
+        {
+          "w": "cleanly,",
+          "s": 47.075,
+          "e": 47.95
+        },
+        {
+          "w": "yet",
+          "s": 47.95,
+          "e": 48.175
+        },
+        {
+          "w": "both",
+          "s": 48.175,
+          "e": 48.475
+        },
+        {
+          "w": "preserve",
+          "s": 48.475,
+          "e": 48.975
+        },
+        {
+          "w": "lowercase",
+          "s": 48.975,
+          "e": 49.625
+        },
+        {
+          "w": "text",
+          "s": 49.625,
+          "e": 50.138
+        },
+        {
+          "w": "while",
+          "s": 50.138,
+          "e": 50.338
+        },
+        {
+          "w": "the",
+          "s": 50.338,
+          "e": 50.425
+        },
+        {
+          "w": "reference",
+          "s": 50.425,
+          "e": 50.975
+        },
+        {
+          "w": "expects",
+          "s": 50.975,
+          "e": 51.487
+        },
+        {
+          "w": "a",
+          "s": 51.487,
+          "e": 51.55
+        },
+        {
+          "w": "capital",
+          "s": 51.55,
+          "e": 52.025
+        },
+        {
+          "w": "letter.",
+          "s": 52.025,
+          "e": 53.1
+        },
+        {
+          "w": "Compilation",
+          "s": 53.1,
+          "e": 53.963
+        },
+        {
+          "w": "proves",
+          "s": 53.963,
+          "e": 54.35
+        },
+        {
+          "w": "grammar;",
+          "s": 54.35,
+          "e": 55.213
+        },
+        {
+          "w": "only",
+          "s": 55.213,
+          "e": 55.612
+        },
+        {
+          "w": "strict",
+          "s": 55.612,
+          "e": 56.013
+        },
+        {
+          "w": "testing",
+          "s": 56.013,
+          "e": 56.612
+        },
+        {
+          "w": "reveals",
+          "s": 56.612,
+          "e": 57.175
+        },
+        {
+          "w": "the",
+          "s": 57.175,
+          "e": 57.275
+        },
+        {
+          "w": "whole",
+          "s": 57.275,
+          "e": 57.538
+        },
+        {
+          "w": "truth.",
+          "s": 57.538,
+          "e": 58.425
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch05-b1",
+          "start_s": 0.0,
+          "end_s": 14.775,
+          "text": "Untouched baseline on 50 held-out queries: `36/50` plain SQL (`72%`), `36/50` raw SQLite compiling (`72%`), and only `7/50` normalized exact match (`14%`).",
+          "stage": {
+            "headline": "Before LoRA: 7 / 50 exact match",
+            "subline": "14 wrapped in Markdown \u00b7 72% raw compile.",
+            "metric": "14%"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch05-b2",
+          "start_s": 15.625,
+          "end_s": 35.65,
+          "text": "With LoRA enabled on the exact same 50 queries: Plain SQL `36 \u2192 50/50` (`100%`), Raw Compiles `36 \u2192 49/50` (`98%`), Exact Match `7 \u2192 32/50` (`14% \u2192 64%`, `+50 pp`, `\u00b113 pp` 95% CI). Minnesota (`eval_1`) matches verbatim.",
+          "stage": {
+            "headline": "After LoRA: 32 / 50 exact match",
+            "subline": "100% plain SQL \u00b7 98% compiles \u00b7 Minnesota solved.",
+            "metric": "64%"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch05-b3",
+          "start_s": 36.6,
+          "end_s": 58.525,
+          "text": "Residual miss (`eval_0`): both models produce schema-valid SQLite SQL yet preserve lowercase `\"\u0441\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"` instead of gold `\"\u0421\u0442\u0430\u043d\u0438\u0448\u0438\u045b\"`. Compilation checks grammar; strict matching reveals the full truth.",
+          "stage": {
+            "headline": "Honest miss: compiles \u2260 exact",
+            "subline": "eval_0 compiles cleanly but misses Cyrillic case."
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch05-b1-c1",
+          "t": 1.337,
+          "state": "vault_base_dots",
+          "beat_id": "ch05-b1",
+          "anchor": "untouched base model"
+        },
+        {
+          "id": "ch05-b2-c1",
+          "t": 16.225,
+          "state": "vault_lora_dots",
+          "beat_id": "ch05-b2",
+          "anchor": "switch on our tiny detour"
+        },
+        {
+          "id": "ch05-b2-c2",
+          "t": 32.35,
+          "state": "vault_minnesota",
+          "beat_id": "ch05-b2",
+          "anchor": "Minnesota question"
+        },
+        {
+          "id": "ch05-b3-c1",
+          "t": 39.575,
+          "state": "vault_honest_miss",
+          "beat_id": "ch05-b3",
+          "anchor": "still misses"
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "number": 6,
+      "title": "Three Megabytes, Zero Tax",
+      "summary": "Compare 3.26 MiB adapter weights, fold BA into W\u2080 for zero latency tax, or hot-swap on eval_4 in 1.83 ms.",
+      "audio": "audio/ch06.m4a",
+      "captions": "captions/ch06.vtt",
+      "duration_s": 45.775,
+      "offset_ms": -35,
+      "words": [
+        {
+          "w": "Save",
+          "s": 0.35,
+          "e": 0.65
+        },
+        {
+          "w": "the",
+          "s": 0.65,
+          "e": 0.75
+        },
+        {
+          "w": "trained",
+          "s": 0.75,
+          "e": 1.075
+        },
+        {
+          "w": "adapter",
+          "s": 1.075,
+          "e": 1.975
+        },
+        {
+          "w": "and",
+          "s": 1.975,
+          "e": 2.112
+        },
+        {
+          "w": "the",
+          "s": 2.112,
+          "e": 2.2
+        },
+        {
+          "w": "weights",
+          "s": 2.2,
+          "e": 2.55
+        },
+        {
+          "w": "file",
+          "s": 2.55,
+          "e": 2.962
+        },
+        {
+          "w": "is",
+          "s": 2.962,
+          "e": 3.138
+        },
+        {
+          "w": "barely",
+          "s": 3.138,
+          "e": 3.638
+        },
+        {
+          "w": "three",
+          "s": 3.638,
+          "e": 3.925
+        },
+        {
+          "w": "megabytes\u2014",
+          "s": 3.925,
+          "e": 5.062
+        },
+        {
+          "w": "more",
+          "s": 5.062,
+          "e": 5.3
+        },
+        {
+          "w": "than",
+          "s": 5.3,
+          "e": 5.5
+        },
+        {
+          "w": "seven",
+          "s": 5.5,
+          "e": 5.85
+        },
+        {
+          "w": "hundred",
+          "s": 5.85,
+          "e": 6.175
+        },
+        {
+          "w": "times",
+          "s": 6.175,
+          "e": 6.662
+        },
+        {
+          "w": "smaller",
+          "s": 6.662,
+          "e": 7.15
+        },
+        {
+          "w": "than",
+          "s": 7.15,
+          "e": 7.263
+        },
+        {
+          "w": "the",
+          "s": 7.263,
+          "e": 7.35
+        },
+        {
+          "w": "base",
+          "s": 7.35,
+          "e": 7.675
+        },
+        {
+          "w": "model.",
+          "s": 7.675,
+          "e": 8.55
+        },
+        {
+          "w": "Want",
+          "s": 9.825,
+          "e": 10.137
+        },
+        {
+          "w": "full",
+          "s": 10.137,
+          "e": 10.375
+        },
+        {
+          "w": "production",
+          "s": 10.375,
+          "e": 10.9
+        },
+        {
+          "w": "speed?",
+          "s": 10.9,
+          "e": 11.825
+        },
+        {
+          "w": "Because",
+          "s": 11.825,
+          "e": 12.162
+        },
+        {
+          "w": "both",
+          "s": 12.162,
+          "e": 12.512
+        },
+        {
+          "w": "paths",
+          "s": 12.512,
+          "e": 12.9
+        },
+        {
+          "w": "are",
+          "s": 12.9,
+          "e": 13.05
+        },
+        {
+          "w": "linear,",
+          "s": 13.05,
+          "e": 13.875
+        },
+        {
+          "w": "you",
+          "s": 13.875,
+          "e": 14.0
+        },
+        {
+          "w": "can",
+          "s": 14.0,
+          "e": 14.2
+        },
+        {
+          "w": "fold",
+          "s": 14.2,
+          "e": 14.537
+        },
+        {
+          "w": "the",
+          "s": 14.537,
+          "e": 14.625
+        },
+        {
+          "w": "detour",
+          "s": 14.625,
+          "e": 15.037
+        },
+        {
+          "w": "straight",
+          "s": 15.037,
+          "e": 15.375
+        },
+        {
+          "w": "back",
+          "s": 15.375,
+          "e": 15.662
+        },
+        {
+          "w": "into",
+          "s": 15.662,
+          "e": 15.838
+        },
+        {
+          "w": "the",
+          "s": 15.838,
+          "e": 15.938
+        },
+        {
+          "w": "frozen",
+          "s": 15.938,
+          "e": 16.4
+        },
+        {
+          "w": "weights.",
+          "s": 16.4,
+          "e": 17.525
+        },
+        {
+          "w": "Once",
+          "s": 17.525,
+          "e": 17.85
+        },
+        {
+          "w": "merged,",
+          "s": 17.85,
+          "e": 18.5
+        },
+        {
+          "w": "the",
+          "s": 18.5,
+          "e": 18.663
+        },
+        {
+          "w": "extra",
+          "s": 18.663,
+          "e": 19.075
+        },
+        {
+          "w": "branch",
+          "s": 19.075,
+          "e": 19.488
+        },
+        {
+          "w": "disappears",
+          "s": 19.488,
+          "e": 20.1
+        },
+        {
+          "w": "completely\u2014",
+          "s": 20.1,
+          "e": 21.312
+        },
+        {
+          "w": "matching",
+          "s": 21.312,
+          "e": 21.75
+        },
+        {
+          "w": "base",
+          "s": 21.75,
+          "e": 22.05
+        },
+        {
+          "w": "latency",
+          "s": 22.05,
+          "e": 22.775
+        },
+        {
+          "w": "across",
+          "s": 22.775,
+          "e": 23.25
+        },
+        {
+          "w": "fifty",
+          "s": 23.25,
+          "e": 23.637
+        },
+        {
+          "w": "timed",
+          "s": 23.637,
+          "e": 24.038
+        },
+        {
+          "w": "trials",
+          "s": 24.038,
+          "e": 24.675
+        },
+        {
+          "w": "with",
+          "s": 24.675,
+          "e": 24.875
+        },
+        {
+          "w": "identical",
+          "s": 24.875,
+          "e": 25.475
+        },
+        {
+          "w": "outputs.",
+          "s": 25.475,
+          "e": 26.525
+        },
+        {
+          "w": "Or",
+          "s": 27.9,
+          "e": 28.125
+        },
+        {
+          "w": "keep",
+          "s": 28.125,
+          "e": 28.375
+        },
+        {
+          "w": "them",
+          "s": 28.375,
+          "e": 28.6
+        },
+        {
+          "w": "separate",
+          "s": 28.6,
+          "e": 29.025
+        },
+        {
+          "w": "to",
+          "s": 29.025,
+          "e": 29.15
+        },
+        {
+          "w": "hot-swap",
+          "s": 29.15,
+          "e": 29.675
+        },
+        {
+          "w": "specialists",
+          "s": 29.675,
+          "e": 30.438
+        },
+        {
+          "w": "in",
+          "s": 30.438,
+          "e": 30.55
+        },
+        {
+          "w": "under",
+          "s": 30.55,
+          "e": 30.812
+        },
+        {
+          "w": "two",
+          "s": 30.812,
+          "e": 31.025
+        },
+        {
+          "w": "milliseconds.",
+          "s": 31.025,
+          "e": 32.425
+        },
+        {
+          "w": "Watch",
+          "s": 32.425,
+          "e": 32.812
+        },
+        {
+          "w": "query",
+          "s": 32.812,
+          "e": 33.225
+        },
+        {
+          "w": "four:",
+          "s": 33.225,
+          "e": 34.075
+        },
+        {
+          "w": "switch",
+          "s": 34.075,
+          "e": 34.425
+        },
+        {
+          "w": "the",
+          "s": 34.425,
+          "e": 34.575
+        },
+        {
+          "w": "adapter",
+          "s": 34.575,
+          "e": 35.075
+        },
+        {
+          "w": "off,",
+          "s": 35.075,
+          "e": 35.737
+        },
+        {
+          "w": "and",
+          "s": 35.737,
+          "e": 35.875
+        },
+        {
+          "w": "Llama",
+          "s": 35.875,
+          "e": 36.212
+        },
+        {
+          "w": "slips",
+          "s": 36.212,
+          "e": 36.525
+        },
+        {
+          "w": "back",
+          "s": 36.525,
+          "e": 36.788
+        },
+        {
+          "w": "into",
+          "s": 36.788,
+          "e": 37.0
+        },
+        {
+          "w": "Markdown",
+          "s": 37.0,
+          "e": 37.5
+        },
+        {
+          "w": "fences",
+          "s": 37.5,
+          "e": 38.025
+        },
+        {
+          "w": "that",
+          "s": 38.025,
+          "e": 38.275
+        },
+        {
+          "w": "SQLite",
+          "s": 38.275,
+          "e": 39.05
+        },
+        {
+          "w": "rejects.",
+          "s": 39.05,
+          "e": 40.288
+        },
+        {
+          "w": "Switch",
+          "s": 40.288,
+          "e": 40.538
+        },
+        {
+          "w": "it",
+          "s": 40.538,
+          "e": 40.625
+        },
+        {
+          "w": "back",
+          "s": 40.625,
+          "e": 40.95
+        },
+        {
+          "w": "on,",
+          "s": 40.95,
+          "e": 41.625
+        },
+        {
+          "w": "and",
+          "s": 41.625,
+          "e": 41.737
+        },
+        {
+          "w": "exact",
+          "s": 41.737,
+          "e": 42.163
+        },
+        {
+          "w": "SQL",
+          "s": 42.163,
+          "e": 42.85
+        },
+        {
+          "w": "returns",
+          "s": 42.85,
+          "e": 43.475
+        },
+        {
+          "w": "instantaneously.",
+          "s": 43.475,
+          "e": 45.125
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch06-b1",
+          "start_s": 0.0,
+          "end_s": 8.65,
+          "text": "`adapter_model.safetensors` is just `3.258 MiB` \u2014 `723.5\u00d7` smaller than the `2.302 GiB` bf16 base (full folder is `19.686 MiB` only because it bundles the shared `16 MiB` tokenizer).",
+          "stage": {
+            "headline": "Adapter weights: 3.258 MiB",
+            "subline": "723.5\u00d7 smaller than the 2.302 GiB base.",
+            "metric": "3.26 MiB"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch06-b2",
+          "start_s": 9.5,
+          "end_s": 26.625,
+          "text": "Calling `merge_and_unload()` folds `(\u03b1/r)BA` directly into `W\u2080`. Across 50 synchronized MPS trials (B=1, L=128): Base `20.09 ms` \u00b7 Unmerged `22.43 ms (+11.7%)` \u00b7 Merged `20.59 ms` with identical greedy outputs.",
+          "stage": {
+            "headline": "Fold BA into W\u2080. Zero latency tax.",
+            "subline": "Merged 20.59 ms vs Base 20.09 ms (50 trials).",
+            "metric": "20.59 ms"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch06-b3",
+          "start_s": 27.575,
+          "end_s": 45.225,
+          "text": "Unmerged in-memory hot-swap on `eval_4`: `disable_adapter()` (`1.83 ms`) reverts to Markdown-wrapped SQL rejected by SQLite; `enable_adapter()` (`<0.01 ms`) restores exact raw SQL instantly.",
+          "stage": {
+            "headline": "Or hot-swap live in 1.83 ms",
+            "subline": "eval_4 flips Markdown error \u2194 exact SQL.",
+            "metric": "1.83 ms"
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch06-b1-c1",
+          "t": 3.138,
+          "state": "size_ratio",
+          "beat_id": "ch06-b1",
+          "anchor": "barely three megabytes"
+        },
+        {
+          "id": "ch06-b2-c1",
+          "t": 14.2,
+          "state": "merge_animation",
+          "beat_id": "ch06-b2",
+          "anchor": "fold the detour"
+        },
+        {
+          "id": "ch06-b3-c1",
+          "t": 29.15,
+          "state": "hotswap_eval4",
+          "beat_id": "ch06-b3",
+          "anchor": "hot-swap specialists"
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "number": 7,
+      "title": "Two Hidden Directions",
+      "summary": "Section 7 SVD & Grassmann proof: 77% of update energy collapses into 2 directions shared by rank-8 and rank-32.",
+      "audio": "audio/ch07.m4a",
+      "captions": "captions/ch07.vtt",
+      "duration_s": 59.125,
+      "offset_ms": -4,
+      "words": [
+        {
+          "w": "One",
+          "s": 0.35,
+          "e": 0.675
+        },
+        {
+          "w": "final",
+          "s": 0.675,
+          "e": 1.1
+        },
+        {
+          "w": "mystery",
+          "s": 1.1,
+          "e": 1.575
+        },
+        {
+          "w": "remains:",
+          "s": 1.575,
+          "e": 2.688
+        },
+        {
+          "w": "why",
+          "s": 2.688,
+          "e": 2.862
+        },
+        {
+          "w": "did",
+          "s": 2.862,
+          "e": 2.987
+        },
+        {
+          "w": "a",
+          "s": 2.987,
+          "e": 3.087
+        },
+        {
+          "w": "detour",
+          "s": 3.087,
+          "e": 3.55
+        },
+        {
+          "w": "just",
+          "s": 3.55,
+          "e": 3.825
+        },
+        {
+          "w": "eight",
+          "s": 3.825,
+          "e": 4.1
+        },
+        {
+          "w": "numbers",
+          "s": 4.1,
+          "e": 4.537
+        },
+        {
+          "w": "wide",
+          "s": 4.537,
+          "e": 4.9
+        },
+        {
+          "w": "work",
+          "s": 4.9,
+          "e": 5.15
+        },
+        {
+          "w": "so",
+          "s": 5.15,
+          "e": 5.325
+        },
+        {
+          "w": "well?",
+          "s": 5.325,
+          "e": 6.162
+        },
+        {
+          "w": "Dissect",
+          "s": 6.162,
+          "e": 6.725
+        },
+        {
+          "w": "the",
+          "s": 6.725,
+          "e": 6.862
+        },
+        {
+          "w": "learned",
+          "s": 6.862,
+          "e": 7.225
+        },
+        {
+          "w": "update",
+          "s": 7.225,
+          "e": 7.675
+        },
+        {
+          "w": "with",
+          "s": 7.675,
+          "e": 7.825
+        },
+        {
+          "w": "SVD,",
+          "s": 7.825,
+          "e": 9.088
+        },
+        {
+          "w": "and",
+          "s": 9.088,
+          "e": 9.213
+        },
+        {
+          "w": "a",
+          "s": 9.213,
+          "e": 9.275
+        },
+        {
+          "w": "striking",
+          "s": 9.275,
+          "e": 9.762
+        },
+        {
+          "w": "pattern",
+          "s": 9.762,
+          "e": 10.225
+        },
+        {
+          "w": "appears.",
+          "s": 10.225,
+          "e": 11.512
+        },
+        {
+          "w": "Three",
+          "s": 11.512,
+          "e": 11.838
+        },
+        {
+          "w": "quarters",
+          "s": 11.838,
+          "e": 12.338
+        },
+        {
+          "w": "of",
+          "s": 12.338,
+          "e": 12.412
+        },
+        {
+          "w": "the",
+          "s": 12.412,
+          "e": 12.525
+        },
+        {
+          "w": "entire",
+          "s": 12.525,
+          "e": 12.975
+        },
+        {
+          "w": "update",
+          "s": 12.975,
+          "e": 13.425
+        },
+        {
+          "w": "energy",
+          "s": 13.425,
+          "e": 14.125
+        },
+        {
+          "w": "collapses",
+          "s": 14.125,
+          "e": 14.825
+        },
+        {
+          "w": "into",
+          "s": 14.825,
+          "e": 15.05
+        },
+        {
+          "w": "just",
+          "s": 15.05,
+          "e": 15.338
+        },
+        {
+          "w": "two",
+          "s": 15.338,
+          "e": 15.55
+        },
+        {
+          "w": "directions\u2014",
+          "s": 15.55,
+          "e": 16.812
+        },
+        {
+          "w": "quietly",
+          "s": 16.812,
+          "e": 17.312
+        },
+        {
+          "w": "amplifying",
+          "s": 17.312,
+          "e": 18.025
+        },
+        {
+          "w": "subtle",
+          "s": 18.025,
+          "e": 18.375
+        },
+        {
+          "w": "SQL",
+          "s": 18.375,
+          "e": 19.087
+        },
+        {
+          "w": "features",
+          "s": 19.087,
+          "e": 19.837
+        },
+        {
+          "w": "that",
+          "s": 19.837,
+          "e": 19.988
+        },
+        {
+          "w": "were",
+          "s": 19.988,
+          "e": 20.137
+        },
+        {
+          "w": "already",
+          "s": 20.137,
+          "e": 20.538
+        },
+        {
+          "w": "dormant",
+          "s": 20.538,
+          "e": 21.038
+        },
+        {
+          "w": "inside",
+          "s": 21.038,
+          "e": 21.512
+        },
+        {
+          "w": "the",
+          "s": 21.512,
+          "e": 21.6
+        },
+        {
+          "w": "pre-trained",
+          "s": 21.6,
+          "e": 22.25
+        },
+        {
+          "w": "weights.",
+          "s": 22.25,
+          "e": 23.175
+        },
+        {
+          "w": "To",
+          "s": 24.5,
+          "e": 24.612
+        },
+        {
+          "w": "test",
+          "s": 24.612,
+          "e": 24.925
+        },
+        {
+          "w": "that",
+          "s": 24.925,
+          "e": 25.125
+        },
+        {
+          "w": "even",
+          "s": 25.125,
+          "e": 25.437
+        },
+        {
+          "w": "further,",
+          "s": 25.437,
+          "e": 26.15
+        },
+        {
+          "w": "we",
+          "s": 26.15,
+          "e": 26.312
+        },
+        {
+          "w": "trained",
+          "s": 26.312,
+          "e": 26.662
+        },
+        {
+          "w": "a",
+          "s": 26.662,
+          "e": 26.775
+        },
+        {
+          "w": "second",
+          "s": 26.775,
+          "e": 27.125
+        },
+        {
+          "w": "adapter",
+          "s": 27.125,
+          "e": 27.65
+        },
+        {
+          "w": "four",
+          "s": 27.65,
+          "e": 27.975
+        },
+        {
+          "w": "times",
+          "s": 27.975,
+          "e": 28.375
+        },
+        {
+          "w": "wider,",
+          "s": 28.375,
+          "e": 29.137
+        },
+        {
+          "w": "at",
+          "s": 29.137,
+          "e": 29.275
+        },
+        {
+          "w": "rank",
+          "s": 29.275,
+          "e": 29.612
+        },
+        {
+          "w": "thirty-two,",
+          "s": 29.612,
+          "e": 30.675
+        },
+        {
+          "w": "on",
+          "s": 30.675,
+          "e": 30.812
+        },
+        {
+          "w": "the",
+          "s": 30.812,
+          "e": 30.925
+        },
+        {
+          "w": "exact",
+          "s": 30.925,
+          "e": 31.462
+        },
+        {
+          "w": "same",
+          "s": 31.462,
+          "e": 31.8
+        },
+        {
+          "w": "data.",
+          "s": 31.8,
+          "e": 32.962
+        },
+        {
+          "w": "Measured",
+          "s": 32.962,
+          "e": 33.425
+        },
+        {
+          "w": "by",
+          "s": 33.425,
+          "e": 33.637
+        },
+        {
+          "w": "Grassmann",
+          "s": 33.637,
+          "e": 34.212
+        },
+        {
+          "w": "subspace",
+          "s": 34.212,
+          "e": 34.8
+        },
+        {
+          "w": "overlap,",
+          "s": 34.8,
+          "e": 35.762
+        },
+        {
+          "w": "both",
+          "s": 35.762,
+          "e": 36.15
+        },
+        {
+          "w": "runs",
+          "s": 36.15,
+          "e": 36.662
+        },
+        {
+          "w": "independently",
+          "s": 36.662,
+          "e": 37.425
+        },
+        {
+          "w": "converged",
+          "s": 37.425,
+          "e": 38.1
+        },
+        {
+          "w": "onto",
+          "s": 38.1,
+          "e": 38.412
+        },
+        {
+          "w": "nearly",
+          "s": 38.412,
+          "e": 38.775
+        },
+        {
+          "w": "the",
+          "s": 38.775,
+          "e": 38.925
+        },
+        {
+          "w": "exact",
+          "s": 38.925,
+          "e": 39.487
+        },
+        {
+          "w": "same",
+          "s": 39.487,
+          "e": 39.825
+        },
+        {
+          "w": "hidden",
+          "s": 39.825,
+          "e": 40.1
+        },
+        {
+          "w": "directions\u2014",
+          "s": 40.1,
+          "e": 41.225
+        },
+        {
+          "w": "dramatically",
+          "s": 41.225,
+          "e": 42.087
+        },
+        {
+          "w": "above",
+          "s": 42.087,
+          "e": 42.438
+        },
+        {
+          "w": "random",
+          "s": 42.438,
+          "e": 42.875
+        },
+        {
+          "w": "chance.",
+          "s": 42.875,
+          "e": 44.037
+        },
+        {
+          "w": "The",
+          "s": 44.037,
+          "e": 44.2
+        },
+        {
+          "w": "skill",
+          "s": 44.2,
+          "e": 44.7
+        },
+        {
+          "w": "was",
+          "s": 44.7,
+          "e": 44.912
+        },
+        {
+          "w": "never",
+          "s": 44.912,
+          "e": 45.25
+        },
+        {
+          "w": "a",
+          "s": 45.25,
+          "e": 45.375
+        },
+        {
+          "w": "billion",
+          "s": 45.375,
+          "e": 45.875
+        },
+        {
+          "w": "parameters",
+          "s": 45.875,
+          "e": 46.55
+        },
+        {
+          "w": "wide.",
+          "s": 46.55,
+          "e": 47.45
+        },
+        {
+          "w": "Every",
+          "s": 48.825,
+          "e": 49.125
+        },
+        {
+          "w": "raw",
+          "s": 49.125,
+          "e": 49.35
+        },
+        {
+          "w": "prediction,",
+          "s": 49.35,
+          "e": 50.337
+        },
+        {
+          "w": "layer-by-layer",
+          "s": 50.337,
+          "e": 51.15
+        },
+        {
+          "w": "matrix",
+          "s": 51.15,
+          "e": 51.612
+        },
+        {
+          "w": "proof,",
+          "s": 51.612,
+          "e": 52.388
+        },
+        {
+          "w": "checksum,",
+          "s": 52.388,
+          "e": 53.375
+        },
+        {
+          "w": "and",
+          "s": 53.375,
+          "e": 53.5
+        },
+        {
+          "w": "command",
+          "s": 53.5,
+          "e": 54.038
+        },
+        {
+          "w": "to",
+          "s": 54.038,
+          "e": 54.188
+        },
+        {
+          "w": "run",
+          "s": 54.188,
+          "e": 54.45
+        },
+        {
+          "w": "this",
+          "s": 54.45,
+          "e": 54.638
+        },
+        {
+          "w": "on",
+          "s": 54.638,
+          "e": 54.737
+        },
+        {
+          "w": "your",
+          "s": 54.737,
+          "e": 54.875
+        },
+        {
+          "w": "own",
+          "s": 54.875,
+          "e": 55.062
+        },
+        {
+          "w": "machine",
+          "s": 55.062,
+          "e": 55.737
+        },
+        {
+          "w": "waits",
+          "s": 55.737,
+          "e": 56.05
+        },
+        {
+          "w": "one",
+          "s": 56.05,
+          "e": 56.337
+        },
+        {
+          "w": "click",
+          "s": 56.337,
+          "e": 56.575
+        },
+        {
+          "w": "away",
+          "s": 56.575,
+          "e": 56.975
+        },
+        {
+          "w": "in",
+          "s": 56.975,
+          "e": 57.062
+        },
+        {
+          "w": "the",
+          "s": 57.062,
+          "e": 57.175
+        },
+        {
+          "w": "Evidence",
+          "s": 57.175,
+          "e": 57.625
+        },
+        {
+          "w": "Lab.",
+          "s": 57.625,
+          "e": 58.475
+        }
+      ],
+      "beats": [
+        {
+          "id": "ch07-b1",
+          "start_s": 0.0,
+          "end_s": 23.275,
+          "text": "Paper Section 7.3 (Table 7) SVD of `\u0394W` on Layer 8: top 2 singular directions hold `77.0%` (`q_proj`) and `75.3%` (`v_proj`) of update energy, amplifying dormant task features (`1.44\u00d7` q / `1.70\u00d7` v across 16 layers).",
+          "stage": {
+            "headline": "77% of energy lives in 2 directions",
+            "subline": "Layer 8 SVD amplifies latent SQL features (1.44\u00d7 / 1.70\u00d7).",
+            "metric": "77.0%"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch07-b2",
+          "start_s": 24.175,
+          "end_s": 47.55,
+          "text": "Paper Section 7.2 (Figure 3, Footnote 7): training a second `r=32` adapter yields Layer 8 Grassmann overlap `\u03c6(1,32) = 0.939` (`\u0394W_q`) and `0.975` (`\u0394W_v`) vs `0.013` random. Different ranks converge onto the same subspace.",
+          "stage": {
+            "headline": "Rank 8 and 32 find the same pocket",
+            "subline": "Layer 8 overlap: 0.939 q, 0.975 v vs 0.013 random.",
+            "metric": "0.975"
+          },
+          "pause_after_beat": false
+        },
+        {
+          "id": "ch07-b3",
+          "start_s": 48.5,
+          "end_s": 58.575,
+          "text": "Inspect all 50 held-out SQL pairs, interactive 16-layer SVD inspector, SHA-256 artifact manifest, and 7-command local reproduction runbook in the Evidence Lab.",
+          "stage": {
+            "headline": "Audit the evidence or run it yourself",
+            "subline": "50 queries \u00b7 16-layer SVD \u00b7 SHA-256 manifest."
+          },
+          "pause_after_beat": false
+        }
+      ],
+      "cues": [
+        {
+          "id": "ch07-b1-c1",
+          "t": 11.512,
+          "state": "svd_collapse",
+          "beat_id": "ch07-b1",
+          "anchor": "Three quarters"
+        },
+        {
+          "id": "ch07-b2-c1",
+          "t": 27.65,
+          "state": "grassmann_overlap",
+          "beat_id": "ch07-b2",
+          "anchor": "four times wider"
+        },
+        {
+          "id": "ch07-b3-c1",
+          "t": 57.175,
+          "state": "final_handoff",
+          "beat_id": "ch07-b3",
+          "anchor": "Evidence Lab"
+        }
+      ]
+    }
+  ]
+}

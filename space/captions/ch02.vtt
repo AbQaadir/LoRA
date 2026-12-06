@@ -1,0 +1,9 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:25.725
+Retraining the entire model works for one task (`2.30 GiB`). At 100 specialized skills, full fine-tuning clones the entire brain every time — piling up `230.2 GiB` of duplicate checkpoints.
+
+2
+00:00:26.525 --> 00:00:44.725
+Rewriting every weight risks forgetting general skills and explodes serving memory. Hu et al. (2021) asked: what if each skill lives in a tiny low-rank detour beside one frozen base (`2.62 GiB` for 100 tasks)?

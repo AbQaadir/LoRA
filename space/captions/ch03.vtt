@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:22.725
+Freeze every original weight matrix `W₀` (`2048×2048`, ~4.19M params) so gradients never touch it. Wire a slim parallel bypass: `A` projects down to rank `r = 8`, and `B` projects back up.
+
+2
+00:00:23.525 --> 00:00:40.850
+Initialize `B₀ = 0` so at step 0 the detour outputs exact zero (`max |Δlogit| = 0.0` vs. untouched base). You never break pre-trained fluency — training learns only the correction.
+
+3
+00:00:41.750 --> 00:00:57.150
+Across all 16 GQA layers (`q_proj`: 2048×2048, `v_proj`: 512×2048, `r=8`, `α=16`), exactly `851,968` parameters are trainable (`0.0689%`) while `99.9311%` stay frozen.

@@ -1,0 +1,13 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:13.975
+Using deterministic `seed=42` on `b-mc2/sql-create-context`, we train on 1,000 examples and seal 50 held-out queries — including Minnesota (`eval_1`) — strictly in the evaluation vault.
+
+2
+00:00:14.775 --> 00:00:31.225
+With `SFTConfig(completion_only_loss=True)`, schema and question tokens produce zero gradient — every update teaches the exact SQL output contract.
+
+3
+00:00:32.075 --> 00:00:51.450
+On Apple M5 Pro (`mps`, `bfloat16`), 2 epochs (126 steps) finish in `3m 56s` (`2.37 GiB` allocated) as loss falls `0.2708 → 0.0616`. Training loss alone never proves generalization — now we open the vault.

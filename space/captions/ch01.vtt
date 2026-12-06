@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:10.875
+Ask Llama 3.2 (1B) who led Minnesota in rebounds. The table has just two columns: `high_rebounds` and `team`.
+
+2
+00:00:11.625 --> 00:00:16.850
+Before we show what happened, take a guess: which column should the SQL query return?
+
+3
+00:00:17.700 --> 00:00:41.625
+Both answers compile cleanly in SQLite — yet the untouched base model flips the columns, returning `team` where `high_rebounds = 'Minnesota'`. Attach a tiny LoRA patch (`0.0689%` new weights), and the exact same model selects `high_rebounds` where `team = "Minnesota"`.
+
+4
+00:00:42.525 --> 00:00:51.200
+How can changing almost nothing (`0.0689%` of weights) change everything? Every number ahead was reproduced locally on an Apple M5 Pro.
