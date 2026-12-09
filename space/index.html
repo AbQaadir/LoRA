@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LoRA — One Broken Query, 0.0689% New Weights</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b12' stroke='%2300e5b8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2300e5b8' font-family='monospace' font-size='20' font-weight='bold'%3ELoRA%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="A minimalist dark-mode, audio-synced 7-act interactive documentary on LoRA fine-tuning (Meta Llama 3.2 1B, Apple M5 Pro) + complete Evidence Lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Shared Minimal Topbar for Evidence Lab & Read Mode -->
+  <header class="topbar" id="doc-topbar" hidden>
+    <div class="container topbar-inner">
+      <button class="brand brand-btn" id="doc-brand-home" type="button">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-word">LoRA</span>
+      </button>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Experience views">
+        <button class="mode-tab" role="tab" aria-selected="false" data-view="lesson">
+          Film <span class="tab-meta" id="tab-dur-meta">6m</span>
+        </button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-view="evidence">
+          Evidence Lab
+        </button>
+        <button class="mode-tab" role="tab" aria-selected="false" data-view="read">
+          Read &amp; Reproduce
+        </button>
+      </nav>
+
+      <div class="topbar-links">
+        <a class="ghost-link" href="https://github.com/AbQaadir/LoRA" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============================================================
+         VIEW 0: MINIMALIST OBSIDIAN COVER (100dvh, ZERO SCROLL)
+         ============================================================ -->
+    <section id="view-cover" class="view-panel cover-screen" aria-label="Film Cover">
+      <div class="cover-bar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-word">LoRA</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-sub">arXiv:2106.09685v2</span>
+        </div>
+        <div class="cover-bar-links">
+          <button class="ghost-btn" type="button" data-jump-view="evidence">Evidence Lab</button>
+          <a class="ghost-link" href="https://github.com/AbQaadir/LoRA" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="cover-center">
+        <div class="eyebrow">Interactive Documentary · Llama 3.2 1B · Apple M5 Pro</div>
+        <h1 class="cover-title">
+          One broken query.<br />
+          <span class="title-accent">Less than 0.1% new weights.</span>
+        </h1>
+        <p class="cover-sub">
+          Seven audio-synced scenes tracing how a 3.26 MiB low-rank detour teaches a 1B model to write SQL — and why two hidden directions are enough.
+        </p>
+
+        <div class="cover-cta">
+          <button class="btn-mint" id="cover-play-btn" type="button">
+            <span aria-hidden="true">▶</span> Watch the Film <span class="cta-dur" id="cover-dur">6m 10s</span>
+          </button>
+          <button class="ghost-btn ghost-btn-lg" type="button" data-jump-view="read">
+            Read &amp; Reproduce
+          </button>
+          <button class="ghost-btn ghost-btn-lg" type="button" data-jump-view="evidence">
+            Evidence Lab →
+          </button>
+        </div>
+
+        <div class="cover-telemetry" aria-label="Key verified metrics">
+          <span><strong>0.0689%</strong> trainable</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><strong>14% → 64%</strong> exact SQL</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><strong>3.26 MiB</strong> weights</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><strong>9 / 9</strong> verified</span>
+        </div>
+      </div>
+
+      <div class="cover-foot">
+        <span>Kokoro-82M narration (<code>af_heart</code>) · Sound-off captions &amp; transcript</span>
+        <span class="cover-links">
+          <a href="https://huggingface.co/datasets/Qaadir/LoRA-repro-artifacts" target="_blank" rel="noopener">Artifacts ↗</a>
+          <a href="https://huggingface.co/Qaadir/LoRA-Llama-3.2-1B-SQL" target="_blank" rel="noopener">Adapters ↗</a>
+          <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Paper ↗</a>
+        </span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 1: FULL-WINDOW OBSIDIAN FILM (100dvh, WHISPER-QUIET CHROME)
+         ============================================================ -->
+    <section id="view-lesson" class="view-panel lesson-screen" hidden aria-label="Interactive Narrated Film">
+      <header class="lesson-header">
+        <div class="lh-left">
+          <button class="brand brand-btn" id="lesson-cover-btn" type="button" title="Back to Cover">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span class="brand-word">LoRA</span>
+          </button>
+          <span class="lh-sep" aria-hidden="true">/</span>
+          <span class="lh-index" id="stage-chapter-num">01 / 07</span>
+          <h1 class="lh-title" id="stage-chapter-title">The Backwards Query</h1>
+        </div>
+
+        <div class="lh-right">
+          <div class="progress-segments" id="progress-dots" aria-label="Scene progress"></div>
+          <button class="ghost-btn" id="open-chapters-btn" type="button" aria-haspopup="dialog" aria-controls="chapters-dialog" title="All scenes (G)">
+            <span>Scenes</span>
+            <span class="btn-pos" id="chapters-btn-pos">1/7</span>
+          </button>
+
+          <div class="more-wrap">
+            <button class="ghost-btn ghost-icon" id="more-menu-btn" type="button" aria-expanded="false" aria-controls="more-menu-popover" aria-label="More options">
+              ⋯
+            </button>
+            <div class="popover-menu" id="more-menu-popover" hidden role="menu">
+              <button class="menu-item" type="button" role="menuitem" data-jump-view="evidence">Evidence Lab (50 Queries &amp; SVD)</button>
+              <button class="menu-item" type="button" role="menuitem" data-jump-view="read">Read &amp; Reproduce</button>
+              <button class="menu-item" type="button" role="menuitem" id="menu-cover-btn">Film Cover</button>
+              <hr class="menu-sep" />
+              <button class="menu-item" type="button" role="menuitem" id="menu-transcript-btn">Scene Transcript</button>
+              <button class="menu-item" type="button" role="menuitem" id="menu-replay-btn">Replay Scene</button>
+              <button class="menu-item" type="button" role="menuitem" id="menu-mute-btn">Mute / Unmute (M)</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Open Obsidian Visual Stage -->
+      <div class="stage-viewport">
+        <div class="stage-inner" id="lesson-stage" aria-live="off"></div>
+      </div>
+
+      <!-- Quiet Subtitle & Minimal Transport Dock -->
+      <footer class="lesson-bottom">
+        <div class="caption-band" id="caption-strip">
+          <div class="sr-only caption-live-sr" id="caption-sr-live" aria-live="polite"></div>
+          <div class="caption-karaoke" id="caption-karaoke">
+            Press <strong>Play</strong> to watch with synced narration, or step through beats silently.
+          </div>
+        </div>
+
+        <div class="player-bar" id="player-bar" role="region" aria-label="Narration player">
+          <audio id="narration-audio" preload="metadata" crossorigin="anonymous"></audio>
+
+          <div class="scrubber-row">
+            <div class="scrubber-wrap">
+              <label class="sr-only" for="seek-slider">Scene timeline</label>
+              <input type="range" id="seek-slider" min="0" max="100" step="0.05" value="0" />
+              <div class="cue-markers" id="cue-markers" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="player-row">
+            <div class="player-left">
+              <button class="play-circle" id="play-pause-btn" type="button" aria-label="Play or pause narration">
+                <span id="play-icon" aria-hidden="true">▶</span>
+              </button>
+              <button class="ghost-btn ghost-icon" id="prev-chapter-btn" type="button" aria-label="Previous scene" title="Previous scene (J)">⟨</button>
+              <button class="ghost-btn ghost-icon" id="next-chapter-btn" type="button" aria-label="Next scene" title="Next scene (K)">⟩</button>
+              <span class="time-pair">
+                <span id="time-current">0:00</span>
+                <span class="time-slash">/</span>
+                <span id="time-total">0:52</span>
+              </span>
+            </div>
+
+            <div class="player-right">
+              <div class="step-group" role="group" aria-label="Step through beats">
+                <button class="ghost-btn ghost-sm" id="prev-beat-btn" type="button" title="Previous beat">←</button>
+                <button class="ghost-btn ghost-sm" id="next-beat-btn" type="button" title="Next beat">Next →</button>
+              </div>
+              <label class="sr-only" for="speed-select">Playback speed</label>
+              <select id="speed-select" class="select-ghost hide-tight" title="Playback speed">
+                <option value="0.85">0.85×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.15">1.15×</option>
+                <option value="1.25">1.25×</option>
+              </select>
+              <button class="ghost-btn ghost-sm" id="captions-toggle-btn" type="button" aria-pressed="true" title="Toggle captions (C)">CC</button>
+              <button class="ghost-btn ghost-sm hide-tight" id="transcript-toggle-btn" type="button" aria-haspopup="dialog" aria-controls="transcript-dialog" title="Scene transcript">Transcript</button>
+            </div>
+          </div>
+
+          <div class="audio-status-msg" id="audio-status-msg" hidden></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         DIALOGS: SCENE CHOOSER & TRANSCRIPT (ZERO LAYOUT WIDTH)
+         ============================================================ -->
+    <dialog class="modal-sheet" id="chapters-dialog" aria-labelledby="chapters-dialog-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="chapters-dialog-title">Scenes</h2>
+          <p class="muted" id="rail-duration" style="margin:0;font-size:0.8rem;">7 scenes · 6m 10s</p>
+        </div>
+        <button class="ghost-btn ghost-icon" id="close-chapters-btn" type="button" aria-label="Close scenes">✕</button>
+      </div>
+      <ol class="chapter-list" id="chapter-list"></ol>
+      <div class="sheet-foot">
+        <a href="https://huggingface.co/datasets/Qaadir/LoRA-repro-artifacts" target="_blank" rel="noopener">Artifacts ↗</a>
+        <a href="https://huggingface.co/Qaadir/LoRA-Llama-3.2-1B-SQL" target="_blank" rel="noopener">Adapters ↗</a>
+        <a href="https://github.com/AbQaadir/LoRA" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </dialog>
+
+    <dialog class="modal-sheet" id="transcript-dialog" aria-labelledby="transcript-dialog-title">
+      <div class="sheet-head">
+        <div>
+          <h2 id="transcript-dialog-title">Scene Transcript</h2>
+          <p class="muted" style="margin:0;font-size:0.8rem;">Click any sentence to seek to that moment</p>
+        </div>
+        <button class="ghost-btn ghost-icon" id="close-transcript-btn" type="button" aria-label="Close transcript">✕</button>
+      </div>
+      <div id="chapter-transcript-body" class="transcript-beats"></div>
+    </dialog>
+
+    <!-- ============================================================
+         VIEW 2: EVIDENCE LAB (PURE DARK SCIENTIFIC AUDIT)
+         ============================================================ -->
+    <section id="view-evidence" class="view-panel doc-panel" hidden aria-label="Evidence Lab">
+      <div class="container">
+        <div class="evidence-banner">
+          <div>
+            <div class="eyebrow">Evidence Lab · Recorded Run Audit</div>
+            <h2>Every claim, formula, prediction, and SHA-256 checksum</h2>
+            <p class="muted">Complete raw evidence behind the film — reproduced on Apple M5 Pro (24 GiB, PyTorch MPS, bfloat16).</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn-mint" type="button" data-jump-view="lesson">← Back to Film</button>
+            <a class="ghost-btn ghost-btn-bordered" href="https://huggingface.co/datasets/Qaadir/LoRA-repro-artifacts" target="_blank" rel="noopener">Download Artifacts ↗</a>
+          </div>
+        </div>
+
+        <div id="evidence-error-box" class="inline-alert" hidden>
+          <span>Could not load <code>data/repro_bundle.json</code>.</span>
+          <button class="ghost-btn ghost-btn-bordered" id="retry-bundle-btn" type="button">Retry</button>
+        </div>
+
+        <div class="subnav-pills" role="navigation" aria-label="Evidence sections">
+          <a href="#ev-scorecard">Scorecard (9)</a>
+          <a href="#ev-explorer">50-Query Explorer</a>
+          <a href="#ev-formulas">Formulas</a>
+          <a href="#ev-deploy">Merge &amp; Storage</a>
+          <a href="#ev-section7">Section 7 SVD</a>
+          <a href="#ev-provenance">SHA-256 Manifest</a>
+        </div>
+
+        <div id="ev-scorecard" class="ev-block">
+          <h3>Claim-by-Claim Verification Scorecard</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Nine reproduced claims from Hu et al. (2021) measured on Apple M5 Pro</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Paper Claim &amp; Section</th>
+                  <th scope="col">Recorded Result</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="scorecard-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="ev-explorer" class="ev-block">
+          <div class="block-head">
+            <div>
+              <h3>Recorded Run SQL Explorer (n = 50 Held-Out Queries)</h3>
+              <p class="muted">
+                <strong>Recorded run:</strong> <em>Plain SQL</em> checks for no Markdown fences or prose. <em>Compiles</em> runs SQLite <code>EXPLAIN QUERY PLAN</code> against the schema. <em>Matches reference</em> checks strict normalized string equality (±13 pp 95% CI on n=50).
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="surface-box figure-box">
+              <img src="figures/before_after_metrics.png" alt="Dark bar chart comparing Base vs LoRA on Raw SQL Format, SQLite Compiles, and Exact Match" class="figure-img" />
+            </div>
+            <div class="surface-box" id="eval-summary-panel"></div>
+          </div>
+
+          <div class="explorer-controls">
+            <div class="filter-pills" id="sql-filters" role="group" aria-label="Filter held-out SQL queries">
+              <button class="filter-btn active" type="button" data-filter="improved" aria-pressed="true">LoRA fixed a base error</button>
+              <button class="filter-btn" type="button" data-filter="exact" aria-pressed="false">Matches reference (32)</button>
+              <button class="filter-btn" type="button" data-filter="base_fail" aria-pressed="false">Base format failures (14)</button>
+              <button class="filter-btn" type="button" data-filter="fixed" aria-pressed="false">Showcase 5 (2/5 exact)</button>
+              <button class="filter-btn" type="button" data-filter="all" aria-pressed="false">All 50 held-out</button>
+            </div>
+            <div class="search-wrap">
+              <label class="sr-only" for="sql-search">Search held-out SQL queries</label>
+              <input type="search" id="sql-search" placeholder="Search question, schema, or SQL..." />
+              <span class="result-count" id="sql-count" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div id="showcase-note" class="inline-note" hidden>
+            <strong>Note on Showcase 5:</strong> This deterministic 5-category sample contains 2 exact matches after LoRA (<code>eval_6</code>, <code>eval_15</code>) and 3 near-misses (<code>eval_0</code> Cyrillic case, <code>eval_3</code> literal case, <code>eval_11</code> multi-table UNION).
+          </div>
+
+          <div id="sql-cards" class="sql-cards"></div>
+        </div>
+
+        <div id="ev-formulas" class="ev-block">
+          <h3>Mathematical Foundations (Hu et al., 2021)</h3>
+          <div class="formula-grid">
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 2 · Eq. 1–2</div>
+              <h4>Completion-Only LM Objective</h4>
+              <div class="math-box">$$\max_{\Theta} \sum_{(x, y) \in \mathcal{Z}} \sum_{t=1}^{|y|} \log P_{\Phi_0 + \Delta\Phi(\Theta)}(y_t \mid x, y_{&lt;t})$$</div>
+              <p class="muted">Enforced via <code>SFTConfig(completion_only_loss=True)</code> so prompt tokens $x$ are masked out of the loss.</p>
+            </article>
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 4.1 · Eq. 3</div>
+              <h4>Low-Rank Update &amp; Zero-Init</h4>
+              <div class="math-box">$$h = W_0 x + \frac{\alpha}{r} B A x, \quad B_0 = \mathbf{0}$$</div>
+              <p class="muted">With $r=8, \alpha=16$ and $B_0 = \mathbf{0}$, step-0 max logit diff vs. base is verified as <code>0.0</code>.</p>
+            </article>
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 4.2 · Llama 3.2 GQA</div>
+              <h4>Exact Trainable Parameter Count</h4>
+              <div class="math-box">$$|\Theta| = 16 \cdot 8 \cdot \big((2048+2048) + (2048+512)\big) = 851{,}968$$</div>
+              <p class="muted">Matches actual PEFT trainable parameters to the exact integer (<code>0.0689%</code> of <code>1,236,666,368</code>).</p>
+            </article>
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 4.1 · Deployment</div>
+              <h4>Zero-Latency Linear Merge</h4>
+              <div class="math-box">$$W_{\text{merged}} = W_0 + \frac{\alpha}{r} B A \in \mathbb{R}^{d_{\text{out}} \times d_{\text{in}}}$$</div>
+              <p class="muted">Eliminates parallel branch overhead via <code>merge_and_unload()</code> with identical greedy outputs.</p>
+            </article>
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 7.3 · Table 7</div>
+              <h4>SVD Feature Amplification Factor</h4>
+              <div class="math-box">$$\text{Amp}(\Delta W, W_0) = \frac{\|\Delta W\|_F}{\|U_{\Delta W}^\top W_0 V_{\Delta W}\|_F}$$</div>
+              <p class="muted">Geometric projection ratio showing $\Delta W$ amplifies latent directions rather than repeating top-$r$ $W_0$.</p>
+            </article>
+            <article class="surface-box formula-card">
+              <div class="formula-tag">Section 7.2 · Eq. 4 &amp; Fn. 7</div>
+              <h4>Grassmann Subspace Similarity</h4>
+              <div class="math-box">$$\phi(B_{r_1}, B_{r_2}, i, j) = \frac{\|U_{B_{r_1}}^{i\top} U_{B_{r_2}}^j\|_F^2}{\min(i, j)} \in [0, 1]$$</div>
+              <p class="muted">Using left-singular vectors of zero-initialized $B$: L8 $\phi(1,32) = 0.939 / 0.975$ vs <code>0.013</code> random.</p>
+            </article>
+          </div>
+        </div>
+
+        <div id="ev-deploy" class="ev-block">
+          <h3>Training Convergence, Storage Economics, Merge Latency &amp; Hot-Swap</h3>
+          <div class="two-col-grid">
+            <div class="surface-box">
+              <h4>Training Loss Convergence (126 Steps, M5 Pro MPS bf16)</h4>
+              <img src="figures/training_loss.png" alt="Dark plot of training loss falling from 0.2708 to 0.0616" class="figure-img" />
+              <div class="stat-strip" id="train-stat-strip"></div>
+            </div>
+            <div class="surface-box">
+              <h4>Forward Latency: Base vs. Unmerged vs. Merged (50 MPS Trials)</h4>
+              <img src="figures/latency_comparison.png" alt="Dark plot of forward pass latency comparison" class="figure-img" />
+              <div class="stat-strip" id="latency-stat-strip"></div>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 1.25rem;">
+            <div class="surface-box">
+              <h4>Interactive Multi-Task Storage Calculator (Footnote 4)</h4>
+              <p class="muted">Comparing <strong>3.258 MiB</strong> adapter weights (excluding the shared 16 MiB tokenizer) against <strong>2.302 GiB</strong> full checkpoints.</p>
+              <div class="slider-row">
+                <label for="ev-task-slider">Specialized Tasks (N): <strong id="ev-task-count">100</strong></label>
+                <input type="range" id="ev-task-slider" min="1" max="1000" value="100" step="1" />
+              </div>
+              <div class="calc-grid">
+                <div class="calc-box">
+                  <div class="calc-label">Full Fine-Tuning</div>
+                  <div class="calc-num text-fail" id="ev-calc-full">230.2 GiB</div>
+                </div>
+                <div class="calc-box">
+                  <div class="calc-label">1 Base + N Adapters</div>
+                  <div class="calc-num text-pass" id="ev-calc-lora">2.62 GiB</div>
+                </div>
+                <div class="calc-box">
+                  <div class="calc-label">Storage Saved</div>
+                  <div class="calc-num text-accent" id="ev-calc-saved">98.9%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-box">
+              <h4>Hot Adapter Swapping Proof (<code>eval_4</code>)</h4>
+              <div id="ev-hotswap-content"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ev-section7" class="ev-block">
+          <h3>Section 7 Linear Algebra Deep-Dive (16-Layer Table 7 + Figure 3)</h3>
+          <div class="surface-box">
+            <div class="layer-inspector-head">
+              <div>
+                <h4>Interactive 16-Layer Table 7 SVD Inspector</h4>
+                <p class="muted">Inspect Frobenius norms, projections, geometric amplification ratios, and top-8 singular values for any layer.</p>
+              </div>
+              <div class="layer-slider-wrap">
+                <label for="layer-slider">Transformer Layer: <strong id="layer-val">8</strong> / 15</label>
+                <input type="range" id="layer-slider" min="0" max="15" value="8" step="1" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Layer-specific Table 7 SVD projections for q_proj and v_proj</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Proj</th>
+                    <th scope="col">||W₀||_F</th>
+                    <th scope="col">||ΔW||_F</th>
+                    <th scope="col">Proj(ΔW)</th>
+                    <th scope="col">Proj(W₀)</th>
+                    <th scope="col">Proj(Rand)</th>
+                    <th scope="col">Amp Ratio</th>
+                    <th scope="col">Corr / Rand</th>
+                    <th scope="col">Top-2 Energy</th>
+                  </tr>
+                </thead>
+                <tbody id="layer-table-body"></tbody>
+              </table>
+            </div>
+            <div class="sv-grid" id="sv-bars"></div>
+          </div>
+
+          <div class="two-col-grid" style="margin-top: 1.25rem;">
+            <div class="surface-box">
+              <h4>All-Layer Feature Amplification (Table 7)</h4>
+              <img src="figures/amplification_factor.png" alt="Dark plot of SVD amplification across all 16 layers" class="figure-img" />
+            </div>
+            <div class="surface-box">
+              <h4>Figure 3: Grassmann Subspace Similarity (r=8 vs. r=32)</h4>
+              <img src="figures/subspace_similarity.png" alt="Dark Grassmann subspace similarity heatmap" class="figure-img" />
+              <div class="stat-strip" id="subspace-stat-strip"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ev-provenance" class="ev-block">
+          <div class="surface-box">
+            <div class="manifest-head">
+              <div>
+                <h3>Source-of-Truth Artifact Manifest (<code>Qaadir/LoRA-repro-artifacts</code>)</h3>
+                <p class="muted">Every file below is cryptographically verified via <code>SHA256SUMS.txt</code> on Hugging Face Dataset Hub.</p>
+              </div>
+              <span class="mono-pill" id="manifest-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <caption>Cryptographically verified replication artifacts</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Artifact Path</th>
+                    <th scope="col">Size</th>
+                    <th scope="col">SHA-256 Digest</th>
+                    <th scope="col">Link</th>
+                  </tr>
+                </thead>
+                <tbody id="manifest-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VIEW 3: READ & REPRODUCE (SOUND-OFF GUIDE + CLI)
+         ============================================================ -->
+    <section id="view-read" class="view-panel doc-panel" hidden aria-label="Read and Reproduce">
+      <div class="container read-container">
+        <div class="evidence-banner">
+          <div>
+            <div class="eyebrow">Read Mode &amp; Reproduction Runbook</div>
+            <h2>Complete 7-Act Written Guide &amp; Local CLI</h2>
+            <p class="muted">No audio required. Read every scene with visual notes, then reproduce the exact run locally.</p>
+          </div>
+          <div class="banner-actions">
+            <button class="btn-mint" type="button" data-jump-view="lesson">▶ Watch the Film</button>
+          </div>
+        </div>
+
+        <article class="surface-box runbook-card">
+          <h3>Reproduce This Run Locally (Apple Silicon MPS / CUDA)</h3>
+          <p class="muted">Recorded on Apple M5 Pro (24 GiB unified memory, macOS 27.2.1, Python 3.12, PyTorch 2.15.0 MPS + bfloat16).</p>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy-target="runbook-cli">Copy</button>
+            <pre class="code-block" id="runbook-cli"><code>git clone https://github.com/AbQaadir/LoRA.git
+cd LoRA
+uv sync
+uv run lora-demo check       # Verify MPS + bfloat16 forward/backward
+uv run lora-demo prepare     # Deterministic 1,000 train / 50 eval / 5 showcase splits
+uv run lora-demo baseline    # Untouched Llama 3.2 1B baseline -> outputs/metrics/baseline_eval.json
+uv run lora-demo inspect     # GQA param audit (851,968) + step-0 zero-init check
+uv run lora-demo train       # 2 epochs SFTTrainer -> outputs/adapters/r8/ + loss curve
+uv run lora-demo verify      # Held-out jump, MiB size, merge latency, eval_4 hot-swap
+uv run lora-demo analyze     # Section 7 Table 7 SVD + r=32 Figure 3 Grassmann overlap</code></pre>
+          </div>
+
+          <h4 style="margin-top: 1.35rem;">Load the Published Adapter in 5 Lines of PEFT</h4>
+          <div class="code-wrap">
+            <button class="copy-btn" type="button" data-copy-target="runbook-peft">Copy</button>
+            <pre class="code-block" id="runbook-peft"><code>import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base_id = "unsloth/Llama-3.2-1B-Instruct"
+tokenizer = AutoTokenizer.from_pretrained(base_id)
+base = AutoModelForCausalLM.from_pretrained(base_id, dtype=torch.bfloat16, device_map="auto")
+model = PeftModel.from_pretrained(base, "Qaadir/LoRA-Llama-3.2-1B-SQL")
+merged = model.merge_and_unload()  # Optional: fold (alpha/r) * B @ A into W_0</code></pre>
+          </div>
+        </article>
+
+        <div id="read-chapters-article" class="read-article"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="doc-footer" hidden>
+    <div class="container footer-inner">
+      <span><strong>Abdul Qaadir</strong> · Local Apple M5 Pro Replication of Hu et al. (2021, <code>arXiv:2106.09685v2</code>)</span>
+      <span class="footer-links">
+        <a href="https://github.com/AbQaadir/LoRA" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/Qaadir/LoRA-Llama-3.2-1B-SQL" target="_blank" rel="noopener">Adapters</a>
+        <a href="https://huggingface.co/datasets/Qaadir/LoRA-repro-artifacts" target="_blank" rel="noopener">Artifacts</a>
+        <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">Paper</a>
+      </span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js?v=5"></script>
+</body>
+</html>
