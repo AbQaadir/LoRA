@@ -98,6 +98,17 @@ def export_bundle(project_root: Path = PROJECT_ROOT) -> Path:
     paper_analysis = _read_json("metrics/paper_analysis.json")
     fixed_prompts = json.loads((outputs / "data" / "fixed_prompts.json").read_text())
 
+    def _optional_json(name: str) -> Any | None:
+        path = outputs / "metrics" / name
+        return json.loads(path.read_text()) if path.exists() else None
+
+    quality_matrix = _optional_json("quality_matrix.json")
+    rank_sweep = _optional_json("rank_sweep.json")
+    peft_baselines = _optional_json("peft_baselines.json")
+    seed_variance = _optional_json("seed_variance.json")
+    adapter_swap = _optional_json("adapter_swap.json")
+    full_ft_train = _optional_json("full_ft_train.json")
+
     fixed_map = {item["id"]: item.get("category", "") for item in fixed_prompts}
     lora_by_id = {item["id"]: item for item in lora_eval["eval_results"]}
 
@@ -156,6 +167,12 @@ def export_bundle(project_root: Path = PROJECT_ROOT) -> Path:
         "train_r32": train_r32_slim,
         "verify": verify,
         "paper_analysis": paper_analysis,
+        "quality_matrix": quality_matrix,
+        "rank_sweep": rank_sweep,
+        "peft_baselines": peft_baselines,
+        "seed_variance": seed_variance,
+        "adapter_swap": adapter_swap,
+        "full_ft_train": full_ft_train,
         "eval_pairs": eval_pairs,
         "artifact_manifest": manifest,
     }

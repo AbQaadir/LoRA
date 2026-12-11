@@ -13,6 +13,9 @@ wheels/
 .pytest_cache/
 .ipynb_checkpoints/
 
+# Agent planning files
+.kilo/
+
 # Generated runtime artifacts & large checkpoints (hosted on Hugging Face Hub)
 outputs/
 *.safetensors

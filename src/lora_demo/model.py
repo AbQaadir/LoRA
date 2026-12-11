@@ -6,10 +6,18 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 import torch
-from peft import LoraConfig, PeftModel, get_peft_model
+from peft import (
+    IA3Config,
+    LoraConfig,
+    PeftConfig,
+    PeftModel,
+    PrefixTuningConfig,
+    PromptTuningConfig,
+    get_peft_model,
+)
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from lora_demo.config import DemoConfig, LoraConfigSpec
+from lora_demo.config import BaselineConfigSpec, DemoConfig, LoraConfigSpec
 
 
 @dataclass
@@ -45,12 +53,22 @@ def load_base_model(
     model_id: str,
     device: torch.device,
     dtype: torch.dtype,
+    attn_implementation: str | None = None,
 ) -> tuple[AutoModelForCausalLM, Any]:
-    """Load the untouched pretrained Llama 3.2 1B Instruct model and tokenizer."""
+    """Load the untouched pretrained Llama 3.2 1B Instruct model and tokenizer.
+
+    `attn_implementation` is exposed because Prefix Tuning's virtual-token cache is
+    incompatible with the SDPA path in some transformers/peft combinations; passing
+    `"eager"` is the documented workaround.
+    """
     tokenizer = load_tokenizer(model_id)
+    kwargs: dict[str, Any] = {}
+    if attn_implementation is not None:
+        kwargs["attn_implementation"] = attn_implementation
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
         dtype=dtype,
+        **kwargs,
     )
     model.to(device)
     model.config.use_cache = True
@@ -73,6 +91,34 @@ def inject_lora(base_model: torch.nn.Module, spec: LoraConfigSpec) -> PeftModel:
     """Freeze W_0 and inject trainable low-rank matrices A and B into attention layers."""
     lora_cfg = build_peft_lora_config(spec)
     return get_peft_model(base_model, lora_cfg)
+
+
+def build_baseline_peft_config(kind: str, spec: BaselineConfigSpec) -> PeftConfig:
+    """Create a non-LoRA PEFT baseline config (Prefix Tuning or IA3)."""
+    if kind == "prefix":
+        return PrefixTuningConfig(
+            num_virtual_tokens=spec.prefix_num_virtual_tokens,
+            task_type="CAUSAL_LM",
+        )
+    if kind == "prompt":
+        return PromptTuningConfig(
+            num_virtual_tokens=spec.prompt_num_virtual_tokens,
+            task_type="CAUSAL_LM",
+        )
+    if kind == "ia3":
+        return IA3Config(
+            target_modules=list(spec.ia3_target_modules),
+            feedforward_modules=list(spec.ia3_feedforward_modules),
+            task_type="CAUSAL_LM",
+        )
+    raise ValueError(
+        f"Unknown PEFT baseline kind: {kind!r} (expected 'prefix', 'prompt', or 'ia3')"
+    )
+
+
+def inject_peft(base_model: torch.nn.Module, peft_cfg: PeftConfig) -> PeftModel:
+    """Attach any PEFT configuration (used for Prefix Tuning / IA3 baselines)."""
+    return get_peft_model(base_model, peft_cfg)
 
 
 def compute_analytical_lora_params(
@@ -204,9 +250,10 @@ def load_trained_adapter(
     device: torch.device,
     dtype: torch.dtype,
     rank: int | None = None,
+    tag: str | None = None,
 ) -> tuple[PeftModel, Any]:
-    """Load the frozen base model and attach a previously saved LoRA adapter."""
-    adapter_dir = cfg.adapter_path(rank)
+    """Load the frozen base model and attach a previously saved PEFT adapter."""
+    adapter_dir = cfg.tagged_adapter_path(tag) if tag else cfg.adapter_path(rank)
     if not adapter_dir.exists():
         raise FileNotFoundError(
             f"Adapter directory not found at {adapter_dir}. Run `train` first."

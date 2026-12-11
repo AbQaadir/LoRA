@@ -161,6 +161,40 @@ def load_sft_train_dataset(cfg: DemoConfig) -> Dataset:
     return Dataset.from_list(formatted)
 
 
+TASK_B_SYSTEM_PROMPT = "You are a helpful assistant."
+
+
+def build_task_b_messages(instruction: str, input_text: str = "") -> list[dict[str, str]]:
+    """Build a generic instruction-following prompt for the second-task adapter."""
+    content = instruction.strip()
+    if input_text.strip():
+        content = f"{content}\n\n{input_text.strip()}"
+    return [
+        {"role": "system", "content": TASK_B_SYSTEM_PROMPT},
+        {"role": "user", "content": content},
+    ]
+
+
+def load_task_b_dataset(cfg: DemoConfig) -> Dataset:
+    """Load a small instruction-following split for the adapter-swap demonstration."""
+    raw = load_dataset(cfg.sweep.task_b_dataset_id, split="train")
+    shuffled = raw.shuffle(seed=cfg.data.seed)
+    count = min(cfg.sweep.task_b_samples, len(shuffled))
+    formatted: list[dict[str, Any]] = []
+    for row in shuffled.select(range(count)):
+        instruction = (row.get("instruction") or "").strip()
+        output = (row.get("output") or "").strip()
+        if not instruction or not output:
+            continue
+        formatted.append(
+            {
+                "prompt": build_task_b_messages(instruction, row.get("input") or ""),
+                "completion": [{"role": "assistant", "content": output}],
+            }
+        )
+    return Dataset.from_list(formatted)
+
+
 def load_eval_splits(cfg: DemoConfig) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """Return `(fixed_prompts, eval_records)` from prepared disk splits."""
     data = prepare_datasets(cfg, force=False)

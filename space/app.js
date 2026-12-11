@@ -121,7 +121,7 @@ const FALLBACK = {
     { step: 80, loss: 0.0958 }, { step: 85, loss: 0.1336 }, { step: 90, loss: 0.0758 },
     { step: 95, loss: 0.0825 }, { step: 100, loss: 0.0875 }, { step: 105, loss: 0.1086 },
     { step: 110, loss: 0.1098 }, { step: 115, loss: 0.0677 }, { step: 120, loss: 0.0673 },
-    { step: 125, loss: 0.0616 },
+    { step: 125, loss: 0.0619 },
   ],
 };
 
@@ -546,7 +546,7 @@ function renderCh04(stage, s, st) {
   stage.innerHTML = `
     ${stageHeaderHtml(st)}
     <div class="svg-canvas-wrap anim-in">
-      <svg class="svg-hero" viewBox="0 0 ${w} ${h}" role="img" aria-label="Training loss falling from 0.2708 to 0.0616 over 126 steps">
+      <svg class="svg-hero" viewBox="0 0 ${w} ${h}" role="img" aria-label="Training loss falling from 0.274 to 0.0619 over 126 steps">
         <defs>
           <linearGradient id="lossGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#00E5B8" stop-opacity="0.22" />
@@ -560,12 +560,12 @@ function renderCh04(stage, s, st) {
         <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="#00E5B8" />
         <text x="${padL - 8}" y="${padT + 8}" text-anchor="end" fill="#556277" font-family="JetBrains Mono" font-size="10">0.30</text>
         <text x="${padL - 8}" y="${h - padB}" text-anchor="end" fill="#556277" font-family="JetBrains Mono" font-size="10">0.00</text>
-        <text x="${padL}" y="${h - 8}" fill="#8B98AE" font-family="JetBrains Mono" font-size="10.5">Step 0 (0.2708)</text>
-        <text x="${w - padR}" y="${h - 8}" text-anchor="end" fill="#00E5B8" font-family="JetBrains Mono" font-size="10.5">Step 126 (0.0616 · 3m 56s · 2.37 GiB)</text>
+        <text x="${padL}" y="${h - 8}" fill="#8B98AE" font-family="JetBrains Mono" font-size="10.5">Start (0.274)</text>
+        <text x="${w - padR}" y="${h - 8}" text-anchor="end" fill="#00E5B8" font-family="JetBrains Mono" font-size="10.5">Step 126 (0.0619 · 4m 15s · 2.37 GiB)</text>
       </svg>
       ${
         s === "loss_caveat"
-          ? `<div class="stage-control-row"><span class="text-warn">Training loss ≠ unseen accuracy</span><span>Next: unlock the 50 held-out queries</span></div>`
+          ? `<div class="stage-control-row"><span class="text-warn">Training loss ≠ unseen accuracy</span><span>Next: unlock the 200 held-out queries</span></div>`
           : ""
       }
     </div>
@@ -769,20 +769,20 @@ function renderCh07(stage, s, st) {
     stage.innerHTML = `
       ${stageHeaderHtml(st)}
       <div class="svg-canvas-wrap anim-in">
-        <svg class="svg-hero" viewBox="0 0 720 195" role="img" aria-label="Grassmann overlap between r=8 and r=32: 0.939 q_proj, 0.975 v_proj vs 0.013 random">
+        <svg class="svg-hero" viewBox="0 0 720 195" role="img" aria-label="Grassmann overlap between r=8 and r=32: 0.938 q_proj, 0.974 v_proj vs 0.0134 random">
           <!-- ΔW_q -->
           <g transform="translate(120, 92)">
             <circle r="56" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.2" />
             <line x1="-42" y1="26" x2="42" y2="-26" stroke="#8B98AE" stroke-width="2" />
             <line x1="-44" y1="20" x2="44" y2="-20" stroke="#00E5B8" stroke-width="2.6" />
-            <text y="76" text-anchor="middle" fill="#00E5B8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600">ΔW_q · 0.939</text>
+            <text y="76" text-anchor="middle" fill="#00E5B8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600">ΔW_q · 0.938</text>
           </g>
           <!-- ΔW_v -->
           <g transform="translate(360, 92)">
             <circle r="56" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.2" />
             <line x1="-44" y1="22" x2="44" y2="-22" stroke="#8B98AE" stroke-width="2" />
             <line x1="-45" y1="19" x2="45" y2="-19" stroke="#00E5B8" stroke-width="2.6" />
-            <text y="76" text-anchor="middle" fill="#00E5B8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600">ΔW_v · 0.975</text>
+            <text y="76" text-anchor="middle" fill="#00E5B8" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600">ΔW_v · 0.974</text>
           </g>
           <!-- Random -->
           <g transform="translate(600, 92)">
@@ -1295,13 +1295,16 @@ function renderEvidenceLab(bundle) {
   const sub = bundle.paper_analysis.subspace_similarity;
 
   const exactGain = (loraSum.exact_match_pct - baseSum.exact_match_pct).toFixed(1);
+  const signed = (v) => `${v >= 0 ? "+" : ""}${v}`;
+  const fmtParams = (n) => (n ? Number(n).toLocaleString() : "0");
+  const fmtCi = (ci) => (Array.isArray(ci) ? `[${ci[0]}, ${ci[1]}]` : "n/a");
   const rows = [
     [1, "Parameter Efficiency (Sec. 4.2, Eq. 3)", `${pa.trainable_params.toLocaleString()} / ${pa.total_params.toLocaleString()} (${pa.trainable_pct}%) across ${pa.num_adapted_linear_layers} GQA projections`],
     [2, "Zero-Initialization Identity (Sec. 4.1)", `max |B₀| = ${zi.max_lora_B_abs}, step-0 max logit diff vs. base = ${zi.max_logit_abs_diff}`],
     [3, "Training Convergence (Sec. 5.5, Table 12)", `Completion-only loss ${tr.initial_loss} → ${tr.final_loss} in ${tr.global_steps} steps (${tr.elapsed_seconds}s, ${tr.memory_mb.allocated_mb} MiB alloc)`],
-    [4, `Held-Out SQL Jump (n=${loraSum.count}, ±13 pp CI)`, `Plain SQL ${baseSum.raw_format_pct}% → ${loraSum.raw_format_pct}% · Compiles ${baseSum.sqlite_valid_pct}% → ${loraSum.sqlite_valid_pct}% · Exact ${baseSum.exact_match_pct}% → ${loraSum.exact_match_pct}% (+${exactGain} pp)`],
+    [4, `Held-Out SQL Jump (n=${loraSum.count}, 95% CI)`, `Plain SQL ${baseSum.raw_format_pct}% → ${loraSum.raw_format_pct}% · Compiles ${baseSum.sqlite_valid_pct}% → ${loraSum.sqlite_valid_pct}% · Exact ${baseSum.exact_match_pct}% → ${loraSum.exact_match_pct}% (+${exactGain} pp, CI ${JSON.stringify(loraSum.exact_match_ci95)})`],
     [5, "Checkpoint Compression (Sec. 4.2, Fn. 4)", `${sz.adapter_weights_mb} MiB weights (${sz.compression_ratio_x}× smaller than ${sz.base_model_size_gb} GiB base; folder ${sz.adapter_folder_total_mb} MiB incl. 16 MiB tokenizer)`],
-    [6, `Merge Latency Proof (Sec. 4.1, Table 1, ${lat.trials} trials)`, `Base ${lat.base.mean_ms} ms · Unmerged ${lat.unmerged_lora.mean_ms} ms (+${lat.unmerged_overhead_pct}%) · Merged ${lat.merged_lora.mean_ms} ms (+${lat.merged_overhead_pct}%) · Greedy parity = ${lat.merged_output_matches_unmerged}`],
+    [6, `Merge Latency Proof (Sec. 4.1, Table 1, ${lat.trials} trials)`, `Base ${lat.base.mean_ms} ms · Unmerged ${lat.unmerged_lora.mean_ms} ms (${signed(lat.unmerged_overhead_pct)}%) · Merged ${lat.merged_lora.mean_ms} ms (${signed(lat.merged_overhead_pct)}%) · Greedy parity = ${lat.merged_output_matches_unmerged}`],
     [7, `Hot Adapter Swapping (${sw.prompt_id})`, `${sw.change_summary} (${sw.toggle_disable_ms} ms disable / ${sw.toggle_enable_ms} ms enable)`],
     [8, "SVD Feature Amplification (Sec. 7.3, Table 7)", `L8 q_proj proj ${t7.q_proj.proj_on_delta_w} vs ${t7.q_proj.proj_on_w0_top_r} top-W₀ · mean geometric ratio ${al.mean_amplification_q_proj}× / ${al.mean_amplification_v_proj}× · top-2 energy ${t7.q_proj.top2_energy_pct}% / ${t7.v_proj.top2_energy_pct}%`],
     [9, "Grassmann Subspace Overlap (Sec. 7.2, Fig. 3, Fn. 7)", `r=${sub.r_small} vs r=${sub.r_large} (B left-singular): L8 φ(1,32) = ${sub.highlight_q_top1_in_all_large} / ${sub.highlight_v_top1_in_all_large} vs ${sub.random_control_top1_in_all_large} random · 16-layer mean φ(1,1) = ${sub.mean_all_layers_q_top1_phi} / ${sub.mean_all_layers_v_top1_phi}`],
@@ -1319,9 +1322,69 @@ function renderEvidenceLab(bundle) {
     )
     .join("");
 
+  // Comparative baselines, rank sweep, seed variance, two-task swap
+  const qm = bundle.quality_matrix || { rows: [], deltas: {} };
+  const qmBody = document.getElementById("quality-matrix-body");
+  if (qmBody) {
+    qmBody.innerHTML = (qm.rows || [])
+      .map(
+        (r) => `
+      <tr>
+        <td><strong>${esc(r.label)}</strong></td>
+        <td>${fmtParams(r.trainable_params)}</td>
+        <td><strong>${r.exact_match_pct}%</strong></td>
+        <td>${fmtCi(r.exact_match_ci95)}</td>
+        <td>${r.sqlite_valid_pct}%</td>
+      </tr>`
+      )
+      .join("");
+    const ft = qm.deltas?.lora_vs_full_ft?.exact_match;
+    document.getElementById("quality-delta-strip").innerHTML = ft
+      ? `<span class="badge badge-fail">LoRA − Full FT: ${ft.mean_diff_pct} pp (95% CI [${(100 * ft.ci_low).toFixed(1)}, ${(100 * ft.ci_high).toFixed(1)}])</span>`
+      : `<span class="badge">Full FT not available</span>`;
+  }
+
+  const rk = bundle.rank_sweep || { rows: [] };
+  const rkBody = document.getElementById("rank-sweep-body");
+  if (rkBody) {
+    rkBody.innerHTML = (rk.rows || [])
+      .slice()
+      .sort((a, b) => a.rank - b.rank)
+      .map(
+        (r) => `<tr><td>r=${r.rank}</td><td>${fmtParams(r.trainable_params)}</td><td><strong>${r.exact_match_pct}%</strong></td><td>${fmtCi(r.exact_match_ci95)}</td><td>${r.sqlite_valid_pct}%</td></tr>`
+      )
+      .join("");
+  }
+
+  const sv = bundle.seed_variance;
+  const svStrip = document.getElementById("seed-variance-strip");
+  if (svStrip && sv?.aggregate) {
+    const agg = sv.aggregate;
+    svStrip.innerHTML = `
+      <span class="badge badge-pass">Exact: ${agg.exact_match_pct.mean}% ± ${agg.exact_match_pct.std}</span>
+      <span class="badge">SQLite: ${agg.sqlite_valid_pct.mean}% ± ${agg.sqlite_valid_pct.std}</span>
+      <span class="badge">Raw format: ${agg.raw_format_pct.mean}% ± ${agg.raw_format_pct.std}</span>
+      <span class="badge">Seeds: ${sv.seeds.join(", ")}</span>`;
+  }
+
+  const swap = bundle.adapter_swap;
+  const swapEl = document.getElementById("task-swap-panel");
+  if (swapEl && swap) {
+    swapEl.innerHTML = `
+      <p class="muted">Base weights unchanged: <strong>${swap.base_weights_unchanged}</strong> · <code>load_adapter</code> ${swap.load_adapter_ms} ms · <code>set_adapter</code> ${swap.set_adapter_ms} ms</p>
+      <div class="table-wrap"><table class="data-table">
+        <caption>Two adapters, two tasks, no base reload</caption>
+        <thead><tr><th scope="col">Prompt</th><th scope="col">SQL adapter</th><th scope="col">Task-B adapter</th></tr></thead>
+        <tbody>
+          <tr><td>SQL query</td><td><code>${esc(swap.sql_prompt.sql_adapter_output.slice(0, 90))}</code></td><td><code>${esc(swap.sql_prompt.task_b_adapter_output.slice(0, 90))}</code></td></tr>
+          <tr><td>Explain the sky</td><td><code>${esc(swap.task_b_prompt.sql_adapter_output.slice(0, 90))}</code></td><td><code>${esc(swap.task_b_prompt.task_b_adapter_output.slice(0, 90))}</code></td></tr>
+        </tbody>
+      </table></div>`;
+  }
+
   document.getElementById("eval-summary-panel").innerHTML = `
     <h4>Recorded Held-Out Metrics (n = ${loraSum.count})</h4>
-    <p class="muted">Deterministic greedy decoding (<code>do_sample=False</code>). Baseline extracted SQLite compilation is ${baseSum.extracted_sqlite_valid_pct}% (48/50) once Markdown fences are stripped.</p>
+    <p class="muted">Deterministic greedy decoding (<code>do_sample=False</code>). Baseline extracted SQLite compilation is ${baseSum.extracted_sqlite_valid_pct}% once Markdown fences are stripped.</p>
     <div class="table-wrap" style="margin-top:0.75rem;">
       <table class="data-table" style="min-width:340px;">
         <caption>Summary metrics comparing untouched base model against LoRA r=8</caption>

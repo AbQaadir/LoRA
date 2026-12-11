@@ -39,13 +39,15 @@ def compute_subspace_similarity_matrix(
     """Compute Grassmann normalized subspace similarity phi(A_small, A_large, i, j).
 
     Args:
-        a_small: Matrix of shape (r1, k) (PEFT lora_A weight).
-        a_large: Matrix of shape (r2, k) (PEFT lora_A weight).
+        a_small: Matrix of shape (r1, k). Callers pass ``B.T`` (PEFT ``lora_B`` is
+            ``(k, r)``), so ``a_small.T`` is the ``(k, r)`` matrix whose left-singular
+            vectors span the column space of ``B``.
+        a_large: Matrix of shape (r2, k), same convention.
 
     Returns:
         Matrix `phi` of shape (r1, r2) with values in [0, 1], where entry (i-1, j-1)
-        is ||U_1^i^T U_2^j||_F^2 / min(i, j) using orthonormal right-singular bases
-        in R^k (columns of V from SVD of A, equivalently left singular vectors of A^T).
+        is ||U_1^i^T U_2^j||_F^2 / min(i, j) using orthonormal left-singular bases in
+        R^k (Hu et al., 2021, Footnote 7 & Appendix G: apply the analysis to B).
     """
     # SVD of A^T in R^(k x r) yields orthonormal columns U in R^(k x r)
     u1, _, _ = torch.linalg.svd(a_small.detach().float().T, full_matrices=False)

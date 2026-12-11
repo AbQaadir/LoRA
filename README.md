@@ -11,7 +11,11 @@ A clean, end-to-end local replication of **Hu et al. (2021), *LoRA: Low-Rank Ada
 
 Every claim from the paper—parameter efficiency, zero-init identity, downstream quality jump, tiny checkpoint size, zero-latency weight merging, hot adapter swapping, **Table 7 SVD feature amplification**, and **Figure 3 Grassmann subspace similarity**—is empirically verified with SHA-256 checksummed source-of-truth artifacts archived on Hugging Face Hub.
 
+> **Scope note:** this repository is a *transfer* of the LoRA method to Llama 3.2 1B / NL-to-SQL. It validates the paper's algorithmic and deployment claims on a modern open-weight model; it does not reproduce the paper's GPT-2/GPT-3 result tables.
+
 > **Read the full technical analysis:** [Detailed Replication Report (`reports/REPLICATION_REPORT.md`)](reports/REPLICATION_REPORT.md) | [Executive Claim-by-Claim Verdict (`reports/VERDICT.md`)](reports/VERDICT.md) | [Interactive Explorer (HF Space)](https://huggingface.co/spaces/Qaadir/LoRA)
+
+> **What's new in v0.2.0:** [Release Notes (`reports/RELEASE_NOTES_v0.2.0.md`)](reports/RELEASE_NOTES_v0.2.0.md) — 200-query held-out run, full-FT/rank/PEFT comparisons, and the LoRA-vs-full-FT caveat.
 
 ---
 
@@ -21,13 +25,17 @@ Every claim from the paper—parameter efficiency, zero-init identity, downstrea
 | --- | --- | --- |
 | **Trainable Parameters** (Sec. 4.2, $W_q, W_v, r=8$) | **`851,968` / `1,236,666,368` (`0.0689%`)** — exact GQA formula match | Verified |
 | **Step-0 Zero-Init Identity** (Sec. 4.1, $B_0 = 0$) | $\max \|B_0\|_\infty = 0.0$, $\max \|\text{logits}_{\text{LoRA}} - \text{logits}_{\text{Base}}\| = 0.0$ | Verified |
-| **Training Speed & Convergence** (Sec. 5.5, 1k samples, 2 ep) | Loss **`0.2708` → `0.0616`** in **3m 56s** (`8.46 samples/s`, `2.37 GB` MPS alloc) | Verified |
-| **NL-to-SQL Quality Jump** ($n=50$ held-out queries) | Exact Match: `14.0%` → **`64.0%` (+50.0 pp)** \| SQLite Valid: `72.0%` → **`98.0%`** \| Raw Format: `72.0%` → **`100.0%`** | Verified |
+| **Training Speed & Convergence** (Sec. 5.5, 1k samples, 2 ep) | Loss **`0.274` → `0.0619`** in **`254.6 s`** (`2.37 GB` MPS alloc, `6.28 GB` peak driver) | Verified |
+| **NL-to-SQL Quality Jump** ($n=200$ held-out queries) | Exact Match: `7.5%` → **`55.5%` (+48.0 pp, 95% CI `[49.0, 62.5]`)** \| SQLite Valid: `61.0%` → **`95.0%`** (extracted: `90.0%` → `95.0%`) \| Raw Format: `67.5%` → **`100.0%`** | Verified |
 | **Checkpoint Size** (Sec. 4.2 & Footnote 4) | **`3.258 MB`** vs. `2.302 GB` base (**`723.5×` smaller**; 100 tasks: **`2.62 GB`** vs. `230.19 GB`) | Verified |
-| **Zero-Latency Merge** (Sec. 4.1 & Table 1, B=1, L=128) | Base `20.61 ms` \| Unmerged `22.13 ms` (`+7.38%`) \| **Merged `20.48 ms` (`-0.65%`)** | Verified |
-| **Hot Adapter Swapping** (Sec. 4.1) | `disable_adapter()` / `enable_adapter()` in **`1.78 ms` / `<0.01 ms`** (zero reload) | Verified |
-| **Table 7 SVD Amplification** (Sec. 7.3 & App. H.4) | L8 `q_proj` proj `0.217` vs `16.00` top-$W_0$; mean amp **`1.44×` (`q`) / `1.70×` (`v`)**; top-2 energy **`77.0%` / `75.3%`** | Verified |
-| **Figure 3 Subspace Overlap** (Sec. 7.2, Eq. 4, Fn. 7) | $r=8$ vs $r=32$ left-singular $B$: L8 $\phi(1,32) =$ **`0.939` / `0.975`** vs `0.013` Random; 16-layer mean $\phi(1,1) =$ **`0.789` / `0.906`** | Verified |
+| **Zero-Latency Merge** (Sec. 4.1 & Table 1, B=1, L=128) | Base `21.127 ms` \| Unmerged `22.796 ms` (`+7.90%`) \| **Merged `21.063 ms` (`-0.30%`, within noise)** | Verified |
+| **Hot Adapter Swapping** (Sec. 4.1) | `disable_adapter()` / `enable_adapter()` in **`1.84 ms` / `<0.01 ms`** (zero reload) | Verified |
+| **Table 7 SVD Amplification** (Sec. 7.3 & App. H.4) | L8 `q_proj` proj `0.2146` vs `15.997` top-$W_0$; mean amp **`1.44×` (`q`) / `1.71×` (`v`)**; top-2 energy **`77.1%` / `75.2%`** | Verified |
+| **Figure 3 Subspace Overlap** (Sec. 7.2, Eq. 4, Fn. 7) | $r=8$ vs $r=32$ left-singular $B$: L8 $\phi(1,32) =$ **`0.9381` / `0.9744`** vs `0.0134` Random; 16-layer mean $\phi(1,1) =$ **`0.7897` / `0.9049`** | Verified |
+| **Full Fine-Tuning Baseline** (Sec. 2 & Table 4) | LoRA `55.5%` vs. Full FT **`70.5%`** exact match ($n=200$); paired Δ **`-15.0 pp`** (95% CI `[-21.0, -9.5]`) | Full FT stronger at 1B / 1k (not reproduced at this scale) |
+| **Rank Sweep** (Sec. 7.1) | `r=1` `49.5%`, `r=4` `54.0%`, `r=8` `55.0%`, `r=32` `63.5%` (base `7.5%`; $\alpha/r$ fixed) | Verified |
+| **PEFT Baselines** (Table 4) | LoRA `55.5%` \| IA3 `35.0%` \| Prompt Tuning `0.5%` | Verified |
+| **Seed Variance** ($r=8$) | **`56.5% ± 1.32`** exact match across 3 seeds | Verified |
 
 ---
 
@@ -96,19 +104,25 @@ pytest -v
 uv run lora-demo run-all
 ```
 
-Or run `./reproduce.sh` for a single-command end-to-end reproduction + Space bundle export.
+Or run `./reproduce.sh` for a single-command end-to-end reproduction + Space bundle export. Use `./reproduce.sh --fast` to skip the full fine-tuning baseline and multi-seed runs.
 
 ### Step-by-Step CLI Commands
 
 ```bash
-uv run lora-demo check      # Phase 1: Verify Apple Silicon MPS & bf16 precision
-uv run lora-demo prepare    # Phase 2: Deterministic b-mc2/sql-create-context split
-uv run lora-demo baseline   # Phase 3: Untouched base model evaluation (n=50 + fixed 5)
-uv run lora-demo inspect    # Phase 4: LoRA injection, GQA param audit & B=0 step-0 check
-uv run lora-demo train      # Phase 5: SFTTrainer fine-tuning + loss convergence plot
-uv run lora-demo verify     # Phase 6: Before/After, disk size, merge latency & hot swap
-uv run lora-demo analyze    # Section 7: Table 7 SVD amplification & Fig. 3 subspace overlap
-uv run lora-demo report     # Regenerate outputs/DEMO_REPORT.md
+uv run lora-demo check          # Phase 1: Verify Apple Silicon MPS & bf16 precision
+uv run lora-demo prepare        # Phase 2: Deterministic b-mc2/sql-create-context split (n=200 held-out)
+uv run lora-demo baseline       # Phase 3: Untouched base model evaluation
+uv run lora-demo inspect        # Phase 4: LoRA injection, GQA param audit & B=0 step-0 check
+uv run lora-demo train          # Phase 5: SFTTrainer fine-tuning + loss convergence plot
+uv run lora-demo verify         # Phase 6: Before/After, disk size, merge latency & hot swap
+uv run lora-demo full-ft        # Full fine-tuning baseline (all 1.24B params) + eval
+uv run lora-demo sweep-ranks    # Train/evaluate LoRA at r=1, 4, 8, 32
+uv run lora-demo baselines      # IA3 and Prompt Tuning comparisons (Prefix Tuning substitution)
+uv run lora-demo task-swap      # Two-task adapter swap without base reload
+uv run lora-demo seed-variance  # r=8 across 3 seeds (mean ± std)
+uv run lora-demo analyze        # Section 7: Table 7 SVD amplification & Fig. 3 subspace overlap
+uv run lora-demo matrix         # Consolidated Base/LoRA/Full-FT/PEFT quality matrix
+uv run lora-demo report         # Regenerate outputs/DEMO_REPORT.md
 ```
 
 ### Interactive Presentation Notebook
@@ -135,7 +149,7 @@ LoRA/
 │   ├── VERDICT.md                   # Claim-by-claim pass/fail verification scorecard
 │   └── figures/                     # Curated high-DPI figures (5 PNGs)
 ├── space/                           # Static Hugging Face Space (Qaadir/LoRA)
-│   ├── index.html                   # Interactive 50-query & 16-layer explorer (KaTeX)
+│   ├── index.html                   # Interactive 200-query & 16-layer explorer (KaTeX)
 │   ├── styles.css
 │   ├── app.js
 │   ├── data/repro_bundle.json       # Exported telemetry bundle
@@ -146,12 +160,14 @@ LoRA/
 │   ├── publish_hf_dataset.py
 │   └── publish_hf_space.py
 ├── src/lora_demo/                   # Core Python package
-│   ├── config.py, device.py, data.py, evaluate.py
-│   ├── model.py, train.py, verify_claims.py, paper_analysis.py
+│   ├── config.py, device.py, data.py, evaluate.py, stats.py
+│   ├── model.py, train.py, callbacks.py, verify_claims.py, paper_analysis.py
+│   ├── full_finetune.py, sweeps.py, task_swap.py
 │   ├── report.py, cli.py
 └── tests/                           # Fast offline unit tests (pytest)
-    ├── test_lora_math.py
-    ├── test_sql_eval.py
+    ├── test_lora_math.py, test_sql_eval.py, test_stats.py
+    ├── test_peft_configs.py, test_comparison_artifacts.py
+    ├── test_narration_manifest.py
     └── test_release_bundle.py
 ```
 

@@ -240,11 +240,10 @@ def verify_all_claims(cfg: DemoConfig, hw: HardwareProfile) -> dict[str, Any]:
     cfg.ensure_dirs()
     fixed_prompts, eval_samples = load_eval_splits(cfg)
 
-    # Load baseline results if already recorded; otherwise compute them now
+    # Load baseline results if already recorded at the current eval size; otherwise recompute
     baseline_path = cfg.metrics_dir / "baseline_eval.json"
-    if baseline_path.exists():
-        baseline_eval = json.loads(baseline_path.read_text())
-    else:
+    baseline_eval = json.loads(baseline_path.read_text()) if baseline_path.exists() else None
+    if not baseline_eval or baseline_eval.get("summary", {}).get("count") != len(eval_samples):
         base_model_tmp, tok_tmp = load_base_model(cfg.model.model_id, hw.torch_device, hw.torch_dtype)
         baseline_eval = evaluate_model(
             base_model_tmp,
@@ -255,6 +254,9 @@ def verify_all_claims(cfg: DemoConfig, hw: HardwareProfile) -> dict[str, Any]:
             max_new_tokens=cfg.eval.max_new_tokens,
             save_path=baseline_path,
             label="base_untouched",
+            bootstrap_samples=cfg.eval.bootstrap_samples,
+            confidence=cfg.eval.confidence,
+            seed=cfg.train.seed,
         )
         del base_model_tmp
         empty_cache(hw.torch_device)
@@ -273,6 +275,9 @@ def verify_all_claims(cfg: DemoConfig, hw: HardwareProfile) -> dict[str, Any]:
         max_new_tokens=cfg.eval.max_new_tokens,
         save_path=lora_eval_path,
         label=f"lora_r{cfg.lora.r}",
+        bootstrap_samples=cfg.eval.bootstrap_samples,
+        confidence=cfg.eval.confidence,
+        seed=cfg.train.seed,
     )
     metrics_plot = _plot_before_after_metrics(
         baseline_eval["summary"],

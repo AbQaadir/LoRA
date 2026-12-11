@@ -1,6 +1,6 @@
 [project]
 name = "lora"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local Apple Silicon demonstration of LoRA (Hu et al., 2021) using Meta Llama 3.2 1B Instruct on Natural Language to SQL."
 readme = "README.md"
 requires-python = ">=3.12"

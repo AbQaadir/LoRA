@@ -131,7 +131,7 @@
               ⋯
             </button>
             <div class="popover-menu" id="more-menu-popover" hidden role="menu">
-              <button class="menu-item" type="button" role="menuitem" data-jump-view="evidence">Evidence Lab (50 Queries &amp; SVD)</button>
+              <button class="menu-item" type="button" role="menuitem" data-jump-view="evidence">Evidence Lab (200 Queries &amp; SVD)</button>
               <button class="menu-item" type="button" role="menuitem" data-jump-view="read">Read &amp; Reproduce</button>
               <button class="menu-item" type="button" role="menuitem" id="menu-cover-btn">Film Cover</button>
               <hr class="menu-sep" />
@@ -244,6 +244,7 @@
             <div class="eyebrow">Evidence Lab · Recorded Run Audit</div>
             <h2>Every claim, formula, prediction, and SHA-256 checksum</h2>
             <p class="muted">Complete raw evidence behind the film — reproduced on Apple M5 Pro (24 GiB, PyTorch MPS, bfloat16).</p>
+            <p class="muted" style="font-size:0.82rem;margin-top:0.4rem;">Note: the film narration reflects the initial 50-query run. This Evidence Lab and the artifacts below reflect the updated <strong>200-query run</strong> with full fine-tuning, rank-sweep, PEFT-baseline, seed-variance, and two-task-swap comparisons.</p>
           </div>
           <div class="banner-actions">
             <button class="btn-mint" type="button" data-jump-view="lesson">← Back to Film</button>
@@ -258,7 +259,8 @@
 
         <div class="subnav-pills" role="navigation" aria-label="Evidence sections">
           <a href="#ev-scorecard">Scorecard (9)</a>
-          <a href="#ev-explorer">50-Query Explorer</a>
+          <a href="#ev-compare">Full FT &amp; Ranks</a>
+          <a href="#ev-explorer">200-Query Explorer</a>
           <a href="#ev-formulas">Formulas</a>
           <a href="#ev-deploy">Merge &amp; Storage</a>
           <a href="#ev-section7">Section 7 SVD</a>
@@ -283,12 +285,54 @@
           </div>
         </div>
 
+        <div id="ev-compare" class="ev-block">
+          <h3>Comparative Baselines, Rank Sweep &amp; Two-Task Swap</h3>
+          <p class="muted">Full fine-tuning, PEFT baselines, a rank sweep at fixed α/r, seed variance, and a real two-task adapter swap — reported even where they depart from the paper's framing.</p>
+          <div class="two-col-grid">
+            <div class="surface-box">
+              <h4>Quality Matrix</h4>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption>Base vs LoRA vs Full FT vs PEFT baselines</caption>
+                  <thead>
+                    <tr><th scope="col">Method</th><th scope="col">Trainable</th><th scope="col">Exact match</th><th scope="col">95% CI</th><th scope="col">SQLite</th></tr>
+                  </thead>
+                  <tbody id="quality-matrix-body"></tbody>
+                </table>
+              </div>
+              <div class="stat-strip" id="quality-delta-strip"></div>
+            </div>
+            <div class="surface-box">
+              <h4>Rank Sweep (α/r fixed)</h4>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <caption>Rank vs downstream exact match</caption>
+                  <thead>
+                    <tr><th scope="col">Rank</th><th scope="col">Trainable</th><th scope="col">Exact match</th><th scope="col">95% CI</th><th scope="col">SQLite</th></tr>
+                  </thead>
+                  <tbody id="rank-sweep-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="two-col-grid" style="margin-top: 1.25rem;">
+            <div class="surface-box">
+              <h4>Seed Variance (r=8)</h4>
+              <div class="stat-strip" id="seed-variance-strip"></div>
+            </div>
+            <div class="surface-box">
+              <h4>Two-Task Adapter Swap (no base reload)</h4>
+              <div id="task-swap-panel"></div>
+            </div>
+          </div>
+        </div>
+
         <div id="ev-explorer" class="ev-block">
           <div class="block-head">
             <div>
-              <h3>Recorded Run SQL Explorer (n = 50 Held-Out Queries)</h3>
+              <h3>Recorded Run SQL Explorer (n = 200 Held-Out Queries)</h3>
               <p class="muted">
-                <strong>Recorded run:</strong> <em>Plain SQL</em> checks for no Markdown fences or prose. <em>Compiles</em> runs SQLite <code>EXPLAIN QUERY PLAN</code> against the schema. <em>Matches reference</em> checks strict normalized string equality (±13 pp 95% CI on n=50).
+                <strong>Recorded run:</strong> <em>Plain SQL</em> checks for no Markdown fences or prose. <em>Compiles</em> runs SQLite <code>EXPLAIN QUERY PLAN</code> against the schema. <em>Matches reference</em> checks strict normalized string equality (95% bootstrap CI on n=200).
               </p>
             </div>
           </div>
@@ -303,10 +347,10 @@
           <div class="explorer-controls">
             <div class="filter-pills" id="sql-filters" role="group" aria-label="Filter held-out SQL queries">
               <button class="filter-btn active" type="button" data-filter="improved" aria-pressed="true">LoRA fixed a base error</button>
-              <button class="filter-btn" type="button" data-filter="exact" aria-pressed="false">Matches reference (32)</button>
-              <button class="filter-btn" type="button" data-filter="base_fail" aria-pressed="false">Base format failures (14)</button>
-              <button class="filter-btn" type="button" data-filter="fixed" aria-pressed="false">Showcase 5 (2/5 exact)</button>
-              <button class="filter-btn" type="button" data-filter="all" aria-pressed="false">All 50 held-out</button>
+              <button class="filter-btn" type="button" data-filter="exact" aria-pressed="false">Matches reference</button>
+              <button class="filter-btn" type="button" data-filter="base_fail" aria-pressed="false">Base format failures</button>
+              <button class="filter-btn" type="button" data-filter="fixed" aria-pressed="false">Showcase 5</button>
+              <button class="filter-btn" type="button" data-filter="all" aria-pressed="false">All 200 held-out</button>
             </div>
             <div class="search-wrap">
               <label class="sr-only" for="sql-search">Search held-out SQL queries</label>
@@ -316,7 +360,7 @@
           </div>
 
           <div id="showcase-note" class="inline-note" hidden>
-            <strong>Note on Showcase 5:</strong> This deterministic 5-category sample contains 2 exact matches after LoRA (<code>eval_6</code>, <code>eval_15</code>) and 3 near-misses (<code>eval_0</code> Cyrillic case, <code>eval_3</code> literal case, <code>eval_11</code> multi-table UNION).
+            <strong>Note on Showcase 5:</strong> This deterministic 5-category sample is drawn from the held-out set; per-run exact matches are reported in the summary panel above.
           </div>
 
           <div id="sql-cards" class="sql-cards"></div>
@@ -359,7 +403,7 @@
               <div class="formula-tag">Section 7.2 · Eq. 4 &amp; Fn. 7</div>
               <h4>Grassmann Subspace Similarity</h4>
               <div class="math-box">$$\phi(B_{r_1}, B_{r_2}, i, j) = \frac{\|U_{B_{r_1}}^{i\top} U_{B_{r_2}}^j\|_F^2}{\min(i, j)} \in [0, 1]$$</div>
-              <p class="muted">Using left-singular vectors of zero-initialized $B$: L8 $\phi(1,32) = 0.939 / 0.975$ vs <code>0.013</code> random.</p>
+              <p class="muted">Using left-singular vectors of zero-initialized $B$: L8 $\phi(1,32) = 0.9381 / 0.9744$ vs <code>0.0134</code> random.</p>
             </article>
           </div>
         </div>
@@ -369,7 +413,7 @@
           <div class="two-col-grid">
             <div class="surface-box">
               <h4>Training Loss Convergence (126 Steps, M5 Pro MPS bf16)</h4>
-              <img src="figures/training_loss.png" alt="Dark plot of training loss falling from 0.2708 to 0.0616" class="figure-img" />
+              <img src="figures/training_loss.png" alt="Dark plot of training loss falling from 0.274 to 0.0619" class="figure-img" />
               <div class="stat-strip" id="train-stat-strip"></div>
             </div>
             <div class="surface-box">
@@ -511,12 +555,18 @@
 cd LoRA
 uv sync
 uv run lora-demo check       # Verify MPS + bfloat16 forward/backward
-uv run lora-demo prepare     # Deterministic 1,000 train / 50 eval / 5 showcase splits
+uv run lora-demo prepare     # Deterministic 1,000 train / 200 eval / 5 showcase splits
 uv run lora-demo baseline    # Untouched Llama 3.2 1B baseline -> outputs/metrics/baseline_eval.json
 uv run lora-demo inspect     # GQA param audit (851,968) + step-0 zero-init check
 uv run lora-demo train       # 2 epochs SFTTrainer -> outputs/adapters/r8/ + loss curve
 uv run lora-demo verify      # Held-out jump, MiB size, merge latency, eval_4 hot-swap
-uv run lora-demo analyze     # Section 7 Table 7 SVD + r=32 Figure 3 Grassmann overlap</code></pre>
+uv run lora-demo full-ft     # All-parameter baseline (gradient checkpointing)
+uv run lora-demo sweep-ranks # r=1, 4, 8, 32 with alpha/r fixed
+uv run lora-demo baselines   # Prefix (or Prompt) Tuning + IA3 comparisons
+uv run lora-demo task-swap   # Two-task adapter swap without base reload
+uv run lora-demo seed-variance  # r=8 across 3 seeds
+uv run lora-demo analyze     # Section 7 Table 7 SVD + r=32 Figure 3 Grassmann overlap
+uv run lora-demo matrix      # Consolidated Base/LoRA/Full-FT/PEFT quality matrix</code></pre>
           </div>
 
           <h4 style="margin-top: 1.35rem;">Load the Published Adapter in 5 Lines of PEFT</h4>
@@ -551,6 +601,6 @@ merged = model.merge_and_unload()  # Optional: fold (alpha/r) * B @ A into W_0</
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=5"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

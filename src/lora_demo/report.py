@@ -26,6 +26,11 @@ def generate_demo_report(cfg: DemoConfig) -> Path:
     train = _load_json(cfg.metrics_dir / f"train_history_r{cfg.lora.r}.json")
     verify = _load_json(cfg.metrics_dir / "verify_claims.json")
     analysis = _load_json(cfg.metrics_dir / "paper_analysis.json")
+    quality = _load_json(cfg.metrics_dir / "quality_matrix.json")
+    ranks = _load_json(cfg.metrics_dir / "rank_sweep.json")
+    peft = _load_json(cfg.metrics_dir / "peft_baselines.json")
+    seeds = _load_json(cfg.metrics_dir / "seed_variance.json")
+    swap = _load_json(cfg.metrics_dir / "adapter_swap.json")
 
     lines: list[str] = [
         "# LoRA Paper Demonstration Report (Meta Llama 3.2 1B on Apple Silicon)",
@@ -144,6 +149,138 @@ def generate_demo_report(cfg: DemoConfig) -> Path:
                 f"- **Question:** {_md_escape(sw['question'])}",
                 f"- **Adapter Disabled (Base):** `{_md_escape(sw['adapter_disabled_output'][:180])}`",
                 f"- **Adapter Enabled (LoRA):** `{_md_escape(sw['adapter_enabled_output'][:180])}`",
+                "",
+            ]
+        )
+
+    if quality:
+        lines.extend(
+            [
+                "## Phase 6.5: Comparative Quality Matrix (Full FT + PEFT Baselines)",
+                "",
+                f"All methods evaluated on the same `n={quality['eval_count']}` held-out queries.",
+                "",
+                "| Method | Trainable Params | Exact Match | 95% CI | SQLite Valid | Peak Mem (MB) | Adapter/Model (MB) |",
+                "| --- | --- | --- | --- | --- | --- | --- |",
+            ]
+        )
+        for row in quality["rows"]:
+            params = f"{row['trainable_params']:,}" if row.get("trainable_params") else "0"
+            ci = row.get("exact_match_ci95") or "n/a"
+            peak = row.get("peak_memory_mb")
+            lines.append(
+                f"| {row['label']} | {params} | **{row['exact_match_pct']}%** | {ci} | "
+                f"{row['sqlite_valid_pct']}% | {peak if peak is not None else 'n/a'} | {row.get('adapter_mb')} |"
+            )
+
+        ft_delta = quality["deltas"]["lora_vs_full_ft"]["exact_match"]
+        base_delta = quality["deltas"]["lora_vs_base"]["exact_match"]
+        lines.extend(["", "**Paired bootstrap deltas (exact match):**", ""])
+        if base_delta:
+            lines.append(
+                f"- **LoRA − Base:** `{base_delta['mean_diff_pct']} pp` "
+                f"(95% CI [{100 * base_delta['ci_low']:.1f}, {100 * base_delta['ci_high']:.1f}], "
+                f"significant=`{base_delta['significant']}`)"
+            )
+        if ft_delta:
+            lines.append(
+                f"- **LoRA − Full FT:** `{ft_delta['mean_diff_pct']} pp` "
+                f"(95% CI [{100 * ft_delta['ci_low']:.1f}, {100 * ft_delta['ci_high']:.1f}], "
+                f"significant=`{ft_delta['significant']}`)"
+            )
+        else:
+            lines.append("- **LoRA − Full FT:** not available (full fine-tuning did not run).")
+        lines.extend(["", "![Quality Matrix](plots/quality_matrix.png)", ""])
+
+    if ranks and ranks.get("rows"):
+        lines.extend(
+            [
+                "## Phase 6.6: Rank Sweep (Downstream Quality)",
+                "",
+                "| Rank | Trainable Params | Exact Match | 95% CI | SQLite Valid |",
+                "| --- | --- | --- | --- | --- |",
+            ]
+        )
+        for row in sorted(ranks["rows"], key=lambda r: r["rank"]):
+            params = f"{row['trainable_params']:,}" if row.get("trainable_params") else "?"
+            lines.append(
+                f"| r={row['rank']} | {params} | **{row['exact_match_pct']}%** | "
+                f"{row.get('exact_match_ci95')} | {row['sqlite_valid_pct']}% |"
+            )
+        lines.extend(
+            [
+                "",
+                "_α is scaled with r so α/r stays fixed at the primary value, isolating rank from update magnitude._",
+                "",
+                "![Rank Sweep](plots/rank_sweep.png)",
+                "",
+            ]
+        )
+
+    if peft and peft.get("rows"):
+        lines.extend(
+            [
+                "## Phase 6.7: PEFT Method Comparison (not Houlsby adapters)",
+                "",
+                "| Method | Trainable Params | Exact Match | 95% CI |",
+                "| --- | --- | --- | --- |",
+            ]
+        )
+        for row in peft["rows"]:
+            params = f"{row['trainable_params']:,}" if row.get("trainable_params") else "?"
+            lines.append(
+                f"| {row['label']} | {params} | **{row['exact_match_pct']}%** | {row.get('exact_match_ci95')} |"
+            )
+        lines.extend(
+            [
+                "",
+                "_Scope: Prefix Tuning and IA3 are substituted for the paper's Houlsby adapters; "
+                "they are the same family of parameter-efficient methods but not identical baselines._",
+                "",
+                "![PEFT Baselines](plots/peft_baselines.png)",
+                "",
+            ]
+        )
+
+    if seeds and seeds.get("per_seed"):
+        lines.extend(
+            [
+                f"## Phase 6.8: Seed Variance (r={seeds['rank']} LoRA)",
+                "",
+                "| Metric | Mean | Std | Per-Seed Values |",
+                "| --- | --- | --- | --- |",
+            ]
+        )
+        for metric, agg in seeds["aggregate"].items():
+            lines.append(f"| {metric} | {agg['mean']} | {agg['std']} | {agg['values']} |")
+        lines.extend(
+            [
+                "",
+                "_MPS seeds are not bit-exact; this quantifies run-to-run spread rather than claiming determinism._",
+                "",
+            ]
+        )
+
+    if swap:
+        lines.extend(
+            [
+                "## Phase 6.9: Two-Task Adapter Swap (no base reload)",
+                "",
+                f"- **Base weights unchanged:** `{swap['base_weights_unchanged']}`",
+                f"- **Disk load (`load_adapter`):** `{swap['load_adapter_ms']} ms`",
+                f"- **In-memory activation (`set_adapter`):** `{swap['set_adapter_ms']} ms`",
+                f"- **Swap back:** `{swap['swap_back_ms']} ms`",
+                "",
+                "| Prompt | SQL Adapter Output | Task-B Adapter Output | Differ |",
+                "| --- | --- | --- | --- |",
+                f"| SQL: {_md_escape(swap['sql_prompt']['question'])} | "
+                f"`{_md_escape(swap['sql_prompt']['sql_adapter_output'][:140])}` | "
+                f"`{_md_escape(swap['sql_prompt']['task_b_adapter_output'][:140])}` | "
+                f"`{swap['sql_prompt']['outputs_differ']}` |",
+                f"| Task-B: {_md_escape(swap['task_b_prompt']['instruction'])} | "
+                f"`{_md_escape(swap['task_b_prompt']['sql_adapter_output'][:140])}` | "
+                f"`{_md_escape(swap['task_b_prompt']['task_b_adapter_output'][:140])}` | "
+                f"`{swap['task_b_prompt']['outputs_differ']}` |",
                 "",
             ]
         )

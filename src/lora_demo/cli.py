@@ -19,6 +19,7 @@ from lora_demo.config import DemoConfig
 from lora_demo.data import load_eval_splits, prepare_datasets
 from lora_demo.device import detect_hardware, empty_cache, set_seed
 from lora_demo.evaluate import evaluate_model
+from lora_demo.full_finetune import FullFTOOM, evaluate_full_ft, train_full_ft
 from lora_demo.model import (
     audit_lora_parameters,
     inject_lora,
@@ -27,6 +28,13 @@ from lora_demo.model import (
 )
 from lora_demo.paper_analysis import run_paper_analysis
 from lora_demo.report import generate_demo_report
+from lora_demo.sweeps import (
+    build_quality_matrix,
+    run_peft_baselines,
+    run_rank_sweep,
+    run_seed_variance,
+)
+from lora_demo.task_swap import run_task_swap
 from lora_demo.train import train_lora_adapter
 from lora_demo.verify_claims import verify_all_claims
 
@@ -53,6 +61,10 @@ def _build_config(args: argparse.Namespace) -> DemoConfig:
         cfg.analysis.skip_second_rank = True
     if getattr(args, "secondary_rank", None) is not None:
         cfg.analysis.secondary_rank = args.secondary_rank
+    if getattr(args, "full_ft_max_length", None) is not None:
+        cfg.full_ft.max_length = args.full_ft_max_length
+    if getattr(args, "task_b_samples", None) is not None:
+        cfg.sweep.task_b_samples = args.task_b_samples
     return cfg
 
 
@@ -277,14 +289,151 @@ def cmd_analyze(cfg: DemoConfig) -> None:
         )
 
 
-def cmd_run_all(cfg: DemoConfig) -> None:
+def cmd_full_ft(cfg: DemoConfig, skip: bool = False) -> None:
+    if skip:
+        console.print("[yellow]Skipping full fine-tuning baseline (--skip-full-ft).[/yellow]")
+        return
+    cfg.ensure_dirs()
+    hw = detect_hardware(prefer_bf16=cfg.model.prefer_bf16)
+    console.print(
+        f"[bold cyan]Full FT:[/bold cyan] Training all 1.24B parameters on `{hw.device}` "
+        f"({hw.dtype_name}) with gradient checkpointing..."
+    )
+    try:
+        summary = train_full_ft(cfg, hw)
+    except FullFTOOM as exc:
+        (cfg.metrics_dir / "full_ft_oom.json").write_text(json.dumps({"error": str(exc)}, indent=2))
+        console.print(
+            Panel.fit(
+                f"[yellow]Full fine-tuning did not fit on this device.[/yellow]\n{exc}",
+                title="Full FT unavailable",
+            )
+        )
+        return
+
+    result = evaluate_full_ft(cfg, hw)
+    summary_eval = result["summary"]
+    table = Table(title=f"Full Fine-Tuning Baseline (n={summary_eval['count']})")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Value", style="bold white")
+    table.add_row("Trainable Parameters", f"{summary['trainable_params']:,}")
+    table.add_row("Loss", f"{summary['initial_loss']} -> {summary['final_loss']}")
+    table.add_row("Peak Driver Memory", f"{summary['peak_memory_mb']['driver_mb']} MB")
+    table.add_row("Exact Match", f"{summary_eval['exact_match_pct']}% (CI {summary_eval.get('exact_match_ci95')})")
+    table.add_row("SQLite Valid", f"{summary_eval['sqlite_valid_pct']}%")
+    console.print(table)
+
+
+def cmd_sweep_ranks(cfg: DemoConfig, force: bool = False) -> None:
+    hw = detect_hardware(prefer_bf16=cfg.model.prefer_bf16)
+    console.print(f"[bold cyan]Rank sweep:[/bold cyan] ranks={list(cfg.sweep.ranks)} on n={cfg.data.eval_samples}...")
+    res = run_rank_sweep(cfg, hw, force=force)
+    table = Table(title="Rank Sweep (downstream exact match)")
+    table.add_column("Rank", style="cyan")
+    table.add_column("Trainable Params")
+    table.add_column("Exact Match %")
+    table.add_column("95% CI")
+    for row in res["rows"]:
+        table.add_row(
+            f"r={row['rank']}",
+            f"{row['trainable_params']:,}" if row.get("trainable_params") else "?",
+            f"{row['exact_match_pct']}",
+            str(row.get("exact_match_ci95")),
+        )
+    console.print(table)
+
+
+def cmd_baselines(cfg: DemoConfig, force: bool = False) -> None:
+    hw = detect_hardware(prefer_bf16=cfg.model.prefer_bf16)
+    console.print("[bold cyan]PEFT baselines:[/bold cyan] training Prefix Tuning and IA3...")
+    res = run_peft_baselines(cfg, hw, force=force)
+    table = Table(title="PEFT Method Comparison (exact match)")
+    table.add_column("Method", style="cyan")
+    table.add_column("Trainable Params")
+    table.add_column("Exact Match %")
+    table.add_column("95% CI")
+    for row in res["rows"]:
+        table.add_row(
+            row["label"],
+            f"{row['trainable_params']:,}" if row.get("trainable_params") else "?",
+            f"{row['exact_match_pct']}",
+            str(row.get("exact_match_ci95")),
+        )
+    console.print(table)
+
+
+def cmd_task_swap(cfg: DemoConfig, force: bool = False) -> None:
+    hw = detect_hardware(prefer_bf16=cfg.model.prefer_bf16)
+    console.print("[bold cyan]Two-task swap:[/bold cyan] training/using a second adapter...")
+    res = run_task_swap(cfg, hw, force=force)
+    table = Table(title="In-Memory Adapter Swap (no base reload)")
+    table.add_column("Check", style="cyan")
+    table.add_column("Result", style="bold white")
+    table.add_row("Base weights unchanged", str(res["base_weights_unchanged"]))
+    table.add_row("load_adapter()", f"{res['load_adapter_ms']} ms")
+    table.add_row("set_adapter()", f"{res['set_adapter_ms']} ms")
+    table.add_row("SQL prompt outputs differ", str(res["sql_prompt"]["outputs_differ"]))
+    table.add_row("Task-B prompt outputs differ", str(res["task_b_prompt"]["outputs_differ"]))
+    console.print(table)
+
+
+def cmd_seed_variance(cfg: DemoConfig, force: bool = False) -> None:
+    hw = detect_hardware(prefer_bf16=cfg.model.prefer_bf16)
+    console.print(f"[bold cyan]Seed variance:[/bold cyan] seeds={list(cfg.sweep.seeds)}...")
+    res = run_seed_variance(cfg, hw, force=force)
+    table = Table(title="Seed Variance (r=8 LoRA)")
+    table.add_column("Metric", style="cyan")
+    table.add_column("Mean", style="bold white")
+    table.add_column("Std")
+    for metric, agg in res["aggregate"].items():
+        table.add_row(metric, str(agg["mean"]), str(agg["std"]))
+    console.print(table)
+
+
+def cmd_matrix(cfg: DemoConfig) -> None:
+    res = build_quality_matrix(cfg)
+    table = Table(title=f"Consolidated Quality Matrix (n={res.get('eval_count', 0)})")
+    table.add_column("Method", style="cyan")
+    table.add_column("Trainable Params")
+    table.add_column("Exact Match %")
+    table.add_column("95% CI")
+    for row in res["rows"]:
+        table.add_row(
+            row["label"],
+            f"{row['trainable_params']:,}" if row.get("trainable_params") else "0",
+            f"{row['exact_match_pct']}",
+            str(row.get("exact_match_ci95")),
+        )
+    ft = res["deltas"]["lora_vs_full_ft"]["exact_match"]
+    if ft:
+        console.print(
+            Panel.fit(
+                f"LoRA - Full FT exact-match delta: [bold]{ft['mean_diff_pct']} pp[/bold] "
+                f"(95% CI [{100 * ft['ci_low']:.1f}, {100 * ft['ci_high']:.1f}], "
+                f"significant={ft['significant']})",
+                title="LoRA vs Full Fine-Tuning",
+            )
+        )
+    console.print(table)
+
+
+def cmd_run_all(cfg: DemoConfig, skip_full_ft: bool = False, skip_seeds: bool = False) -> None:
     cmd_check(cfg)
     cmd_prepare(cfg)
     cmd_baseline(cfg)
     cmd_inspect(cfg)
     cmd_train(cfg)
     cmd_verify(cfg)
+    cmd_full_ft(cfg, skip=skip_full_ft)
+    cmd_sweep_ranks(cfg)
+    cmd_baselines(cfg)
+    cmd_task_swap(cfg)
+    if skip_seeds:
+        console.print("[yellow]Skipping seed variance (--skip-seeds).[/yellow]")
+    else:
+        cmd_seed_variance(cfg)
     cmd_analyze(cfg)
+    cmd_matrix(cfg)
     report_path = generate_demo_report(cfg)
     console.print(
         Panel.fit(
@@ -310,6 +459,10 @@ def build_parser() -> argparse.ArgumentParser:
     common.add_argument("--eval-samples", type=int, default=None, help="Number of held-out eval samples (default: 50)")
     common.add_argument("--secondary-rank", type=int, default=None, help="Second rank for Section 7.2 subspace similarity (default: 32)")
     common.add_argument("--skip-second-rank", action="store_true", help="Skip training the secondary r=32 adapter in Section 7.2")
+    common.add_argument("--skip-full-ft", action="store_true", help="Skip the full fine-tuning baseline")
+    common.add_argument("--skip-seeds", action="store_true", help="Skip the multi-seed variance runs")
+    common.add_argument("--full-ft-max-length", type=int, default=None, help="Override full fine-tuning max sequence length")
+    common.add_argument("--task-b-samples", type=int, default=None, help="Rows for the second-task adapter (default: 500)")
 
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check", parents=[common], help="Phase 1: Verify Apple Silicon MPS & bf16 precision")
@@ -319,6 +472,16 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("inspect", parents=[common], help="Phase 4: Inject LoRA, audit params & verify B=0 step-0 identity")
     sub.add_parser("train", parents=[common], help="Phase 5: Fine-tune LoRA adapter with SFTTrainer")
     sub.add_parser("verify", parents=[common], help="Phase 6: Prove quality jump, disk size, merge latency & hot swap")
+    sub.add_parser("full-ft", parents=[common], help="Train & evaluate the full fine-tuning baseline")
+    sweep = sub.add_parser("sweep-ranks", parents=[common], help="Train/evaluate LoRA at r=1,4,8,32")
+    sweep.add_argument("--force", action="store_true", help="Retrain adapters even if present")
+    base = sub.add_parser("baselines", parents=[common], help="Train/evaluate Prefix Tuning and IA3 baselines")
+    base.add_argument("--force", action="store_true", help="Retrain baselines even if present")
+    swap = sub.add_parser("task-swap", parents=[common], help="Train a second-task adapter and prove in-memory swapping")
+    swap.add_argument("--force", action="store_true", help="Retrain the second-task adapter")
+    seeds = sub.add_parser("seed-variance", parents=[common], help="Train/evaluate r=8 LoRA across seeds")
+    seeds.add_argument("--force", action="store_true", help="Retrain seed adapters even if present")
+    sub.add_parser("matrix", parents=[common], help="Build the consolidated quality matrix")
     sub.add_parser("analyze", parents=[common], help="Section 7: SVD feature amplification (Table 7) & subspace similarity (Fig. 3)")
     sub.add_parser("report", parents=[common], help="Regenerate outputs/DEMO_REPORT.md from saved metrics")
     sub.add_parser("run-all", parents=[common], help="Run all phases end-to-end and write outputs/DEMO_REPORT.md")
@@ -342,13 +505,25 @@ def main(argv: Sequence[str] | None = None) -> None:
         cmd_train(cfg)
     elif args.command == "verify":
         cmd_verify(cfg)
+    elif args.command == "full-ft":
+        cmd_full_ft(cfg, skip=args.skip_full_ft)
+    elif args.command == "sweep-ranks":
+        cmd_sweep_ranks(cfg, force=args.force)
+    elif args.command == "baselines":
+        cmd_baselines(cfg, force=args.force)
+    elif args.command == "task-swap":
+        cmd_task_swap(cfg, force=args.force)
+    elif args.command == "seed-variance":
+        cmd_seed_variance(cfg, force=args.force)
+    elif args.command == "matrix":
+        cmd_matrix(cfg)
     elif args.command == "analyze":
         cmd_analyze(cfg)
     elif args.command == "report":
         path = generate_demo_report(cfg)
         console.print(f"[green]Report generated:[/green] {path}")
     elif args.command == "run-all":
-        cmd_run_all(cfg)
+        cmd_run_all(cfg, skip_full_ft=args.skip_full_ft, skip_seeds=args.skip_seeds)
 
 
 if __name__ == "__main__":

@@ -95,7 +95,7 @@ def render_before_after(bundle: dict) -> None:
     ax.set_ylim(0, 114)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9.5, color=INK)
-    ax.set_ylabel("Held-Out Score (%, n = 50)", fontsize=9.5)
+    ax.set_ylabel(f"Held-Out Score (%, n = {lora['count']})", fontsize=9.5)
     ax.set_title("Held-Out SQL Quality: Before vs. After LoRA", fontsize=11.5, fontweight="bold", pad=12)
     ax.yaxis.grid(True, alpha=0.55)
     ax.set_axisbelow(True)
@@ -293,6 +293,131 @@ def render_subspace_similarity(bundle: dict) -> None:
     plt.close(fig)
 
 
+def _ci_error_bars(rows: list[dict]) -> tuple[list[float], list[float]]:
+    lows, highs = [], []
+    for row in rows:
+        value = row["exact_match_pct"]
+        ci = row.get("exact_match_ci95") or [value, value]
+        lows.append(max(0.0, value - ci[0]))
+        highs.append(max(0.0, ci[1] - value))
+    return lows, highs
+
+
+def render_quality_matrix(bundle: dict) -> None:
+    qm = bundle.get("quality_matrix") or {}
+    rows = qm.get("rows") or []
+    if not rows:
+        return
+    labels = [row["label"] for row in rows]
+    values = [row["exact_match_pct"] for row in rows]
+    lows, highs = _ci_error_bars(rows)
+    colors = [SLATE, MINT, CORAL, AMBER, "#7C3AED"][: len(rows)]
+
+    fig, ax = plt.subplots(figsize=(8.2, 4.2), dpi=220)
+    bars = ax.bar(labels, values, yerr=[lows, highs], capsize=4, color=colors, edgecolor="none")
+    for bar, value in zip(bars, values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            value + 3,
+            f"{value:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold",
+            color=INK,
+        )
+    ax.set_ylim(0, 100)
+    ax.set_ylabel(f"Exact Match (%, n = {qm.get('eval_count', 0)})", fontsize=9.5)
+    ax.set_title("Base vs LoRA vs Full FT vs PEFT Baselines", fontsize=11.5, fontweight="bold", pad=12)
+    ax.tick_params(axis="x", labelsize=8.8)
+    ax.yaxis.grid(True, alpha=0.55)
+    ax.set_axisbelow(True)
+    _clean_axes(ax)
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "quality_matrix.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def render_rank_sweep(bundle: dict) -> None:
+    rk = bundle.get("rank_sweep") or {}
+    rows = sorted(rk.get("rows") or [], key=lambda r: r["rank"])
+    if not rows:
+        return
+    ranks = [row["rank"] for row in rows]
+    values = [row["exact_match_pct"] for row in rows]
+    lows, highs = _ci_error_bars(rows)
+
+    fig, ax = plt.subplots(figsize=(7.6, 4.2), dpi=220)
+    ax.errorbar(
+        ranks,
+        values,
+        yerr=[lows, highs],
+        marker="o",
+        linewidth=2.2,
+        capsize=4,
+        color=MINT,
+        ecolor=MUTED,
+    )
+    for x, y, row in zip(ranks, values, rows):
+        params = row.get("trainable_params")
+        ax.annotate(
+            f"{y:.1f}%\n{params:,}p",
+            xy=(x, y),
+            xytext=(0, 9),
+            textcoords="offset points",
+            ha="center",
+            fontsize=8,
+            color=INK,
+        )
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(ranks)
+    ax.set_xticklabels([f"r={r}" for r in ranks], fontsize=9)
+    ax.set_xlabel("LoRA Rank (α/r fixed)", fontsize=9.5)
+    ax.set_ylabel(f"Exact Match (%, n = {rk.get('eval_count', 0)})", fontsize=9.5)
+    ax.set_ylim(0, 100)
+    ax.set_title("Rank Sweep: Quality vs. Trainable Parameters", fontsize=11.5, fontweight="bold", pad=12)
+    ax.yaxis.grid(True, alpha=0.55)
+    ax.set_axisbelow(True)
+    _clean_axes(ax)
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "rank_sweep.png", bbox_inches="tight")
+    plt.close(fig)
+
+
+def render_peft_baselines(bundle: dict) -> None:
+    peft = bundle.get("peft_baselines") or {}
+    rows = peft.get("rows") or []
+    if not rows:
+        return
+    labels = [row["label"] for row in rows]
+    values = [row["exact_match_pct"] for row in rows]
+    lows, highs = _ci_error_bars(rows)
+    colors = [MINT, AMBER, CORAL, SLATE][: len(rows)]
+
+    fig, ax = plt.subplots(figsize=(7.4, 4.0), dpi=220)
+    bars = ax.bar(labels, values, yerr=[lows, highs], capsize=4, color=colors, edgecolor="none")
+    for bar, value in zip(bars, values):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            value + 3,
+            f"{value:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold",
+            color=INK,
+        )
+    ax.set_ylim(0, 100)
+    ax.set_ylabel("Exact Match (%)", fontsize=9.5)
+    ax.set_title("PEFT Comparison (same data, same seed)", fontsize=11.5, fontweight="bold", pad=12)
+    ax.yaxis.grid(True, alpha=0.55)
+    ax.set_axisbelow(True)
+    _clean_axes(ax)
+    fig.tight_layout()
+    fig.savefig(OUT_DIR / "peft_baselines.png", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     _apply_dark_style()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -303,7 +428,10 @@ def main() -> None:
     render_latency(bundle)
     render_amplification(bundle)
     render_subspace_similarity(bundle)
-    print(f"Rendered 5 obsidian dark figures -> {OUT_DIR}")
+    render_quality_matrix(bundle)
+    render_rank_sweep(bundle)
+    render_peft_baselines(bundle)
+    print(f"Rendered obsidian dark figures -> {OUT_DIR}")
 
 
 if __name__ == "__main__":

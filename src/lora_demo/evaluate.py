@@ -13,6 +13,7 @@ import torch
 
 from lora_demo.data import build_prompt_messages
 from lora_demo.device import timed_call
+from lora_demo.stats import bootstrap_ci
 
 _SQL_START_RE = re.compile(r"^\s*(SELECT|WITH|INSERT|UPDATE|DELETE)\b", re.IGNORECASE)
 
@@ -207,6 +208,36 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+_CI_METRICS = {
+    "raw_format_pct": "raw_format_ok",
+    "sqlite_valid_pct": "sqlite_valid",
+    "exact_match_pct": "exact_match",
+    "extracted_exact_match_pct": "extracted_exact_match",
+}
+
+
+def summarize_with_ci(
+    records: list[dict[str, Any]],
+    bootstrap_samples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Extend `summarize_results` with bootstrap 95% CIs for the key proportions.
+
+    Adds `<metric>_ci95` entries as `[low_pct, high_pct]`. Existing keys are unchanged
+    so older cached artifacts remain readable.
+    """
+    summary = summarize_results(records)
+    if not records:
+        return summary
+    alpha = 1.0 - confidence
+    for out_key, rec_key in _CI_METRICS.items():
+        values = [1.0 if r[rec_key] else 0.0 for r in records]
+        lo, hi = bootstrap_ci(values, n_boot=bootstrap_samples, alpha=alpha, seed=seed)
+        summary[out_key.replace("_pct", "_ci95")] = [round(100.0 * lo, 1), round(100.0 * hi, 1)]
+    return summary
+
+
 def evaluate_model(
     model: torch.nn.Module,
     tokenizer: Any,
@@ -216,8 +247,12 @@ def evaluate_model(
     max_new_tokens: int = 128,
     save_path: Path | None = None,
     label: str = "model",
+    bootstrap_samples: int = 2000,
+    confidence: float = 0.95,
+    seed: int = 42,
+    with_ci: bool = True,
 ) -> dict[str, Any]:
-    """Evaluate a model on both the 5 fixed demo prompts and the held-out eval split."""
+    """Evaluate a model on both the fixed demo prompts and the held-out eval split."""
     model.eval()
 
     # Warm up one short pass so first-call Metal kernel compilation doesn't skew prompt #1
@@ -243,10 +278,17 @@ def evaluate_model(
                 generate_sql(model, tokenizer, sample, device, max_new_tokens=max_new_tokens)
             )
 
+    summarize = (
+        lambda rows: summarize_with_ci(
+            rows, bootstrap_samples=bootstrap_samples, confidence=confidence, seed=seed
+        )
+        if with_ci
+        else summarize_results(rows)
+    )
     payload = {
         "label": label,
-        "summary": summarize_results(eval_results),
-        "fixed_summary": summarize_results(fixed_results),
+        "summary": summarize(eval_results),
+        "fixed_summary": summarize(fixed_results),
         "fixed_results": fixed_results,
         "eval_results": eval_results,
     }
